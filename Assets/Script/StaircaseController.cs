@@ -1,39 +1,26 @@
-using System;
-using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class StaircaseController : MonoBehaviour
 {
-    bool isClimb = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private BoxCollider2D ladder;
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        
+        ladder = GetComponent<BoxCollider2D>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") &&
-            other.TryGetComponent(out PlayerController player))
-        {
-            player.isClimb = true;
-        }
+        PlayerController player = other.GetComponentInParent<PlayerController>();
+        if (player != null)
+            player.RegisterLadder(ladder);
     }
 
-    
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player") &&
-            other.TryGetComponent(out PlayerController player))
-        {
-            player.canClimb = false;
-            player.OnLeaveLadder();
-        }
+        PlayerController player = other.GetComponentInParent<PlayerController>();
+        if (player != null)
+            player.UnregisterLadder(ladder);
     }
 }

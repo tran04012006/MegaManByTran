@@ -18,52 +18,30 @@ public class PlayerRun : IPlayerState
     }
 
     public void Update()
-    {        
-        Debug.Log("chay " + this);
+    {
+        if (player.TryStartClimb())
+            return;
 
-        if (player.isMoving == false)
-        {
-            player.ChangeState(player._playerIdle);
-        }
-        
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (player.isGround == true)
-            {
-                player.ChangeState(player.playerShoot);
-            }
-            else
-            {
-                if (player.isClimb == false)
-                    player.ChangeState(player.playerJumpShoot);
-                else
-                {
-                    player.ChangeState(player.playerClimbShoot);
-                }
-            }
-        }
-        
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            // Nếu đang ở vùng thang thì ưu tiên leo.
-            if (player.TryStartClimb())
-                return;
-
-            // Nếu không có thang và đang đứng trên đất thì nhảy.
             if (player.isGround)
-            {
-                player.isGround = false;
-                player.Jump();
-                player.ChangeState(player.playerJump);
-                return;
-            }
-        }
-        
-        // Nhấn S khi ở vùng thang để bắt đầu leo xuống.
-        if (Input.GetKeyDown(KeyCode.S) && player.TryStartClimb())
-        {
+                player.ChangeState(player.playerShoot);
+            else
+                player.ChangeState(player.playerJumpShoot);
+
             return;
         }
+
+        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
+        {
+            player.isGround = false;
+            player.Jump();
+            player.ChangeState(player.playerJump);
+            return;
+        }
+
+        if (!player.isMoving)
+            player.ChangeState(player._playerIdle);
     }
 
     public void Exit()

@@ -2,38 +2,49 @@
 
 public class PlayerClimb : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
+    private const float HandSwitchInterval = 0.25f;
 
-    //constructure
+    private readonly PlayerController player;
+    private readonly Animator animator;
+
+    private float handTimer;
+    private int handPose;
+
     public PlayerClimb(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        Debug.Log("dang chay " + this);
-        _animator.SetInteger("Status", 4);
+        handTimer = 0f;
+        handPose = 4;
+        animator.SetInteger("Status", handPose);
     }
 
     public void Update()
     {
-        player.Climb();
-        if (player.isClimbEnd == true)
-        {
-            player.ChangeState(player.climbEndPoint);
-        }
+        if (player.TryFinishClimbAtTop())
+            return;
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            
+            player.ChangeState(player.playerClimbShoot);
+            return;
+        }
+
+        if (player.moveY == 0f)
+            return;
+
+        handTimer += Time.deltaTime;
+        if (handTimer >= HandSwitchInterval)
+        {
+            handTimer -= HandSwitchInterval;
+            handPose = handPose == 4 ? 9 : 4;
+            animator.SetInteger("Status", handPose);
         }
     }
 
-    public void Exit()
-    {
-
-    }
+    public void Exit() { }
 }
