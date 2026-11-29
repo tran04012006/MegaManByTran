@@ -199,7 +199,7 @@ public class PlayerController11 : MonoBehaviour
             else
             {
                 Debug.Log("StopPlayerRun");
-                SoundManager.Instance.StopPlayerRun();
+                //SoundManager.Instance.StopPlayerRun();
             }
 
             if (moveX == 0 && moveY == 0 && isGround == true) //neu dung yen tren mat dat

@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
     public float swimSpeed = 4f;
     public float jumpForce = 4f;
     public float climSpeed = 10f;
-    
+    public bool canClimb = false;
     public Rigidbody2D rb;
     private SpriteRenderer sr;
     private Animator anim;
@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour
     public bool isShooting = false;
 
     [Header("PlayerStatus")]
-    private IPlayerState currentState;
+    public IPlayerState currentState;
     
     public bool isClimb = false;
     public bool dead = false;
@@ -171,6 +171,15 @@ public class PlayerController : MonoBehaviour
             ChangeCamera();
         }
     }
+    
+    public bool TryStartClimb()
+    {
+        if (!canClimb)
+            return false;
+
+        ChangeState(playerClimb);
+        return true;
+    }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
@@ -198,6 +207,19 @@ public class PlayerController : MonoBehaviour
         {
             isGround = true;
             Instantiate(foot, down.transform.position, Quaternion.identity);
+        }
+
+        if (other.CompareTag("Staircase"))
+        {
+            canClimb = true;
+        }
+    }
+    
+    public void OnLeaveLadder()
+    {
+        if (currentState == playerClimb)
+        {
+            ExitClimb();
         }
     }
 

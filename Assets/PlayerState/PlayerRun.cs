@@ -45,17 +45,24 @@ public class PlayerRun : IPlayerState
         
         if (Input.GetKeyDown(KeyCode.W))
         {
-            if (player.isClimb == true)
-            {
-                player.ChangeState(player.playerClimb);
-            }
-            
-            if (player.isClimb == false && player.isGround == true)
+            // Nếu đang ở vùng thang thì ưu tiên leo.
+            if (player.TryStartClimb())
+                return;
+
+            // Nếu không có thang và đang đứng trên đất thì nhảy.
+            if (player.isGround)
             {
                 player.isGround = false;
                 player.Jump();
                 player.ChangeState(player.playerJump);
+                return;
             }
+        }
+        
+        // Nhấn S khi ở vùng thang để bắt đầu leo xuống.
+        if (Input.GetKeyDown(KeyCode.S) && player.TryStartClimb())
+        {
+            return;
         }
     }
 
