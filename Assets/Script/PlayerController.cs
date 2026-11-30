@@ -179,7 +179,6 @@ public class PlayerController : MonoBehaviour
             }
         }
         */
-        Debug.Log("currentState: " + currentState);
         currentState.Update();
 
         if (changeCamera == true)

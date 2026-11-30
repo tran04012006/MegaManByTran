@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4961148506931754181}
   - component: {fileID: 8151760810815669205}
   m_Layer: 8
-  m_Name: Main Camera (1)
+  m_Name: 'Main Camera '
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147,7 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7258364189591582490}
   m_Layer: 8
-  m_Name: Down (1)
+  m_Name: Down
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -209,7 +209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8705220154495072491}
   m_Layer: 8
-  m_Name: Up (1)
+  m_Name: 'Up '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -240,7 +240,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3893138370862577669}
   m_Layer: 8
-  m_Name: BombDropPosition (1)
+  m_Name: 'BombDropPosition '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -255,7 +255,7 @@ Transform:
   m_GameObject: {fileID: 2838020187764048655}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.79, y: 4.01, z: 0}
+  m_LocalPosition: {x: -0.52, y: 7.41, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -274,7 +274,7 @@ GameObject:
   - component: {fileID: 5373280388202625001}
   - component: {fileID: 2861599546951379081}
   m_Layer: 8
-  m_Name: HP (1)
+  m_Name: 'HP '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -384,7 +384,7 @@ MonoBehaviour:
   - {fileID: 1021969386, guid: 9a230659d7358466395e6cc0f3a88e00, type: 3}
   - {fileID: -588184346, guid: 9a230659d7358466395e6cc0f3a88e00, type: 3}
   - {fileID: -1476264838, guid: 9a230659d7358466395e6cc0f3a88e00, type: 3}
-  pc: {fileID: 0}
+  pc: {fileID: 5482766822263863849}
   currentHPSprite: 0
   max: 17
 --- !u!114 &2861599546951379081
@@ -460,7 +460,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5190782907390407175}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.85, y: 0.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -579,7 +579,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 0
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -617,7 +617,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.013549805, y: 0.1072669}
+  m_Offset: {x: -0.3570032, y: 0.01903987}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -627,7 +627,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.0472336, y: 3.0443163}
+  m_Size: {x: 2.4237633, y: 2.820808}
   m_EdgeRadius: 0
 --- !u!114 &9109414036824211429
 MonoBehaviour:
@@ -657,19 +657,23 @@ MonoBehaviour:
   moveY: 0
   speed: 10
   swimSpeed: 4
-  jumpForce: 4
+  jumpForce: 17
   climSpeed: 10
+  canClimb: 0
   rb: {fileID: 0}
   bulletPrefab: {fileID: 8264760319671839443, guid: 34de0dcc7f5d65f429b69ecc5095e4ff, type: 3}
   isShooting: 0
   isClimb: 0
+  dead: 0
   h: {fileID: 0}
   isGround: 1
   isMoving: 0
   isClimbEnd: 0
+  playerDieSound: 0
   foot: {fileID: 932710704383210939, guid: 75a513a429aaa2d4c8c502d21d615059, type: 3}
   up: {fileID: 0}
-  down: {fileID: 0}
+  down: {fileID: 775134074121020171}
+  nuclearMonkeyAppear: 0
   cameraPos: {fileID: 8360963253672913646, guid: 688b734b7135d184baecbcf5838ed2b1, type: 3}
   typeWriterText: {fileID: 0}
 --- !u!1 &5475367720398113628
@@ -813,7 +817,7 @@ GameObject:
   - component: {fileID: 3564406641927260333}
   - component: {fileID: 3440003316070179322}
   m_Layer: 0
-  m_Name: Sound (1)
+  m_Name: 'Sound '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

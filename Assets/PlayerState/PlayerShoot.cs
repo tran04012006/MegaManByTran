@@ -45,9 +45,12 @@ public class PlayerShoot : IPlayerState
                 player.ChangeState(player.playerRun);
             }
             
-            if (Input.GetKeyDown(KeyCode.W))
+            if (Input.GetKeyDown(KeyCode.W) && player.isGround)
             {
-                player.ChangeState(player.playerJumpShoot);
+                player.isGround = false;
+                player.Jump();
+                player.ChangeState(player.playerJump);
+                return;
             }
         }
 
