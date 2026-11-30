@@ -57,6 +57,7 @@ public class Health : MonoBehaviour
             {
                 //pc.isDead(); //bao la player da chet
                 playerDie = true;
+                GameManager.Instance.gameOver();
             }
         }
         if (currentHPSprite <= 0)
@@ -64,7 +65,7 @@ public class Health : MonoBehaviour
             currentHPSprite = 0;
         }
         sr.sprite = healthPrites[(int)currentHPSprite]; 
-        Debug.Log("currentHPSprite: " + currentHPSprite);
+        //Debug.Log("currentHPSprite: " + currentHPSprite);
     }
     
 }
