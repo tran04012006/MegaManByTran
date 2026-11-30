@@ -57,6 +57,7 @@ public class Health : MonoBehaviour
             {
                 //pc.isDead(); //bao la player da chet
                 playerDie = true;
+                pc.Dead();
                 GameManager.Instance.gameOver();
             }
         }

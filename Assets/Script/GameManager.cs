@@ -141,7 +141,6 @@ public class GameManager : MonoBehaviour
     public void gameOver()
     {
         isGameOver = true;
-        playerController.ChangeState(playerController.playerDie);
         //instantiate gameover prefab hoac dung game
     }
 
