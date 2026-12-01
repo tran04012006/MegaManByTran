@@ -34,6 +34,13 @@ public class EnemyController : MonoBehaviour
             h.getHurt();
             TakeDamage();
         }
+        
+        if (other.gameObject.CompareTag("Player"))
+        {
+            //enemy dung vao player
+            PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
+            playerController.TakeDamage(damage);
+        }
     }
 
     // Update is called once per frame
@@ -42,6 +49,7 @@ public class EnemyController : MonoBehaviour
         
     }
     
+
     private void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Player"))

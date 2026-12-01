@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class EggController : MonoBehaviour
+public class EffectController : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Destroy(gameObject,0.2f);
     }
 
     // Update is called once per frame
@@ -13,4 +13,6 @@ public class EggController : MonoBehaviour
     {
         
     }
+    
+    
 }
