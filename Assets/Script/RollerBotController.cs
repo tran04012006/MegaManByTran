@@ -33,7 +33,7 @@ public class RollerBotController : EnemyController
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("currentState cua rollerbot: " + currentState);
+        //Debug.Log("currentState cua rollerbot: " + currentState);
         updateState(currentState);
     }
 

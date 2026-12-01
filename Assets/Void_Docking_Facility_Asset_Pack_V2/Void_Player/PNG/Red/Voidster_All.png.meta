@@ -1,0 +1,3198 @@
+fileFormatVersion: 2
+guid: a197f5c3ad7cdb045ab31af54cae842d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7062283237827517052
+    second: Voidster_All_0
+  - first:
+      213: 91263789858632515
+    second: Voidster_All_1
+  - first:
+      213: 6896129763495928864
+    second: Voidster_All_2
+  - first:
+      213: -3498955576996829471
+    second: Voidster_All_3
+  - first:
+      213: -8679266552695295959
+    second: Voidster_All_4
+  - first:
+      213: 533590607420694387
+    second: Voidster_All_5
+  - first:
+      213: -6417210780668759715
+    second: Voidster_All_6
+  - first:
+      213: 8543716459704782498
+    second: Voidster_All_7
+  - first:
+      213: 6338822151073857839
+    second: Voidster_All_8
+  - first:
+      213: -4279384767960772606
+    second: Voidster_All_9
+  - first:
+      213: 5136732966641715563
+    second: Voidster_All_10
+  - first:
+      213: -6235598337390790085
+    second: Voidster_All_11
+  - first:
+      213: 130986287048992540
+    second: Voidster_All_12
+  - first:
+      213: 3439719329647760524
+    second: Voidster_All_13
+  - first:
+      213: -7416169833348494951
+    second: Voidster_All_14
+  - first:
+      213: 2120591282754553449
+    second: Voidster_All_15
+  - first:
+      213: -7402847198518358102
+    second: Voidster_All_16
+  - first:
+      213: 3914279732523952112
+    second: Voidster_All_17
+  - first:
+      213: 3752395829483811647
+    second: Voidster_All_18
+  - first:
+      213: 2226252745499365702
+    second: Voidster_All_19
+  - first:
+      213: 3834389643968125849
+    second: Voidster_All_20
+  - first:
+      213: -705534002260310813
+    second: Voidster_All_21
+  - first:
+      213: -3745496052691226758
+    second: Voidster_All_22
+  - first:
+      213: 4790925033266288667
+    second: Voidster_All_23
+  - first:
+      213: -1324274032569044078
+    second: Voidster_All_24
+  - first:
+      213: -5100639294168498412
+    second: Voidster_All_25
+  - first:
+      213: 6031943380522742282
+    second: Voidster_All_26
+  - first:
+      213: -807163594924382279
+    second: Voidster_All_27
+  - first:
+      213: -7853003309114562423
+    second: Voidster_All_28
+  - first:
+      213: 6305395836698383018
+    second: Voidster_All_29
+  - first:
+      213: 5506810632079269124
+    second: Voidster_All_30
+  - first:
+      213: -1977514634392198299
+    second: Voidster_All_31
+  - first:
+      213: -7301191449355170821
+    second: Voidster_All_32
+  - first:
+      213: 2959314518410042352
+    second: Voidster_All_33
+  - first:
+      213: 7874282000061659214
+    second: Voidster_All_34
+  - first:
+      213: 4412170328782083843
+    second: Voidster_All_35
+  - first:
+      213: 4847947557712672001
+    second: Voidster_All_36
+  - first:
+      213: -633300230513463349
+    second: Voidster_All_37
+  - first:
+      213: 8676605954054854858
+    second: Voidster_All_38
+  - first:
+      213: 4118754528962607284
+    second: Voidster_All_39
+  - first:
+      213: 9214820367183726636
+    second: Voidster_All_40
+  - first:
+      213: -1721878154410522933
+    second: Voidster_All_41
+  - first:
+      213: 8330449484890496316
+    second: Voidster_All_42
+  - first:
+      213: -5982580058457665396
+    second: Voidster_All_43
+  - first:
+      213: -525757503736359216
+    second: Voidster_All_44
+  - first:
+      213: -8366695129566653579
+    second: Voidster_All_45
+  - first:
+      213: -1721447200853022680
+    second: Voidster_All_46
+  - first:
+      213: 8732549221944751351
+    second: Voidster_All_47
+  - first:
+      213: -2591724001013645415
+    second: Voidster_All_48
+  - first:
+      213: 6909107027043017630
+    second: Voidster_All_49
+  - first:
+      213: 3959371607051214314
+    second: Voidster_All_50
+  - first:
+      213: 1493147940483731478
+    second: Voidster_All_51
+  - first:
+      213: -5979978571487363668
+    second: Voidster_All_52
+  - first:
+      213: -5330757831044440040
+    second: Voidster_All_53
+  - first:
+      213: 5680620827631379813
+    second: Voidster_All_54
+  - first:
+      213: 4899149438381461918
+    second: Voidster_All_55
+  - first:
+      213: 1850676360771351831
+    second: Voidster_All_56
+  - first:
+      213: -4170503809105844354
+    second: Voidster_All_57
+  - first:
+      213: 1664370697480705658
+    second: Voidster_All_58
+  - first:
+      213: -6785566296211184322
+    second: Voidster_All_59
+  - first:
+      213: -8620646004153529985
+    second: Voidster_All_60
+  - first:
+      213: -5646273401238078246
+    second: Voidster_All_61
+  - first:
+      213: 4996596952341066587
+    second: Voidster_All_62
+  - first:
+      213: -6036035125919339042
+    second: Voidster_All_63
+  - first:
+      213: -5069886974969251339
+    second: Voidster_All_64
+  - first:
+      213: -6571774920980174053
+    second: Voidster_All_65
+  - first:
+      213: 8425197474540514608
+    second: Voidster_All_66
+  - first:
+      213: 8709625811634806196
+    second: Voidster_All_67
+  - first:
+      213: 7369093453942386548
+    second: Voidster_All_68
+  - first:
+      213: -2080283011345709592
+    second: Voidster_All_69
+  - first:
+      213: -5731978427230378395
+    second: Voidster_All_70
+  - first:
+      213: -1704558319042936106
+    second: Voidster_All_71
+  - first:
+      213: 3544700664746737349
+    second: Voidster_All_72
+  - first:
+      213: 121426309667468330
+    second: Voidster_All_73
+  - first:
+      213: 8841258953560953578
+    second: Voidster_All_74
+  - first:
+      213: 8834348111282165044
+    second: Voidster_All_75
+  - first:
+      213: 7362939006588503936
+    second: Voidster_All_76
+  - first:
+      213: -9201219458553400183
+    second: Voidster_All_77
+  - first:
+      213: -7495100840650425389
+    second: Voidster_All_78
+  - first:
+      213: -4787798547928951859
+    second: Voidster_All_79
+  - first:
+      213: 2427016808352777184
+    second: Voidster_All_80
+  - first:
+      213: -1329339852143016812
+    second: Voidster_All_81
+  - first:
+      213: 8436293584563024948
+    second: Voidster_All_82
+  - first:
+      213: 7602476634546251010
+    second: Voidster_All_83
+  - first:
+      213: -8280772846130770015
+    second: Voidster_All_84
+  - first:
+      213: 778552343186122474
+    second: Voidster_All_85
+  - first:
+      213: 1398961331992104752
+    second: Voidster_All_86
+  - first:
+      213: -1103319148582967494
+    second: Voidster_All_87
+  - first:
+      213: 7334563066502200298
+    second: Voidster_All_88
+  - first:
+      213: 8649466687628553123
+    second: Voidster_All_89
+  - first:
+      213: -2756528848199086447
+    second: Voidster_All_90
+  - first:
+      213: -3481537530254751072
+    second: Voidster_All_91
+  - first:
+      213: -7566587995276343703
+    second: Voidster_All_92
+  - first:
+      213: -5141392666505015637
+    second: Voidster_All_93
+  - first:
+      213: -7840688081395226064
+    second: Voidster_All_94
+  - first:
+      213: -9183625518629020386
+    second: Voidster_All_95
+  - first:
+      213: 7372870901014882645
+    second: Voidster_All_96
+  - first:
+      213: 3997942528470403529
+    second: Voidster_All_97
+  - first:
+      213: -683857288817111400
+    second: Voidster_All_98
+  - first:
+      213: 3981622522102404455
+    second: Voidster_All_99
+  - first:
+      213: 4975756975371099315
+    second: Voidster_All_100
+  - first:
+      213: 3361181022172268325
+    second: Voidster_All_101
+  - first:
+      213: -5823908655962403181
+    second: Voidster_All_102
+  - first:
+      213: 4067187503799729754
+    second: Voidster_All_103
+  - first:
+      213: 1654661692372315617
+    second: Voidster_All_104
+  - first:
+      213: 3365002637124730177
+    second: Voidster_All_105
+  - first:
+      213: 1473622208570938760
+    second: Voidster_All_106
+  - first:
+      213: 6093699557250150360
+    second: Voidster_All_107
+  - first:
+      213: -2227538631994784126
+    second: Voidster_All_108
+  - first:
+      213: 311264483645361083
+    second: Voidster_All_109
+  - first:
+      213: 3636196485976494610
+    second: Voidster_All_110
+  - first:
+      213: -8865956405852786469
+    second: Voidster_All_111
+  - first:
+      213: -3036972244889532332
+    second: Voidster_All_112
+  - first:
+      213: 1579486944300545936
+    second: Voidster_All_113
+  - first:
+      213: 1401834328401965558
+    second: Voidster_All_114
+  - first:
+      213: 5836887097538106916
+    second: Voidster_All_115
+  - first:
+      213: -8960332372351865310
+    second: Voidster_All_116
+  - first:
+      213: 5213324761308814372
+    second: Voidster_All_117
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Voidster_All_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 7
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485681210dabdfd90800000000000000
+      internalID: -7062283237827517052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_1
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 7
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343316feeeb344100800000000000000
+      internalID: 91263789858632515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_2
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0246c2e8b79f3bf50800000000000000
+      internalID: 6896129763495928864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e66b34e076317fc0800000000000000
+      internalID: -3498955576996829471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_4
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920faa71e0d0d8780800000000000000
+      internalID: -8679266552695295959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f9bc294d1b76700800000000000000
+      internalID: 533590607420694387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_6
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 7
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d517e697bcc71f6a0800000000000000
+      internalID: -6417210780668759715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_7
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 7
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae8c528ad0619670800000000000000
+      internalID: 8543716459704782498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_8
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 7
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f218221792508f750800000000000000
+      internalID: 6338822151073857839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_9
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 7
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2001b780a329c94c0800000000000000
+      internalID: -4279384767960772606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_10
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 7
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69c7b6ea67594740800000000000000
+      internalID: 5136732966641715563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_11
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a3ec98954b679a0800000000000000
+      internalID: -6235598337390790085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_12
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 7
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17a006855b51d100800000000000000
+      internalID: 130986287048992540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_13
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 7
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8413b281865cbf20800000000000000
+      internalID: 3439719329647760524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_14
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9998b4144d8741990800000000000000
+      internalID: -7416169833348494951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_15
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 7
+        width: 16
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966006a498add6d10800000000000000
+      internalID: 2120591282754553449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_16
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf41d5e1bdc34990800000000000000
+      internalID: -7402847198518358102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_17
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7e9909da0525630800000000000000
+      internalID: 3914279732523952112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_18
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 7
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f333a093020331430800000000000000
+      internalID: 3752395829483811647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_19
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6415abba31d35ee10800000000000000
+      internalID: 2226252745499365702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_20
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 7
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b1823d01d763530800000000000000
+      internalID: 3834389643968125849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_21
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 7
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4805220907536f0800000000000000
+      internalID: -705534002260310813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_22
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f26bf3f23550cc0800000000000000
+      internalID: -3745496052691226758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_23
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 7
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b181d513fe8cc7240800000000000000
+      internalID: 4790925033266288667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_24
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293b27f98cb3f9de0800000000000000
+      internalID: -1324274032569044078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_25
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 7
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fffa71693e639b0800000000000000
+      internalID: -5100639294168498412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_26
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 7
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02b355cb84c5b350800000000000000
+      internalID: 6031943380522742282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_27
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7a7e8acf06cc4f0800000000000000
+      internalID: -807163594924382279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_28
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 7
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988624ce817840390800000000000000
+      internalID: -7853003309114562423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_29
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa252a62b14418750800000000000000
+      internalID: 6305395836698383018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ddd62f71f1c6c40800000000000000
+      internalID: 5506810632079269124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_31
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 7
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563aae6dae47e84e0800000000000000
+      internalID: -1977514634392198299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_32
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfbc0186f05fcaa90800000000000000
+      internalID: -7301191449355170821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_33
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 7
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb9c7810e8911920800000000000000
+      internalID: 2959314518410042352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_34
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 7
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e487de262c1174d60800000000000000
+      internalID: 7874282000061659214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_35
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 7
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307139f898d2b3d30800000000000000
+      internalID: 4412170328782083843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_36
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 7
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105bf234e9e574340800000000000000
+      internalID: 4847947557712672001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_37
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 7
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf6214bbc01637f0800000000000000
+      internalID: -633300230513463349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_38
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac89a73052f796870800000000000000
+      internalID: 8676605954054854858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_39
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 7
+        width: 16
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8f8d70c61c82930800000000000000
+      internalID: 4118754528962607284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_40
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 7
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28450f3d4e91ef70800000000000000
+      internalID: 9214820367183726636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_41
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc60bd301f8aa18e0800000000000000
+      internalID: -1721878154410522933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_42
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 7
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ddb3e7ba3bb9370800000000000000
+      internalID: 8330449484890496316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_43
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c809b47422b99fca0800000000000000
+      internalID: -5982580058457665396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_44
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 7
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d65ccff55224b8f0800000000000000
+      internalID: -525757503736359216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_45
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573503abb1783eb80800000000000000
+      internalID: -8366695129566653579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_46
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828a09534e03c18e0800000000000000
+      internalID: -1721447200853022680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_47
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 7
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f471a5104f303970800000000000000
+      internalID: 8732549221944751351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_48
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 7
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f3abba0c8580cd0800000000000000
+      internalID: -2591724001013645415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_49
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 7
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93ed0e2c3412ef50800000000000000
+      internalID: 6909107027043017630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_50
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 7
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed1e0cbf7382f630800000000000000
+      internalID: 3959371607051214314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_51
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61093ad042ab8b410800000000000000
+      internalID: 1493147940483731478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_52
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 7
+        width: 24
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad3c0a2c29d20da0800000000000000
+      internalID: -5979978571487363668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_53
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 7
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810e6f80ff75506b0800000000000000
+      internalID: -5330757831044440040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_54
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56567a6ab8e95de40800000000000000
+      internalID: 5680620827631379813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_55
+      rect:
+        serializedVersion: 2
+        x: 1765
+        y: 7
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91184815764df340800000000000000
+      internalID: 4899149438381461918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_56
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 7
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7153df5485ceea910800000000000000
+      internalID: 1850676360771351831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_57
+      rect:
+        serializedVersion: 2
+        x: 1829
+        y: 7
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7725d3c1e46f16c0800000000000000
+      internalID: -4170503809105844354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_58
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 7
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7618e5c458091710800000000000000
+      internalID: 1664370697480705658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_59
+      rect:
+        serializedVersion: 2
+        x: 1887
+        y: 7
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e352872b763d4d1a0800000000000000
+      internalID: -6785566296211184322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_60
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 7
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f79c90422205d5880800000000000000
+      internalID: -8620646004153529985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_61
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 7
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcb77eb14864a1b0800000000000000
+      internalID: -5646273401238078246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_62
+      rect:
+        serializedVersion: 2
+        x: 1991
+        y: 6
+        width: 18
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53b61e747a775540800000000000000
+      internalID: 4996596952341066587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_63
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 5
+        width: 17
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd2cc38802bb3ca0800000000000000
+      internalID: -6036035125919339042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_64
+      rect:
+        serializedVersion: 2
+        x: 2055
+        y: 6
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9f39d58a424a9b0800000000000000
+      internalID: -5069886974969251339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_65
+      rect:
+        serializedVersion: 2
+        x: 2088
+        y: 5
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1be723378d5cc4a0800000000000000
+      internalID: -6571774920980174053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_66
+      rect:
+        serializedVersion: 2
+        x: 2120
+        y: 5
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d6188e6705ce470800000000000000
+      internalID: 8425197474540514608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_67
+      rect:
+        serializedVersion: 2
+        x: 2151
+        y: 5
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bdd015b78eced870800000000000000
+      internalID: 8709625811634806196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_68
+      rect:
+        serializedVersion: 2
+        x: 2185
+        y: 4
+        width: 15
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f64e60477444660800000000000000
+      internalID: 7369093453942386548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_69
+      rect:
+        serializedVersion: 2
+        x: 2216
+        y: 6
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5857c7f995123e0800000000000000
+      internalID: -2080283011345709592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_70
+      rect:
+        serializedVersion: 2
+        x: 2248
+        y: 5
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5662bb06dfbe370b0800000000000000
+      internalID: -5731978427230378395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_71
+      rect:
+        serializedVersion: 2
+        x: 2279
+        y: 6
+        width: 18
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2428e6d313858e0800000000000000
+      internalID: -1704558319042936106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_72
+      rect:
+        serializedVersion: 2
+        x: 2312
+        y: 5
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cef155597e413130800000000000000
+      internalID: 3544700664746737349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_73
+      rect:
+        serializedVersion: 2
+        x: 2338
+        y: 5
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24bd16d5946fa100800000000000000
+      internalID: 121426309667468330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_74
+      rect:
+        serializedVersion: 2
+        x: 2374
+        y: 5
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae21e3edc2672ba70800000000000000
+      internalID: 8841258953560953578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_75
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 4
+        width: 15
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435dd130dc8e99a70800000000000000
+      internalID: 8834348111282165044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_76
+      rect:
+        serializedVersion: 2
+        x: 2438
+        y: 6
+        width: 18
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0874396140a6e2660800000000000000
+      internalID: 7362939006588503936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_77
+      rect:
+        serializedVersion: 2
+        x: 2472
+        y: 6
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984338017a3be4080800000000000000
+      internalID: -9201219458553400183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_78
+      rect:
+        serializedVersion: 2
+        x: 2504
+        y: 6
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbbc450f7d0cf790800000000000000
+      internalID: -7495100840650425389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_79
+      rect:
+        serializedVersion: 2
+        x: 2536
+        y: 6
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3509666925e8db0800000000000000
+      internalID: -4787798547928951859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_80
+      rect:
+        serializedVersion: 2
+        x: 2568
+        y: 6
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e305c5adee7ea120800000000000000
+      internalID: 2427016808352777184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_81
+      rect:
+        serializedVersion: 2
+        x: 2600
+        y: 6
+        width: 17
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494ce37927c3d8de0800000000000000
+      internalID: -1329339852143016812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_82
+      rect:
+        serializedVersion: 2
+        x: 2628
+        y: 15
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43439c8515cb31570800000000000000
+      internalID: 8436293584563024948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_83
+      rect:
+        serializedVersion: 2
+        x: 2664
+        y: 11
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205265f283c618960800000000000000
+      internalID: 7602476634546251010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_84
+      rect:
+        serializedVersion: 2
+        x: 2692
+        y: 12
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afcca848f8c41d80800000000000000
+      internalID: -8280772846130770015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_85
+      rect:
+        serializedVersion: 2
+        x: 2726
+        y: 11
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae628ae2b39fdca00800000000000000
+      internalID: 778552343186122474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_86
+      rect:
+        serializedVersion: 2
+        x: 2757
+        y: 13
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f85ef5beb1a6310800000000000000
+      internalID: 1398961331992104752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_87
+      rect:
+        serializedVersion: 2
+        x: 2789
+        y: 13
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3763da741930b0f0800000000000000
+      internalID: -1103319148582967494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_88
+      rect:
+        serializedVersion: 2
+        x: 2823
+        y: 6
+        width: 19
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb3091bf3a99c560800000000000000
+      internalID: 7334563066502200298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_89
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 6
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abaca42024190870800000000000000
+      internalID: 8649466687628553123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_90
+      rect:
+        serializedVersion: 2
+        x: 2884
+        y: 6
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e0af50e97deb9d0800000000000000
+      internalID: -2756528848199086447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_91
+      rect:
+        serializedVersion: 2
+        x: 2912
+        y: 6
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa89fcef081fafc0800000000000000
+      internalID: -3481537530254751072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_92
+      rect:
+        serializedVersion: 2
+        x: 2947
+        y: 6
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96681dbce441ef690800000000000000
+      internalID: -7566587995276343703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_93
+      rect:
+        serializedVersion: 2
+        x: 2983
+        y: 6
+        width: 17
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae8b2e2c9a16a8b0800000000000000
+      internalID: -5141392666505015637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_94
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 15
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a6cc15bb7403390800000000000000
+      internalID: -7840688081395226064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_95
+      rect:
+        serializedVersion: 2
+        x: 3044
+        y: 11
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d97eb6f353d8080800000000000000
+      internalID: -9183625518629020386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_96
+      rect:
+        serializedVersion: 2
+        x: 3074
+        y: 12
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5596ec57503b15660800000000000000
+      internalID: 7372870901014882645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_97
+      rect:
+        serializedVersion: 2
+        x: 3110
+        y: 11
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9c7e13c8b8b7730800000000000000
+      internalID: 3997942528470403529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_98
+      rect:
+        serializedVersion: 2
+        x: 3141
+        y: 13
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e8ef64b637286f0800000000000000
+      internalID: -683857288817111400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_99
+      rect:
+        serializedVersion: 2
+        x: 3173
+        y: 13
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765db9b9690914730800000000000000
+      internalID: 3981622522102404455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_100
+      rect:
+        serializedVersion: 2
+        x: 3207
+        y: 7
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc9aad3b907d0540800000000000000
+      internalID: 4975756975371099315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_101
+      rect:
+        serializedVersion: 2
+        x: 3236
+        y: 7
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527cc54d45055ae20800000000000000
+      internalID: 3361181022172268325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_102
+      rect:
+        serializedVersion: 2
+        x: 3271
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ec90d0fe15d2fa0800000000000000
+      internalID: -5823908655962403181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_103
+      rect:
+        serializedVersion: 2
+        x: 3303
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ef3ee5c7d817830800000000000000
+      internalID: 4067187503799729754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_104
+      rect:
+        serializedVersion: 2
+        x: 3335
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed6c4dda0a86f610800000000000000
+      internalID: 1654661692372315617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_105
+      rect:
+        serializedVersion: 2
+        x: 3367
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d7216e114e2be20800000000000000
+      internalID: 3365002637124730177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_106
+      rect:
+        serializedVersion: 2
+        x: 3399
+        y: 7
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8855ff2579b537410800000000000000
+      internalID: 1473622208570938760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_107
+      rect:
+        serializedVersion: 2
+        x: 3430
+        y: 7
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfa9d5267b219450800000000000000
+      internalID: 6093699557250150360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_108
+      rect:
+        serializedVersion: 2
+        x: 3463
+        y: 7
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286cd7c8a613611e0800000000000000
+      internalID: -2227538631994784126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_109
+      rect:
+        serializedVersion: 2
+        x: 3488
+        y: 7
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb80e21665d15400800000000000000
+      internalID: 311264483645361083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_110
+      rect:
+        serializedVersion: 2
+        x: 3523
+        y: 7
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2121728407d567230800000000000000
+      internalID: 3636196485976494610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_111
+      rect:
+        serializedVersion: 2
+        x: 3559
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0bb0b6f9bc5f480800000000000000
+      internalID: -8865956405852786469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_112
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45883a675d18ad5d0800000000000000
+      internalID: -3036972244889532332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_113
+      rect:
+        serializedVersion: 2
+        x: 3623
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097b662e1077be510800000000000000
+      internalID: 1579486944300545936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_114
+      rect:
+        serializedVersion: 2
+        x: 3655
+        y: 7
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1f85af4e0547310800000000000000
+      internalID: 1401834328401965558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_115
+      rect:
+        serializedVersion: 2
+        x: 3680
+        y: 7
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426d1dad3e9c00150800000000000000
+      internalID: 5836887097538106916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_116
+      rect:
+        serializedVersion: 2
+        x: 3715
+        y: 7
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ea8846e2186a380800000000000000
+      internalID: -8960332372351865310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Voidster_All_117
+      rect:
+        serializedVersion: 2
+        x: 3751
+        y: 7
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c5f80cf33795840800000000000000
+      internalID: 5213324761308814372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Voidster_All_0: -7062283237827517052
+      Voidster_All_1: 91263789858632515
+      Voidster_All_10: 5136732966641715563
+      Voidster_All_100: 4975756975371099315
+      Voidster_All_101: 3361181022172268325
+      Voidster_All_102: -5823908655962403181
+      Voidster_All_103: 4067187503799729754
+      Voidster_All_104: 1654661692372315617
+      Voidster_All_105: 3365002637124730177
+      Voidster_All_106: 1473622208570938760
+      Voidster_All_107: 6093699557250150360
+      Voidster_All_108: -2227538631994784126
+      Voidster_All_109: 311264483645361083
+      Voidster_All_11: -6235598337390790085
+      Voidster_All_110: 3636196485976494610
+      Voidster_All_111: -8865956405852786469
+      Voidster_All_112: -3036972244889532332
+      Voidster_All_113: 1579486944300545936
+      Voidster_All_114: 1401834328401965558
+      Voidster_All_115: 5836887097538106916
+      Voidster_All_116: -8960332372351865310
+      Voidster_All_117: 5213324761308814372
+      Voidster_All_12: 130986287048992540
+      Voidster_All_13: 3439719329647760524
+      Voidster_All_14: -7416169833348494951
+      Voidster_All_15: 2120591282754553449
+      Voidster_All_16: -7402847198518358102
+      Voidster_All_17: 3914279732523952112
+      Voidster_All_18: 3752395829483811647
+      Voidster_All_19: 2226252745499365702
+      Voidster_All_2: 6896129763495928864
+      Voidster_All_20: 3834389643968125849
+      Voidster_All_21: -705534002260310813
+      Voidster_All_22: -3745496052691226758
+      Voidster_All_23: 4790925033266288667
+      Voidster_All_24: -1324274032569044078
+      Voidster_All_25: -5100639294168498412
+      Voidster_All_26: 6031943380522742282
+      Voidster_All_27: -807163594924382279
+      Voidster_All_28: -7853003309114562423
+      Voidster_All_29: 6305395836698383018
+      Voidster_All_3: -3498955576996829471
+      Voidster_All_30: 5506810632079269124
+      Voidster_All_31: -1977514634392198299
+      Voidster_All_32: -7301191449355170821
+      Voidster_All_33: 2959314518410042352
+      Voidster_All_34: 7874282000061659214
+      Voidster_All_35: 4412170328782083843
+      Voidster_All_36: 4847947557712672001
+      Voidster_All_37: -633300230513463349
+      Voidster_All_38: 8676605954054854858
+      Voidster_All_39: 4118754528962607284
+      Voidster_All_4: -8679266552695295959
+      Voidster_All_40: 9214820367183726636
+      Voidster_All_41: -1721878154410522933
+      Voidster_All_42: 8330449484890496316
+      Voidster_All_43: -5982580058457665396
+      Voidster_All_44: -525757503736359216
+      Voidster_All_45: -8366695129566653579
+      Voidster_All_46: -1721447200853022680
+      Voidster_All_47: 8732549221944751351
+      Voidster_All_48: -2591724001013645415
+      Voidster_All_49: 6909107027043017630
+      Voidster_All_5: 533590607420694387
+      Voidster_All_50: 3959371607051214314
+      Voidster_All_51: 1493147940483731478
+      Voidster_All_52: -5979978571487363668
+      Voidster_All_53: -5330757831044440040
+      Voidster_All_54: 5680620827631379813
+      Voidster_All_55: 4899149438381461918
+      Voidster_All_56: 1850676360771351831
+      Voidster_All_57: -4170503809105844354
+      Voidster_All_58: 1664370697480705658
+      Voidster_All_59: -6785566296211184322
+      Voidster_All_6: -6417210780668759715
+      Voidster_All_60: -8620646004153529985
+      Voidster_All_61: -5646273401238078246
+      Voidster_All_62: 4996596952341066587
+      Voidster_All_63: -6036035125919339042
+      Voidster_All_64: -5069886974969251339
+      Voidster_All_65: -6571774920980174053
+      Voidster_All_66: 8425197474540514608
+      Voidster_All_67: 8709625811634806196
+      Voidster_All_68: 7369093453942386548
+      Voidster_All_69: -2080283011345709592
+      Voidster_All_7: 8543716459704782498
+      Voidster_All_70: -5731978427230378395
+      Voidster_All_71: -1704558319042936106
+      Voidster_All_72: 3544700664746737349
+      Voidster_All_73: 121426309667468330
+      Voidster_All_74: 8841258953560953578
+      Voidster_All_75: 8834348111282165044
+      Voidster_All_76: 7362939006588503936
+      Voidster_All_77: -9201219458553400183
+      Voidster_All_78: -7495100840650425389
+      Voidster_All_79: -4787798547928951859
+      Voidster_All_8: 6338822151073857839
+      Voidster_All_80: 2427016808352777184
+      Voidster_All_81: -1329339852143016812
+      Voidster_All_82: 8436293584563024948
+      Voidster_All_83: 7602476634546251010
+      Voidster_All_84: -8280772846130770015
+      Voidster_All_85: 778552343186122474
+      Voidster_All_86: 1398961331992104752
+      Voidster_All_87: -1103319148582967494
+      Voidster_All_88: 7334563066502200298
+      Voidster_All_89: 8649466687628553123
+      Voidster_All_9: -4279384767960772606
+      Voidster_All_90: -2756528848199086447
+      Voidster_All_91: -3481537530254751072
+      Voidster_All_92: -7566587995276343703
+      Voidster_All_93: -5141392666505015637
+      Voidster_All_94: -7840688081395226064
+      Voidster_All_95: -9183625518629020386
+      Voidster_All_96: 7372870901014882645
+      Voidster_All_97: 3997942528470403529
+      Voidster_All_98: -683857288817111400
+      Voidster_All_99: 3981622522102404455
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

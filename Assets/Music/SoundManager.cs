@@ -104,10 +104,10 @@ public class SoundManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("currentSound: " + currentSound);
+        //Debug.Log("currentSound: " + currentSound);
         updateSoundID(currentSound);
 
-        Debug.Log("runSource: " + runSource.isPlaying);
+        //Debug.Log("runSource: " + runSource.isPlaying);
 
     }
 

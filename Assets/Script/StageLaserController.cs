@@ -7,12 +7,12 @@ public class StageLaserController : MonoBehaviour
     public GameObject pointA, pointB;
 
     public float speed = 3f;
-    public float damage = 4f;
-    
+    public float damage = 1f;
+    private Hurt h;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        h = GetComponent<Hurt>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -20,7 +20,7 @@ public class StageLaserController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             PlayerController playerController = other.GetComponent<PlayerController>();
-            //playerController.isAttack(damage);
+            playerController.TakeDamage(damage);
         }
     }
 

@@ -106338,14 +106338,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 2926706672570101814, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: ad24a8d17e007b94bb7192a7ef7fef37, type: 2}
-    - target: {fileID: 2926706672570101814, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: -6948183738390589007, guid: ad24a8d17e007b94bb7192a7ef7fef37, type: 2}
     - target: {fileID: 5582420819632237235, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -109859,11 +109851,6 @@ Transform:
   - {fileID: 379674310}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1596453666 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 775134074121020171, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-  m_PrefabInstance: {fileID: 2907439082962601603}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1625732880
 GameObject:
   m_ObjectHideFlags: 0
@@ -221586,73 +221573,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 758534878739953936, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: 'Main Camera '
-      objectReference: {fileID: 0}
-    - target: {fileID: 775134074121020171, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: Down
-      objectReference: {fileID: 0}
-    - target: {fileID: 1765962759441333038, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2482054927805866198, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: 'Up '
-      objectReference: {fileID: 0}
-    - target: {fileID: 2838020187764048655, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: 'BombDropPosition '
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575773467126254847, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Size.x
-      value: 2.4237633
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575773467126254847, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Size.y
-      value: 2.820808
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575773467126254847, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.3570032
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575773467126254847, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.01903987
-      objectReference: {fileID: 0}
-    - target: {fileID: 3752506138357366254, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: 'HP '
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893138370862577669, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893138370862577669, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 7.41
-      objectReference: {fileID: 0}
     - target: {fileID: 5190782907390407175, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
       propertyPath: m_Name
       value: Player        Variant(Clone) (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5373280388202625001, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: pc
-      value: 
-      objectReference: {fileID: 847767922}
-    - target: {fileID: 5482766822263863849, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: down
-      value: 
-      objectReference: {fileID: 1596453666}
-    - target: {fileID: 5482766822263863849, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: jumpForce
-      value: 17
-      objectReference: {fileID: 0}
-    - target: {fileID: 8510973732799994334, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
-      propertyPath: m_Name
-      value: 'Sound '
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

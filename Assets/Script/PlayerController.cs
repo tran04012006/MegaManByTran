@@ -185,7 +185,17 @@ public class PlayerController : MonoBehaviour
         {
             ChangeCamera();
         }
-        
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            Debug.Log("nhan w!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+            Debug.Log(
+                "------------------------------------" +
+                $"[LADDER W] state={currentState}, moveY={moveY}, " +
+                $"canClimb={canClimb}, ladders={nearbyLadders.Count}, " +
+                $"tops={nearbyLadderTops.Count}, ground={isGround}, " +
+                $"isClimb={isClimb}, dead={dead}", this);
+            Debug.Log("---------------------------------");
+        }
     }
     public void RegisterLadder(Collider2D ladder)
 {
@@ -392,6 +402,7 @@ private void ReleaseLadder()
 
     public void ChangeState(IPlayerState newState)
     {
+        Debug.Log($"[LADDER STATE] {currentState} -> {newState}", this);
         currentState?.Exit();
     
         if (isClimb &&

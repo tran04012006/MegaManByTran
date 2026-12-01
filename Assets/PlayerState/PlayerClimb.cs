@@ -2,7 +2,7 @@
 
 public class PlayerClimb : IPlayerState
 {
-    private const float HandSwitchInterval = 0.25f;
+    private const float HandSwitchInterval = 0.1f;
 
     private readonly PlayerController player;
     private readonly Animator animator;
