@@ -13,6 +13,7 @@ public class BarrelBotNoBarrelController : MonoBehaviour
     public bool isRight = false;
     private BoxCollider2D _boxCollider2D;
     public Slider slider;
+    private bool firstAppear = true;
 
     public enum EnemyState
     {
@@ -78,11 +79,18 @@ public class BarrelBotNoBarrelController : MonoBehaviour
 
     void ColliderDown()
     {
+        _boxCollider2D.enabled = false;
+        //_boxCollider2D.offset = new Vector2(_boxCollider2D.offset.x, -2);
+    }
+    
+    public void ColliderDownFirst()
+    {
         _boxCollider2D.offset = new Vector2(_boxCollider2D.offset.x, -2);
     }
     
     void ColliderUp()
     {
+        _boxCollider2D.enabled = true;
         _boxCollider2D.offset = new Vector2(_boxCollider2D.offset.x, -0.7f);
     }
 }
