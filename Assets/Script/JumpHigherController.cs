@@ -7,7 +7,7 @@ public class JumpHigherController : MonoBehaviour
     private SpriteRenderer sr;
     public GameObject particleEffect;
     public GameObject disapear;
-
+    public bool disappearBool = false;
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -17,6 +17,7 @@ public class JumpHigherController : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            disappearBool = true;
             PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
             StartCoroutine(JumpHigher(playerController));
             sr.enabled = false;

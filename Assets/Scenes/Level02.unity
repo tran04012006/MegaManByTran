@@ -179062,6 +179062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JumpHigherController
   particleEffect: {fileID: 2726733366710294794, guid: a11adbfba1f05b7459f44f6a3868f3d7, type: 3}
   disapear: {fileID: 8961923354106971400, guid: c3de3791a85b2584f899550da18b0aa0, type: 3}
+  disappearBool: 0
 --- !u!95 &816338116
 Animator:
   serializedVersion: 7
@@ -180135,6 +180136,53 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &923712129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 923712131}
+  - component: {fileID: 923712130}
+  m_Layer: 0
+  m_Name: SpawnJumpHigher
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &923712130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923712129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc36fadbd2680744dabe6fe61e9ec6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnJumpHigherController
+  appearEffect: {fileID: 9166613793475097612, guid: 8eaa6255ba8f6ff45b705c4dbfd2b130, type: 3}
+  JumpHigherPrefab: {fileID: 1563848966}
+  waitTime: 5
+--- !u!4 &923712131
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923712129}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.4, y: 38.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &976451840
 GameObject:
   m_ObjectHideFlags: 0
@@ -181100,6 +181148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JumpHigherController
   particleEffect: {fileID: 2726733366710294794, guid: a11adbfba1f05b7459f44f6a3868f3d7, type: 3}
   disapear: {fileID: 8961923354106971400, guid: c3de3791a85b2584f899550da18b0aa0, type: 3}
+  disappearBool: 0
 --- !u!95 &1307699072
 Animator:
   serializedVersion: 7
@@ -182469,6 +182518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JumpHigherController
   particleEffect: {fileID: 2726733366710294794, guid: a11adbfba1f05b7459f44f6a3868f3d7, type: 3}
   disapear: {fileID: 8961923354106971400, guid: c3de3791a85b2584f899550da18b0aa0, type: 3}
+  disappearBool: 0
 --- !u!95 &1563848970
 Animator:
   serializedVersion: 7
@@ -183048,6 +183098,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JumpHigherController
   particleEffect: {fileID: 2726733366710294794, guid: a11adbfba1f05b7459f44f6a3868f3d7, type: 3}
   disapear: {fileID: 8961923354106971400, guid: c3de3791a85b2584f899550da18b0aa0, type: 3}
+  disappearBool: 0
 --- !u!95 &1755020891
 Animator:
   serializedVersion: 7
@@ -183252,6 +183303,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JumpHigherController
   particleEffect: {fileID: 2726733366710294794, guid: a11adbfba1f05b7459f44f6a3868f3d7, type: 3}
   disapear: {fileID: 8961923354106971400, guid: c3de3791a85b2584f899550da18b0aa0, type: 3}
+  disappearBool: 0
 --- !u!95 &1834211553
 Animator:
   serializedVersion: 7
@@ -184599,4 +184651,5 @@ SceneRoots:
   - {fileID: 787236878}
   - {fileID: 1256355651}
   - {fileID: 1881148961}
+  - {fileID: 923712131}
   - {fileID: 1987744084}

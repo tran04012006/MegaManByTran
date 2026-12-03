@@ -4,31 +4,54 @@ using UnityEngine;
 public class SpawnJumpHigherController : MonoBehaviour
 {
     public GameObject appearEffect;
-
-    public GameObject JumpHigherPrefab;
+    public JumpHigherController jumpHigherPrefab;
+    public JumpHigherController initialItem;
     public float waitTime = 10f;
 
-    private JumpHigherController jumpHigherController;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        jumpHigherController = JumpHigherPrefab.GetComponent<JumpHigherController>();
-    }
+    private JumpHigherController currentItem;
+    private bool isRespawning;
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        if (jumpHigherController.disappearBool == true)
+        currentItem = initialItem;
+
+        if (currentItem == null)
         {
-            StartCoroutine(Spawn());
+            SpawnItem();
         }
     }
 
-    IEnumerator Spawn()
+    private void Update()
+    {
+        if (isRespawning || currentItem == null || !currentItem.disappearBool)
+        {
+            return;
+        }
+
+        isRespawning = true;
+        StartCoroutine(Respawn());
+    }
+
+    private IEnumerator Respawn()
     {
         yield return new WaitForSeconds(waitTime);
-        Instantiate(appearEffect, gameObject.transform.position, Quaternion.identity);
-        yield return new WaitForSeconds(0.5f);
-        Instantiate(JumpHigherPrefab, gameObject.transform.position,Quaternion.identity);
+
+        if (appearEffect != null)
+        {
+            Instantiate(appearEffect, transform.position, Quaternion.identity);
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        SpawnItem();
+        isRespawning = false;
+    }
+
+    private void SpawnItem()
+    {
+        currentItem = Instantiate(
+            jumpHigherPrefab,
+            transform.position,
+            Quaternion.identity
+        );
     }
 }
