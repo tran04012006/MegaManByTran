@@ -180166,7 +180166,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnJumpHigherController
   appearEffect: {fileID: 9166613793475097612, guid: 8eaa6255ba8f6ff45b705c4dbfd2b130, type: 3}
-  JumpHigherPrefab: {fileID: 1563848966}
+  jumpHigherPrefab: {fileID: 9214577288315683512, guid: c2cc88c534101f74fb1347d56cd1680a, type: 3}
+  initialItem: {fileID: 1563848969}
   waitTime: 5
 --- !u!4 &923712131
 Transform:

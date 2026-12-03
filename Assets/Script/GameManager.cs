@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 { 
     public static GameManager Instance { get; private set; }
@@ -74,35 +75,20 @@ public class GameManager : MonoBehaviour
         //chuan bi chuyen sang scene tiep theo
     }
 
-    void onSceneLoad(Scene scene, LoadSceneMode loadSceneMode)
+    private void onSceneLoad(Scene scene, LoadSceneMode loadSceneMode)
     {
-        Debug.Log("onSceneLoad");
-        //unity tu goi class nay
-        
-        //lay ra noi chua file json
-        string path =  Application.persistentDataPath + "/SaveData.json";
-        if (File.Exists(path) == true)
+        string path = Path.Combine(Application.persistentDataPath, "SaveData.json");
+    
+        if (File.Exists(path))
         {
             string json = File.ReadAllText(path);
             SaveData saveData = JsonUtility.FromJson<SaveData>(json);
-            
-            //cap nhat score
-            ScoreUpdate scoreUI = FindFirstObjectByType<ScoreUpdate>();
-            if (scoreUI != null)
-            {
-                Debug.Log("score trong scene 2 = " + saveData.score);
-                scoreUI.UpdateScore(saveData.score);
-                //cap nhat lai score trong GameManger
-                this.score = saveData.score;
-            }            
-            //delete de no ko con giu lai data cu nua
+    
+            score = saveData.score;
             File.Delete(path);
         }
-        else
-        {
-            //cap nhat score
-            
-        }
+    
+        onScoreChange?.Invoke(score);
     }
     
     public void SaveCheckPoint(string sceneName, int checkPoint, float hp, int score)

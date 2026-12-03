@@ -10,9 +10,7 @@ public class ScoreUI : MonoBehaviour
     [SerializeField] Color flashColor = new Color(1f, 0.92f, 0.3f);
 
     Coroutine flashRoutine;
-
-    void Start() => UpdateText(0);
-
+    
     public void SetScore(int score)
     {
         UpdateText(score);

@@ -25,10 +25,9 @@ public class ScoreUpdate : MonoBehaviour
         GameManager.Instance.onScoreChange -= UpdateScore; //dang ki su kien
     }
 
-    public void UpdateScore(int points)
+    public void UpdateScore(int totalScore)
     {
-        GameManager.Instance.score += points;
-        scoreUI.SetScore(GameManager.Instance.score);
+        scoreUI.SetScore(totalScore);
     }
     // Update is called once per frame
     void Update()
