@@ -111,7 +111,8 @@ public class GameManager : MonoBehaviour
        saveData.sceneName = sceneName;
        saveData.checkPoint = checkPoint;
        saveData.health = hp;
-       saveData.score = score;
+       //ko luu score
+       saveData.score = 0;
        string json = JsonUtility.ToJson(saveData);
        string path = Application.persistentDataPath + "/SaveData.json";
        File.WriteAllText(path, json);
