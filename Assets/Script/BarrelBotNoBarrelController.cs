@@ -29,6 +29,7 @@ public class BarrelBotNoBarrelController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         _boxCollider2D = GetComponent<BoxCollider2D>();
         slider.gameObject.SetActive(false);
+        _animator.SetInteger("Status", (int)EnemyState.Idle);
     }
 
     // Update is called once per frame
@@ -39,7 +40,7 @@ public class BarrelBotNoBarrelController : MonoBehaviour
             attackPattern = true;
             slider.gameObject.SetActive(true);
             SoundManager.Instance.currentSound = SoundManager.SoundID.Appear;
-            StartCoroutine(AttackPattern());
+            AttackPattern();
         }
         
         //con nay se luon xoay theo player
@@ -65,16 +66,11 @@ public class BarrelBotNoBarrelController : MonoBehaviour
         }
     }
 
-    IEnumerator AttackPattern()
+    void AttackPattern()
     {
-        while (true)
-        {
+
             _animator.SetInteger("Status", (int)EnemyState.Shoot);
-            yield return new WaitForSeconds(2.1f);
-            
-            _animator.SetInteger("Status", (int)EnemyState.Idle);
-            yield return new WaitForSeconds(4f);
-        }
+        
     }
 
     void ColliderDown()
