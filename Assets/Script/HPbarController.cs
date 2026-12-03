@@ -15,7 +15,8 @@ public class HPbarController : MonoBehaviour
     {
         slider = GetComponent<Slider>();
         EnemyController enemyController = GetComponent<EnemyController>();
-        slider.maxValue = enemyController.hp;
+        if (enemyController != null)
+            slider.maxValue = enemyController.hp;
     }
 
     private void OnEnable()
