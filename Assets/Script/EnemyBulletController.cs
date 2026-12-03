@@ -59,7 +59,7 @@ public class EnemyBulletController : MonoBehaviour
     public virtual void Update()
     {
         //cau lenh di chuyen nhan vat kha hay
-        Debug.Log(isRight);
+        //Debug.Log(isRight);
         if (isRight == true) //di ve ben phai
         {
             sr.flipX = true;

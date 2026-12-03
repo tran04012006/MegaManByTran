@@ -32,7 +32,7 @@ public class MainMenu : MonoBehaviour
         Debug.Log("Play");
         //truyen vao ten cua scene
         _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("Choose");
+        SceneManager.LoadScene("Story");
     }
 
     public void Exit()

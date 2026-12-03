@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 /*
  private enum PlayerState
     {
@@ -24,6 +25,14 @@ using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    private readonly List<Collider2D> nearbyLadders = new List<Collider2D>();
+    private readonly List<Collider2D> nearbyLadderTops = new List<Collider2D>();
+    private readonly RaycastHit2D[] ladderGroundHits = new RaycastHit2D[8];
+
+    private Collider2D activeLadder;
+    private RigidbodyType2D originalBodyType;
+    private float ladderX;
+    private float climbTopY;
     
     [Header("Movement")]
     public float moveX, moveY;
@@ -119,7 +128,12 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         Movement();
-        Direction();
+        
+        if (!isClimb)
+            Direction();
+
+        if (dead && currentState != playerDie)
+            ChangeState(playerDie);
         /*
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -127,6 +141,8 @@ public class PlayerController : MonoBehaviour
             {
                 ChangeState(playerShoot);
             }
+            
+    
             else
             {
                 if (isClimb == false)
@@ -163,23 +179,154 @@ public class PlayerController : MonoBehaviour
             }
         }
         */
-        Debug.Log("currentState: " + currentState);
         currentState.Update();
 
         if (changeCamera == true)
         {
             ChangeCamera();
         }
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            Debug.Log("nhan w!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+            Debug.Log(
+                "------------------------------------" +
+                $"[LADDER W] state={currentState}, moveY={moveY}, " +
+                $"canClimb={canClimb}, ladders={nearbyLadders.Count}, " +
+                $"tops={nearbyLadderTops.Count}, ground={isGround}, " +
+                $"isClimb={isClimb}, dead={dead}", this);
+            Debug.Log("---------------------------------");
+        }
     }
-    
-    public bool TryStartClimb()
-    {
-        if (!canClimb)
-            return false;
+    public void RegisterLadder(Collider2D ladder)
+{
+    if (!nearbyLadders.Contains(ladder))
+        nearbyLadders.Add(ladder);
 
-        ChangeState(playerClimb);
-        return true;
+    canClimb = nearbyLadders.Count > 0;
+}
+
+public void UnregisterLadder(Collider2D ladder)
+{
+    nearbyLadders.Remove(ladder);
+    canClimb = nearbyLadders.Count > 0;
+}
+
+public bool TryStartClimb()
+{
+    if (dead || isClimb || !canClimb || moveY == 0f)
+        return false;
+
+    Collider2D nearest = null;
+    float nearestDistance = float.PositiveInfinity;
+
+    foreach (Collider2D ladder in nearbyLadders)
+    {
+        if (ladder == null)
+            continue;
+
+        float distance = Mathf.Abs(ladder.bounds.center.x - rb.position.x);
+        if (distance < nearestDistance)
+        {
+            nearest = ladder;
+            nearestDistance = distance;
+        }
     }
+
+    if (nearest == null)
+        return false;
+
+    Collider2D top = FindLadderTop(nearest);
+
+    // Bắt đầu đi xuống từ vùng miệng thang.
+    if (moveY < 0f && top == null)
+        return false;
+
+    // Đang đứng trên miệng thang thì W vẫn có thể dùng để nhảy.
+    if (moveY > 0f && isGround && top != null)
+        return false;
+
+    activeLadder = nearest;
+    ladderX = nearest.bounds.center.x;
+    originalBodyType = rb.bodyType;
+
+    rb.bodyType = RigidbodyType2D.Kinematic;
+    rb.linearVelocity = Vector2.zero;
+    rb.position = new Vector2(ladderX, rb.position.y);
+
+    isGround = false;
+    isClimb = true;
+    ChangeState(playerClimb);
+    return true;
+}
+
+private Collider2D FindLadderTop(Collider2D ladder)
+{
+    if (ladder == null)
+        return null;
+
+    float centerX = ladder.bounds.center.x;
+    foreach (Collider2D top in nearbyLadderTops)
+    {
+        if (top != null && centerX >= top.bounds.min.x && centerX <= top.bounds.max.x)
+            return top;
+    }
+
+    return null;
+}
+
+public bool TryFinishClimbAtTop()
+{
+    Collider2D top = FindLadderTop(activeLadder);
+    if (moveY <= 0f || top == null)
+        return false;
+
+    Collider2D playerCollider = GetComponent<Collider2D>();
+    float feetOffset = rb.position.y - playerCollider.bounds.min.y;
+
+    climbTopY = Mathf.Max(rb.position.y, top.bounds.max.y + feetOffset);
+    isClimbEnd = true;
+    rb.linearVelocity = Vector2.zero;
+
+    ChangeState(climbEndPoint);
+    return true;
+}
+
+private bool HasGroundBelow(float distance)
+{
+    ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
+    int count = rb.Cast(Vector2.down, filter, ladderGroundHits, distance);
+
+    for (int i = 0; i < count; i++)
+    {
+        RaycastHit2D hit = ladderGroundHits[i];
+        if (hit.collider.CompareTag("isGround") && hit.normal.y > 0.5f)
+            return true;
+    }
+
+    return false;
+}
+
+public void ExitClimb()
+{
+    isGround = HasGroundBelow(0.06f);
+
+    if (!isGround)
+        ChangeState(playerJump);
+    else if (moveX == 0f)
+        ChangeState(_playerIdle);
+    else
+        ChangeState(playerRun);
+}
+
+private void ReleaseLadder()
+{
+    rb.bodyType = originalBodyType;
+    rb.linearVelocity = Vector2.zero;
+    activeLadder = null;
+    isClimb = false;
+    isClimbEnd = false;
+}
+
 
     private void OnCollisionEnter2D(Collision2D other)
     {
@@ -189,15 +336,18 @@ public class PlayerController : MonoBehaviour
             Instantiate(foot, down.transform.position, Quaternion.identity);
         }
     }
+    
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("ClimbEndPoint"))
+            nearbyLadderTops.Remove(other);
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
 
-        if (other.gameObject.CompareTag("ClimbEndPoint"))
-        {
-            isClimbEnd = true;
-        }
-        
+        if (other.CompareTag("ClimbEndPoint") && !nearbyLadderTops.Contains(other))
+            nearbyLadderTops.Add(other);
         if (other.gameObject.CompareTag("ChangeCamera"))
         {
             changeCamera = true;
@@ -207,11 +357,6 @@ public class PlayerController : MonoBehaviour
         {
             isGround = true;
             Instantiate(foot, down.transform.position, Quaternion.identity);
-        }
-
-        if (other.CompareTag("Staircase"))
-        {
-            canClimb = true;
         }
     }
     
@@ -257,13 +402,65 @@ public class PlayerController : MonoBehaviour
 
     public void ChangeState(IPlayerState newState)
     {
+        Debug.Log($"[LADDER STATE] {currentState} -> {newState}", this);
+        currentState?.Exit();
+    
+        if (isClimb &&
+            newState != playerClimb &&
+            newState != playerClimbShoot &&
+            newState != climbEndPoint)
+        {
+            ReleaseLadder();
+        }
+    
         currentState = newState;
         currentState.Enter();
     }
 
+
     public void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
+        if (!isClimb)
+        {
+            rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
+            return;
+        }
+
+        if (currentState == climbEndPoint)
+        {
+            if (Mathf.Approximately(rb.position.y, climbTopY))
+            {
+                ExitClimb();
+                return;
+            }
+
+            float nextY = Mathf.MoveTowards(
+                rb.position.y, climbTopY, climSpeed * Time.fixedDeltaTime);
+
+            rb.MovePosition(new Vector2(ladderX, nextY));
+            return;
+        }
+
+        if (activeLadder == null || !nearbyLadders.Contains(activeLadder))
+        {
+            if (currentState != playerClimb || !TryFinishClimbAtTop())
+                ExitClimb();
+
+            return;
+        }
+
+        float verticalSpeed = currentState == playerClimb ? moveY * climSpeed : 0f;
+
+        // Chỉ dò sàn ở nửa dưới thang để có thể đi qua mép sàn trên.
+        if (verticalSpeed < 0f &&
+            rb.position.y <= activeLadder.bounds.center.y &&
+            HasGroundBelow(-verticalSpeed * Time.fixedDeltaTime))
+        {
+            ExitClimb();
+            return;
+        }
+
+        rb.linearVelocity = new Vector2(0f, verticalSpeed);
     }
 
     public void ShootBullet()
@@ -317,12 +514,6 @@ public class PlayerController : MonoBehaviour
         h.getHurt();
         GameManager.Instance.hp -= damage;
         SoundManager.Instance.currentSound = SoundManager.SoundID.PlayerHurt;
-    }
-
-    public void ExitClimb()
-    {
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        ChangeState(playerJump);
     }
 
     void ChangeCamera()

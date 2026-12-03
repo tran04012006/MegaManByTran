@@ -19,55 +19,29 @@ public class PlayerIdle : IPlayerState
 
     public void Update()
     {
-        Debug.Log("chay " + this);
+        if (player.TryStartClimb())
+            return;
+
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (player.isGround == true)
-            {
-                player.ChangeState(player.playerShoot);
-            }
-            else
-            {
-                if (player.isClimb == false)
-                    player.ChangeState(player.playerJumpShoot);
-                else
-                {
-                    player.ChangeState(player.playerClimbShoot);
-                }
-            }
-        }
-        
-        if (player.moveX != 0)
-        {
-            player.ChangeState(player.playerRun);
-        }
-        
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            // Nếu đang ở vùng thang thì ưu tiên leo.
-            if (player.TryStartClimb())
-                return;
-
-            // Nếu không có thang và đang đứng trên đất thì nhảy.
             if (player.isGround)
-            {
-                player.isGround = false;
-                player.Jump();
-                player.ChangeState(player.playerJump);
-                return;
-            }
-        }
+                player.ChangeState(player.playerShoot);
+            else
+                player.ChangeState(player.playerJumpShoot);
 
-// Nhấn S khi ở vùng thang để bắt đầu leo xuống.
-        if (Input.GetKeyDown(KeyCode.S) && player.TryStartClimb())
-        {
             return;
         }
-        
-        if (player.dead == true)
+
+        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
         {
-            player.ChangeState(player.playerDie);
+            player.isGround = false;
+            player.Jump();
+            player.ChangeState(player.playerJump);
+            return;
         }
+
+        if (player.moveX != 0f)
+            player.ChangeState(player.playerRun);
     }
 
     public void Exit()

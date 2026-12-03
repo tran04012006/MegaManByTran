@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("numberOfScene: " + numberOfScene);
+        //Debug.Log("numberOfScene: " + numberOfScene);
     }
 
     public void ReachCheckPoint(int checkPoint)

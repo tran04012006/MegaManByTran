@@ -22,6 +22,9 @@ public class PlayerJump : IPlayerState
 
     public void Update()
     {
+        if (player.moveY > 0f && player.TryStartClimb())
+            return;
+        
         if (player.isGround == true)
         {
             Debug.Log("status la ko nhay nua");

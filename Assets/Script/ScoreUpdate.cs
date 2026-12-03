@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class ScoreUpdate : MonoBehaviour
 {
     private Text scoreText;
+    public ScoreUI scoreUI;
     public static ScoreUpdate Instance;
 
     private void Awake()
@@ -24,15 +25,10 @@ public class ScoreUpdate : MonoBehaviour
         GameManager.Instance.onScoreChange -= UpdateScore; //dang ki su kien
     }
 
-    public void UpdateScore(int score)
+    public void UpdateScore(int points)
     {
-        //cap nhat
-        Debug.Log("cong diem!!");
-        Debug.Log("GameManager.Instance.score cu = " + GameManager.Instance.score);
-        GameManager.Instance.score += score;
-        Debug.Log("GameManager.Instance.score moi = " + GameManager.Instance.score);
-        Debug.Log("score = " + score);
-        scoreText.text = "Score: " + GameManager.Instance.score;
+        GameManager.Instance.score += points;
+        scoreUI.SetScore(GameManager.Instance.score);
     }
     // Update is called once per frame
     void Update()
