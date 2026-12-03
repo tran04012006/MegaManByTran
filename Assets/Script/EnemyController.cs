@@ -69,9 +69,8 @@ public class EnemyController : MonoBehaviour
         //HPbarController
         if (hp <= 0)
         {
-            //enemy chet thi cong 10
             IsDead();
-            ScoreUpdate.Instance.UpdateScore(10);
+            GameManager.Instance.addScore(10);
         }
     }
 

@@ -38,10 +38,11 @@ public class SpawnJumpHigherController : MonoBehaviour
 
         if (appearEffect != null)
         {
-            Instantiate(appearEffect, transform.position, Quaternion.identity);
+            GameObject appearEffectTmp = Instantiate(appearEffect, transform.position, Quaternion.identity);
             yield return new WaitForSeconds(0.5f);
+            Destroy(appearEffectTmp);
         }
-
+        
         SpawnItem();
         isRespawning = false;
     }
