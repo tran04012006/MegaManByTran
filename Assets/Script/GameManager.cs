@@ -77,20 +77,30 @@ public class GameManager : MonoBehaviour
 
     private void onSceneLoad(Scene scene, LoadSceneMode loadSceneMode)
     {
-        string path = Path.Combine(Application.persistentDataPath, "SaveData.json");
-    
-        if (File.Exists(path))
+        int levelIndex = Array.IndexOf(level, scene.name);
+
+        if (levelIndex >= 0)
         {
-            string json = File.ReadAllText(path);
-            SaveData saveData = JsonUtility.FromJson<SaveData>(json);
-    
-            score = saveData.score;
-            File.Delete(path);
+            // Vừa vào Level01, Level02 hoặc Level03.
+            numberOfScene = levelIndex;
+            score = 0;
         }
-    
+        else if (scene.name == "Checkpoint")
+        {
+            string path = Path.Combine(Application.persistentDataPath, "SaveData.json");
+
+            if (File.Exists(path))
+            {
+                string json = File.ReadAllText(path);
+                SaveData saveData = JsonUtility.FromJson<SaveData>(json);
+
+                score = saveData.score;
+                File.Delete(path);
+            }
+        }
+
         onScoreChange?.Invoke(score);
     }
-    
     public void SaveCheckPoint(string sceneName, int checkPoint, float hp, int score)
     {
        SaveData saveData = new SaveData();
@@ -98,7 +108,7 @@ public class GameManager : MonoBehaviour
        saveData.checkPoint = checkPoint;
        saveData.health = hp;
        //ko luu score
-       saveData.score = 0;
+       saveData.score = score;
        string json = JsonUtility.ToJson(saveData);
        string path = Application.persistentDataPath + "/SaveData.json";
        File.WriteAllText(path, json);
