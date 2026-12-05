@@ -11,7 +11,6 @@ public class SoundManager : MonoBehaviour
     private bool playerDie = false;
 
     [Header("Player")]
-    private AudioSource audioSource;
     public AudioClip musicBG;
     public AudioClip shoot;
     public AudioClip jump;
@@ -172,7 +171,7 @@ public class SoundManager : MonoBehaviour
         switch (sound)
         {
             case SoundID.BossDie:
-                audioSource.PlayOneShot(bossDie);
+                sfxSource.PlayOneShot(bossDie);
                 currentSound = SoundID.NoSFX;
                 break;
             
@@ -182,7 +181,7 @@ public class SoundManager : MonoBehaviour
                 break;
             
             case SoundID.BossAppear:
-                audioSource.PlayOneShot(bossAppear);
+                sfxSource.PlayOneShot(bossAppear);
                 currentSound = SoundID.NoSFX;
                 break;
             
@@ -197,7 +196,7 @@ public class SoundManager : MonoBehaviour
                 break;
             
             case SoundID.Appear:
-                audioSource.PlayOneShot(appear);
+                sfxSource.PlayOneShot(appear);
                 currentSound = SoundID.NoSFX;
                 break;
             
@@ -237,12 +236,12 @@ public class SoundManager : MonoBehaviour
                 break;
             
             case SoundID.PlayerHurt:
-                audioSource.PlayOneShot(playerHurt);
+                sfxSource.PlayOneShot(playerHurt);
                 currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.ReachCheckpoint:
-                audioSource.PlayOneShot(reachCheckpoint);
+                sfxSource.PlayOneShot(reachCheckpoint);
                 currentSound = SoundID.NoSFX;
                 break;
         }    
@@ -267,8 +266,8 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySound(AudioClip clip, bool loop)
     {
-        audioSource.PlayOneShot(clip);
-        audioSource.loop = loop;
+        sfxSource.PlayOneShot(clip);
+        sfxSource.loop = loop;
     }
     
     IEnumerator GameOver()
@@ -288,25 +287,37 @@ public class SoundManager : MonoBehaviour
     }
     
 
-    IEnumerator CrossFadeMusic(AudioClip newMusicBG, AudioSource nuclearMonkeySource, float duration)
+    IEnumerator CrossFadeMusic(
+        AudioClip newMusicBG,
+        AudioSource nuclearMonkeySource,
+        float duration)
     {
+        float startVolume = musicSource.volume;
+
         nuclearMonkeySource.clip = newMusicBG;
         nuclearMonkeySource.loop = true;
+        nuclearMonkeySource.volume = 0f;
         nuclearMonkeySource.Play();
-        nuclearMonkeySource.volume = 0; //ban dau thi newMusic co volume = 0
 
-        float t = 0;
+        float t = 0f;
+
         while (t < duration)
         {
-            musicSource.volume -= t;
-            nuclearMonkeySource.volume = t;
-            //Debug.Log("audioSource.volume: " + audioSource.volume);
-            //Debug.Log("nuclearMonkeySource.volume: " + nuclearMonkeySource.volume);
-            t = t + Time.deltaTime;
+            t += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(t / duration);
+
+            musicSource.volume =
+                Mathf.Lerp(startVolume, 0f, progress);
+
+            nuclearMonkeySource.volume =
+                Mathf.Lerp(0f, 1f, progress);
+
             yield return null;
         }
 
-        audioSource.clip = null;
-        audioSource.volume = 1;
+        musicSource.Stop();
+        musicSource.volume = startVolume;
+        nuclearMonkeySource.volume = 1f;
     }
 }
