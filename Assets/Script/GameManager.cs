@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
 
     public void ReachCheckPoint(int checkPoint)
     {
-        SoundManager.Instance.currentSound = SoundManager.SoundID.ReachCheckpoint;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.ReachCheckpoint);
         //luu lai du lieu
         SaveCheckPoint(level[checkPoint], checkPoint, hp, this.score);
         //chuan bi chuyen sang scene tiep theo

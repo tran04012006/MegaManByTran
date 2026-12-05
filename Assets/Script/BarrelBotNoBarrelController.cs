@@ -38,7 +38,7 @@ public class BarrelBotNoBarrelController : MonoBehaviour
         {
             attackPattern = true;
             slider.gameObject.SetActive(true);
-            SoundManager.Instance.currentSound = SoundManager.SoundID.Appear;
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.Appear);
             AttackPattern();
         }
         

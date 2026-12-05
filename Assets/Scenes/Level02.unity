@@ -143373,11 +143373,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 9033783337976757096, guid: 568d0b229bef03d48a69738edca88310, type: 3}
+      propertyPath: runSource
+      value: 
+      objectReference: {fileID: 554650705}
+    - target: {fileID: 9033783337976757096, guid: 568d0b229bef03d48a69738edca88310, type: 3}
+      propertyPath: nuclearMonkeySource
+      value: 
+      objectReference: {fileID: 554650706}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 568d0b229bef03d48a69738edca88310, type: 3}
+--- !u!82 &554650705 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 5077576488652302625, guid: 568d0b229bef03d48a69738edca88310, type: 3}
+  m_PrefabInstance: {fileID: 554650704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &554650706 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7003076378279307578, guid: 568d0b229bef03d48a69738edca88310, type: 3}
+  m_PrefabInstance: {fileID: 554650704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &557576856
 GameObject:
   m_ObjectHideFlags: 0

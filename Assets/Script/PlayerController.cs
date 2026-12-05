@@ -483,11 +483,13 @@ private void ReleaseLadder()
         BulletController bulletController = bullet.GetComponent<BulletController>();
 
         bulletController.setDirection(isRight);
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Shoot);
     }
 
     public void Jump()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Jump);
     }
 
     public void Climb()
@@ -513,7 +515,7 @@ private void ReleaseLadder()
         onHpChange?.Invoke(-damage);
         h.getHurt();
         GameManager.Instance.hp -= damage;
-        SoundManager.Instance.currentSound = SoundManager.SoundID.PlayerHurt;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
     }
 
     void ChangeCamera()
@@ -559,7 +561,7 @@ private void ReleaseLadder()
     
     IEnumerator GameOver()
     {
-        SoundManager.Instance.currentSound = SoundManager.SoundID.GameOver;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
         yield return new WaitForSeconds(1f);
         GameManager.Instance.currentScene = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene("Replay");

@@ -671,7 +671,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8060109136567962081}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -142.65114, y: 2.44207, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -806,8 +806,8 @@ MonoBehaviour:
   enemyShoot: {fileID: 8300000, guid: 74d57e05ccb94f344876e9fde64cd9c8, type: 3}
   nuclearMonkeyMusic: {fileID: 8300000, guid: a8ca031302695e24a8d98cd52987bf54, type: 3}
   appear: {fileID: 8300000, guid: 432c2e27b9008454aa5ff26f6d86a8fd, type: 3}
-  nuclearMonkeySource: {fileID: 4379310040304721250, guid: e2baf3f316f4ad74f8d99128b4da82c0, type: 3}
-  runSource: {fileID: 6325655164301205067, guid: 05662615677d75c488c8db0e945520fb, type: 3}
+  nuclearMonkeySource: {fileID: 7003076378279307578}
+  runSource: {fileID: 5077576488652302625}
   bossAppear: {fileID: 8300000, guid: 57b270abd74a3964db12ccf17c227ed5, type: 3}
   bossDamage: {fileID: 8300000, guid: e4e8f507f420f1847a0176ff7a02addb, type: 3}
   bossAttack: {fileID: 8300000, guid: cc53a5f2586b0054fb7f3b048a039bc0, type: 3}

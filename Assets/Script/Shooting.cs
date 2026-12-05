@@ -35,7 +35,7 @@ public class Shooting : MonoBehaviour
         
                 //tao ra vien dan
                 GameObject newBullet = Instantiate(bullet, point.position, point.rotation);
-                SoundManager.Instance.currentSound = SoundManager.SoundID.EnemyShoot;
+                SoundManager.Instance.PlaySfx(SoundManager.SoundID.EnemyShoot);
                 //thay doi huong cua vien dan
                 EnemyBulletController bc = newBullet.gameObject.GetComponent<EnemyBulletController>();
                 bc.setDirection(isRight);

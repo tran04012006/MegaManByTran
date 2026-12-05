@@ -233,8 +233,7 @@ public class Nhap : MonoBehaviour
 
         ChangeState(PlayerState.Jump);
 
-        SoundManager.Instance.currentSound =
-            SoundManager.SoundID.Jump;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Jump);
     }
 
 
@@ -323,8 +322,7 @@ public class Nhap : MonoBehaviour
 
         Shoot();
 
-        SoundManager.Instance.currentSound =
-            SoundManager.SoundID.Shoot;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Shoot);
 
         yield return new WaitForSeconds(0.1f);
 
@@ -392,8 +390,7 @@ public class Nhap : MonoBehaviour
 
         h.getHurt();
 
-        SoundManager.Instance.currentSound =
-            SoundManager.SoundID.PlayerHurt;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
     }
 
 
@@ -420,8 +417,7 @@ public class Nhap : MonoBehaviour
 
     private IEnumerator GameOverCoroutine()
     {
-        SoundManager.Instance.currentSound =
-            SoundManager.SoundID.GameOver;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
 
         yield return new WaitForSeconds(1f);
 

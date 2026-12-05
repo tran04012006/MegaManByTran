@@ -154,65 +154,46 @@ public class SoundManager : MonoBehaviour
         runSource.loop = true;
     }
     
-    
 
-    private void Update()
-    {
-        //Debug.Log("currentSound: " + currentSound);
-        updateSoundID(currentSound);
-
-        //Debug.Log("runSource: " + runSource.isPlaying);
-
-    }
-
-    void updateSoundID(SoundID sound)
+    public void PlaySfx(SoundID sound)
     {
         
         switch (sound)
         {
             case SoundID.BossDie:
                 sfxSource.PlayOneShot(bossDie);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.BossAttack:
                 sfxSource.PlayOneShot(bossAttack);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.BossAppear:
                 sfxSource.PlayOneShot(bossAppear);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.BossDamage:
                 sfxSource.PlayOneShot(bossDamage);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.EnemyShoot:
                 sfxSource.PlayOneShot(enemyShoot);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.Appear:
                 sfxSource.PlayOneShot(appear);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.Shoot:
                 sfxSource.PlayOneShot(shoot);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.Jump:
                 sfxSource.PlayOneShot(jump);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.Hurt:
                 sfxSource.PlayOneShot(hurt);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.GameOver:
@@ -232,17 +213,14 @@ public class SoundManager : MonoBehaviour
                     gameOverSource.Play();
                 }
 
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.PlayerHurt:
                 sfxSource.PlayOneShot(playerHurt);
-                currentSound = SoundID.NoSFX;
                 break;
             
             case SoundID.ReachCheckpoint:
                 sfxSource.PlayOneShot(reachCheckpoint);
-                currentSound = SoundID.NoSFX;
                 break;
         }    
         

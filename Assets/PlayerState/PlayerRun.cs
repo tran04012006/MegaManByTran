@@ -41,11 +41,19 @@ public class PlayerRun : IPlayerState
         }
 
         if (!player.isMoving)
+        {
             player.ChangeState(player._playerIdle);
+            return;
+        }
+
+        if (player.isGround)
+            SoundManager.Instance.StartPlayerRun();
+        else
+            SoundManager.Instance.StopPlayerRun();
     }
 
     public void Exit()
     {
-        
+        SoundManager.Instance.StopPlayerRun();
     }
 }

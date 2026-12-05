@@ -96,7 +96,7 @@ public class PlayerController11 : MonoBehaviour
         //action hurt
         h.getHurt();
         
-        SoundManager.Instance.currentSound = SoundManager.SoundID.PlayerHurt;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
         
     }
 
@@ -172,7 +172,7 @@ public class PlayerController11 : MonoBehaviour
             Shoot();
             StartCoroutine(ShootCoroutine());
             //Shoot();
-            SoundManager.Instance.currentSound = SoundManager.SoundID.Shoot;
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.Shoot);
         }
 
         if (isShooting == false)
@@ -216,7 +216,7 @@ public class PlayerController11 : MonoBehaviour
                     Instantiate(foot, down.transform.position, Quaternion.identity);
                     currentState = PlayerState.Jump;
                     rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-                    SoundManager.Instance.currentSound = SoundManager.SoundID.Jump;
+                    SoundManager.Instance.PlaySfx(SoundManager.SoundID.Jump);
                 }
             }
 
@@ -441,7 +441,7 @@ public class PlayerController11 : MonoBehaviour
 
     IEnumerator GameOver()
     {
-        SoundManager.Instance.currentSound = SoundManager.SoundID.GameOver;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
         yield return new WaitForSeconds(1f);
         GameManager.Instance.currentScene = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene("Replay");

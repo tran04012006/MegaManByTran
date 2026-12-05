@@ -71,7 +71,7 @@ public class NuclearMonkeyController : EnemyController
 
     IEnumerator ParitcleEffect()
     {
-        SoundManager.Instance.currentSound = SoundManager.SoundID.BossAppear;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossAppear);
         Instantiate(particlePrefab, gameObject.transform.position, Quaternion.identity);
         yield return new WaitForSeconds(1f);
     }
@@ -107,7 +107,7 @@ public class NuclearMonkeyController : EnemyController
             //attack 3 lan
             for (int i=0 ; i<1 ; i++)
             {
-                SoundManager.Instance.currentSound = SoundManager.SoundID.BossAttack;
+                SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossAttack);
                 _animator.SetInteger("Status", (int)MonkeyState.Attack); //attack
                 yield return new WaitForSeconds(1f);
             
@@ -147,7 +147,7 @@ public class NuclearMonkeyController : EnemyController
         Debug.Log("chay cua nuclear monkey");
         _animator.SetInteger("Status", (int)MonkeyState.Idle); //idle
         //cho cac hieu ung no nay no
-        SoundManager.Instance.currentSound = SoundManager.SoundID.BossDie;
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossDie);
         StartCoroutine(Dead());
     }
 
@@ -174,7 +174,7 @@ public class NuclearMonkeyController : EnemyController
         base.OnTriggerEnter2D(other);
         if (other.gameObject.CompareTag("Bullet"))
         {
-            SoundManager.Instance.currentSound = SoundManager.SoundID.BossDamage;
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossDamage);
         }
     }
 
