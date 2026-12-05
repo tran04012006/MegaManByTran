@@ -63,12 +63,13 @@ public class NuclearMonkeyController : EnemyController
     {
         Debug.Log("appear");
         gameObject.SetActive(true);
+
+        SoundManager.Instance.MeetNuclearMonkey();
+
         sr.enabled = false;
         StartCoroutine(ParitcleEffect());
-
         StartCoroutine(BlinkOnAppear());
     }
-
     IEnumerator ParitcleEffect()
     {
         SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossAppear);

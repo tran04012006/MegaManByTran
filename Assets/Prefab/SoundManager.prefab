@@ -802,7 +802,7 @@ MonoBehaviour:
   gameOverFun: {fileID: 8300000, guid: fc88d6e261689824aaac92b49732596b, type: 3}
   playerRun: {fileID: 8300000, guid: cef2033265cdef94481effa9e398591f, type: 3}
   _playerController: {fileID: 0}
-  enemy_Disappear: {fileID: 8300000, guid: 93c4a84ce009d9b4a9955e62277702c5, type: 3}
+  enemy_Disappear: {fileID: 8300000, guid: 5cceb346844f494489e36a5163a17f53, type: 3}
   enemyShoot: {fileID: 8300000, guid: 74d57e05ccb94f344876e9fde64cd9c8, type: 3}
   nuclearMonkeyMusic: {fileID: 8300000, guid: a8ca031302695e24a8d98cd52987bf54, type: 3}
   appear: {fileID: 8300000, guid: 432c2e27b9008454aa5ff26f6d86a8fd, type: 3}

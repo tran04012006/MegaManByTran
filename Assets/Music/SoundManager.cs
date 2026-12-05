@@ -112,6 +112,7 @@ public class SoundManager : MonoBehaviour
                 PlayMusic(musicBG);
                 break;
 
+            
             default:
                 musicSource.Stop();
                 break;
@@ -160,6 +161,10 @@ public class SoundManager : MonoBehaviour
         
         switch (sound)
         {
+            case SoundID.Enemy_Disappear:
+                sfxSource.PlayOneShot(enemy_Disappear);
+                break;
+            
             case SoundID.BossDie:
                 sfxSource.PlayOneShot(bossDie);
                 break;

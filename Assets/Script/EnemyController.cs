@@ -76,6 +76,8 @@ public class EnemyController : MonoBehaviour
 
     public virtual void IsDead()
     {
+        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Enemy_Disappear);
+
         Instantiate(particleEffect, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
