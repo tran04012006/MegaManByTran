@@ -44,8 +44,8 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D rb;
     private SpriteRenderer sr;
     private Animator anim;
-    private bool isRight = true;
-    
+    public bool isRight = true;
+    public bool IsFacingRight => isRight;
     [Header("Combat")]
     private Transform firePoint; //quyet dinh vi tri cua firePoint
     public GameObject bulletPrefab;
@@ -79,8 +79,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Camera")]
     public Transform cameraPos;
-    private Camera camera;
-    private bool changeCamera = false;
+    [SerializeField] private CameraFollow cameraFollow;
+    private bool bossCameraStarted;
 
     [Header("Dialogue")]
     public TypewriterText typeWriterText;
@@ -118,7 +118,6 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         
-        camera = GetComponentInChildren<Camera>();
         nuclearMonkeyController = FindAnyObjectByType<NuclearMonkeyController>(FindObjectsInactive.Include);
 
         h = GetComponent<Hurt>();
@@ -180,11 +179,7 @@ public class PlayerController : MonoBehaviour
         }
         */
         currentState.Update();
-
-        if (changeCamera == true)
-        {
-            ChangeCamera();
-        }
+        
         if (Input.GetKeyDown(KeyCode.W))
         {
             Debug.Log("nhan w!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
@@ -348,9 +343,19 @@ private void ReleaseLadder()
 
         if (other.CompareTag("ClimbEndPoint") && !nearbyLadderTops.Contains(other))
             nearbyLadderTops.Add(other);
-        if (other.gameObject.CompareTag("ChangeCamera"))
+        if (other.CompareTag("ChangeCamera") && !bossCameraStarted
+                                             && cameraFollow != null && cameraPos != null)
         {
-            changeCamera = true;
+            bossCameraStarted = true;
+
+            cameraFollow.FrameBossRoom(cameraPos, () =>
+            {
+                if (nuclearMonkeyController != null && !nuclearMonkeyAppear)
+                {
+                    nuclearMonkeyController.Appear();
+                    nuclearMonkeyAppear = true;
+                }
+            });
         }
         
         if (other.gameObject.CompareTag("isGround"))
@@ -422,6 +427,8 @@ private void ReleaseLadder()
     {
         if (!isClimb)
         {
+            isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
+
             rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
             return;
         }
@@ -516,31 +523,6 @@ private void ReleaseLadder()
         h.getHurt();
         GameManager.Instance.hp -= damage;
         SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
-    }
-
-    void ChangeCamera()
-    {
-        float speedCamera = 5f;
-        camera.transform.position = Vector3.MoveTowards(
-            camera.transform.position,
-            cameraPos.position,
-            speedCamera * Time.deltaTime);
-
-        if (camera.transform.position == cameraPos.position)
-        {
-            changeCamera = false;
-        }
-            
-        if (Vector3.Distance(cameraPos.position, camera.transform.position) <= 1f)
-        {
-            camera.transform.SetParent(null);
-            //camera.transform.SetParent(null);
-            if (nuclearMonkeyAppear == false)
-            {
-                nuclearMonkeyController.Appear();
-                nuclearMonkeyAppear = true;
-            }
-        }
     }
 
     public void Dead()

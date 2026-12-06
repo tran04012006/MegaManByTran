@@ -14,6 +14,8 @@ public class BarrelBotNoBarrelController : MonoBehaviour
     private BoxCollider2D _boxCollider2D;
     public Slider slider;
     private bool firstAppear = true;
+    public bool cowork = false;
+    public BarrelBotNoBarrelController partner;
 
     public enum EnemyState
     {
@@ -40,6 +42,11 @@ public class BarrelBotNoBarrelController : MonoBehaviour
             slider.gameObject.SetActive(true);
             SoundManager.Instance.PlaySfx(SoundManager.SoundID.Appear);
             AttackPattern();
+            if (cowork == true)
+            {
+                StartCoroutine(Cowork());
+                
+            }
         }
         
         //con nay se luon xoay theo player
@@ -57,6 +64,14 @@ public class BarrelBotNoBarrelController : MonoBehaviour
         }
     }
 
+    IEnumerator Cowork()
+    {
+        yield return new WaitForSeconds(2f);
+        if (partner != null)
+        {
+            partner.meetPlayer = true;
+        }
+    }
     private void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Player"))

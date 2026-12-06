@@ -26,37 +26,22 @@ public class PlayerShoot : IPlayerState
 
     public void Update()
     {
-        Debug.Log("chay " + this);
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
         {
+            player.isGround = false;
+            player.Jump();
             player.ChangeState(player.playerJump);
+            return;
         }
-        
+
         timer += Time.deltaTime;
+
         if (timer >= duration)
         {
-            //thoat khoi shoot
-            if (player.moveX == 0)
-            {
-                player.ChangeState(player._playerIdle);
-            }
-            else
-            {
-                player.ChangeState(player.playerRun);
-            }
-            
-            if (Input.GetKeyDown(KeyCode.W) && player.isGround)
-            {
-                player.isGround = false;
-                player.Jump();
-                player.ChangeState(player.playerJump);
-                return;
-            }
+            player.ChangeState(
+                player.moveX == 0f ? player._playerIdle : player.playerRun);
         }
-
-        
     }
-
     public void Exit()
     {
 

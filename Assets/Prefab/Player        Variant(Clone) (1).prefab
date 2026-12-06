@@ -616,7 +616,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.3570032, y: 0.01903987}
+  m_Offset: {x: -0.418575, y: 0.01903987}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -626,7 +626,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.4237633, y: 2.820808}
+  m_Size: {x: 1.7075835, y: 2.820808}
   m_EdgeRadius: 0
 --- !u!114 &9109414036824211429
 MonoBehaviour:
@@ -660,6 +660,7 @@ MonoBehaviour:
   climSpeed: 10
   canClimb: 0
   rb: {fileID: 0}
+  isRight: 1
   bulletPrefab: {fileID: 8264760319671839443, guid: 34de0dcc7f5d65f429b69ecc5095e4ff, type: 3}
   isShooting: 0
   isClimb: 0
@@ -674,4 +675,5 @@ MonoBehaviour:
   down: {fileID: 775134074121020171}
   nuclearMonkeyAppear: 0
   cameraPos: {fileID: 8360963253672913646, guid: 688b734b7135d184baecbcf5838ed2b1, type: 3}
+  cameraFollow: {fileID: 0}
   typeWriterText: {fileID: 0}
