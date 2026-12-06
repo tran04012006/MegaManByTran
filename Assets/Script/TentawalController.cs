@@ -113,7 +113,7 @@ public class TentawalController : MonoBehaviour
         Rigidbody2D playerBody = player.rb;
         if (playerBody == null || playerBody.bodyType != RigidbodyType2D.Dynamic)
             return;
-
+        player.boxCollider.isTrigger = true;
         Vector2 velocity = playerBody.linearVelocity;
         velocity.y = Mathf.Min(velocity.y, -pullSpeed);
         playerBody.linearVelocity = velocity;

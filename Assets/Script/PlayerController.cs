@@ -46,6 +46,7 @@ public class PlayerController : MonoBehaviour
     private Animator anim;
     public bool isRight = true;
     public bool IsFacingRight => isRight;
+    public BoxCollider2D boxCollider;
     [Header("Combat")]
     private Transform firePoint; //quyet dinh vi tri cua firePoint
     public GameObject bulletPrefab;
@@ -117,6 +118,7 @@ public class PlayerController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        boxCollider = GetComponent<BoxCollider2D>();
         
         nuclearMonkeyController = FindAnyObjectByType<NuclearMonkeyController>(FindObjectsInactive.Include);
 
