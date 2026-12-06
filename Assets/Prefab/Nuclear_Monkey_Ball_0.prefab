@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8104663203803020202}
   m_Layer: 0
   m_Name: Nuclear_Monkey_Ball_0
-  m_TagString: Untagged
+  m_TagString: BulletEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -113,7 +113,6 @@ MonoBehaviour:
   lifeTime: 3
   attackPlayer: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
   nuclearBomb: {fileID: 6215685952566713672, guid: 8361cfcb74f441b4b99ba3c43371fd76, type: 3}
-  touchGround: {fileID: 0}
 --- !u!58 &4229046171772326793
 CircleCollider2D:
   m_ObjectHideFlags: 0

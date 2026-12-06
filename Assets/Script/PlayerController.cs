@@ -51,7 +51,7 @@ public class PlayerController : MonoBehaviour
     private Transform firePoint; //quyet dinh vi tri cua firePoint
     public GameObject bulletPrefab;
     public bool isShooting = false;
-
+    private TentawalController tentawalGrabber;
     [Header("PlayerStatus")]
     public IPlayerState currentState;
     
@@ -128,6 +128,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (tentawalGrabber != null)
+            return;
         Movement();
         
         if (!isClimb)
@@ -427,6 +429,8 @@ private void ReleaseLadder()
 
     public void FixedUpdate()
     {
+        if (tentawalGrabber != null || !rb.simulated)
+            return;
         if (!isClimb)
         {
             isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
@@ -517,9 +521,65 @@ private void ReleaseLadder()
         yield return new WaitForSeconds(0.25f);
         anim.SetInteger("Status", 4);
     }
+    
+    public bool TryBeginTentawalGrab(TentawalController grabber)
+    {
+        if (dead || isClimb || tentawalGrabber != null || playerHurt == null ||
+            rb == null || !rb.simulated || rb.bodyType != RigidbodyType2D.Dynamic)
+            return false;
+
+        tentawalGrabber = grabber;
+        isGround = false;
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+
+        ChangeState(playerHurt);
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
+
+        return true;
+    }
+
+    public void MoveWithTentawal(TentawalController grabber, Vector2 position)
+    {
+        if (tentawalGrabber != grabber)
+            return;
+
+        Vector3 worldPosition = transform.position;
+        worldPosition.x = position.x;
+        worldPosition.y = position.y;
+        transform.position = worldPosition;
+    }
+
+    public void EndTentawalGrab(TentawalController grabber, bool lethal)
+    {
+        if (tentawalGrabber != grabber)
+            return;
+
+        tentawalGrabber = null;
+
+        if (lethal)
+        {
+            Dead();
+            ChangeState(playerDie);
+            return;
+        }
+
+        rb.position = transform.position;
+        rb.simulated = true;
+        isGround = HasGroundBelow(0.06f);
+
+        if (isGround)
+            ChangeState(_playerIdle);
+        else
+            ChangeState(playerJump);
+    }
 
     public void TakeDamage(float damage)
     {
+        if (tentawalGrabber != null || dead)
+            return;
         ChangeState(playerHurt);
         onHpChange?.Invoke(-damage);
         h.getHurt();
@@ -529,6 +589,8 @@ private void ReleaseLadder()
 
     public void Dead()
     {
+        if (tentawalGrabber != null)
+            return;
         dead = true;
         
         if (dead == true)
