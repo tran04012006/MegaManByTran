@@ -12,6 +12,7 @@ public class ToxicGoopStatus : MonoBehaviour
 
     public GameObject toxicGoopPrefab;
     public GameObject particleEffect;
+    public bool delay = false;
 
     public float damage = 2f;
 // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -62,7 +63,12 @@ public class ToxicGoopStatus : MonoBehaviour
 
     IEnumerator WaitBeforeAppear()
     {
+        if (delay == false)
         yield return new WaitForSeconds(0.5f);
+        if (delay == true)
+        {
+            yield return new WaitForSeconds(1f);
+        }
         Instantiate(gameObject, startPos, Quaternion.identity);
     }
 }

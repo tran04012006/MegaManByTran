@@ -233,7 +233,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -21.07964, y: 2.0386686}
+  m_Offset: {x: -20.962263, y: 2.0386686}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -243,7 +243,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0073165894, y: 11.988756}
+  m_Size: {x: 1.7221107, y: 11.988756}
   m_EdgeRadius: 0
 --- !u!50 &44605572
 Rigidbody2D:
@@ -889,6 +889,76 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2, y: 2}
   m_EdgeRadius: 0
+--- !u!1001 &112110513
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 195070292}
+    m_Modifications:
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501422661462393968, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: delay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7501422661462393968, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: toxicGoopPrefab
+      value: 
+      objectReference: {fileID: 8172628385401441870, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+    - target: {fileID: 8172628385401441870, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+      propertyPath: m_Name
+      value: Toxic_Goop_Drip_0 (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+--- !u!4 &112110514 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 916215978891072723, guid: 881c5bf0a4e32ec4d9460e3cb35a3a9f, type: 3}
+  m_PrefabInstance: {fileID: 112110513}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &186774396
 GameObject:
   m_ObjectHideFlags: 0
@@ -972,7 +1042,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -21.07964, y: 2.0386686}
+  m_Offset: {x: -21.116718, y: 2.0386686}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -982,7 +1052,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0073165894, y: 11.988756}
+  m_Size: {x: 1.8613453, y: 11.988756}
   m_EdgeRadius: 0
 --- !u!50 &186774400
 Rigidbody2D:
@@ -1423,6 +1493,7 @@ Transform:
   - {fileID: 1422810008}
   - {fileID: 1102980991}
   - {fileID: 361587375}
+  - {fileID: 112110514}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &199898526
@@ -179297,7 +179368,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -21.07964, y: 2.0386686}
+  m_Offset: {x: -21.065556, y: 2.0386686}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -179307,7 +179378,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0073165894, y: 11.988756}
+  m_Size: {x: 1.669054, y: 11.988756}
   m_EdgeRadius: 0
 --- !u!50 &857467843
 Rigidbody2D:
