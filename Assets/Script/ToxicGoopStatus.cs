@@ -50,7 +50,7 @@ public class ToxicGoopStatus : MonoBehaviour
             rb.bodyType = RigidbodyType2D.Kinematic;
             rb.linearVelocity = Vector2.zero;
             anim.SetInteger("Status", 1); //dropping
-            Destroy(gameObject, 0.6f);
+            Destroy(gameObject, delay ? 1.1f : 0.6f);
             StartCoroutine(WaitBeforeAppear());
         }
 
