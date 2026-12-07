@@ -22,8 +22,7 @@ public class Replay : MonoBehaviour
     public void ReplayButoon()
     {
         _audioSource.PlayOneShot(press);
-        string scene = GameManager.Instance.currentScene;
-        SceneManager.LoadScene(scene);
+        GameManager.Instance.ReplayLevel();
     }
 
     public void Menu()

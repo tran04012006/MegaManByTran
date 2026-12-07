@@ -16,9 +16,13 @@ public class GameManager : MonoBehaviour
     public bool isGameOver;
     public Text scoreCamera;
     public Action<int> onScoreChange;
+    public event Action OnGameOver;
+    public event Action OnGameCompleted;
 
     private bool levelCompleted;
+    private bool gameOverPending;
     public bool ProgressSaved { get; private set; }
+    internal bool IsLevelEnding => levelCompleted || gameOverPending || isGameOver;
 
     private void Awake()
     {
@@ -53,6 +57,7 @@ public class GameManager : MonoBehaviour
             score = 0;
             hp = maxHP;
             isGameOver = false;
+            gameOverPending = false;
             levelCompleted = false;
             ProgressSaved = false;
         }
@@ -62,7 +67,7 @@ public class GameManager : MonoBehaviour
 
     public bool CompleteCurrentLevel()
     {
-        if (levelCompleted || numberOfScene < 0 || numberOfScene >= level.Length ||
+        if (IsLevelEnding || numberOfScene < 0 || numberOfScene >= level.Length ||
             SceneManager.GetActiveScene().name != level[numberOfScene])
             return false;
 
@@ -80,7 +85,7 @@ public class GameManager : MonoBehaviour
 
     public void addScore(int amount)
     {
-        if (levelCompleted)
+        if (IsLevelEnding)
             return;
 
         score += amount;
@@ -89,18 +94,31 @@ public class GameManager : MonoBehaviour
 
     public void minusScore(int amount)
     {
-        if (levelCompleted)
+        if (IsLevelEnding)
             return;
 
         score = Mathf.Max(0, score - amount);
         onScoreChange?.Invoke(score);
-        if (score == 0)
-            gameOver();
+    }
+
+    internal bool BeginGameOver()
+    {
+        if (IsLevelEnding)
+            return false;
+
+        gameOverPending = true;
+        return true;
     }
 
     public void gameOver()
     {
+        if (isGameOver || levelCompleted)
+            return;
+
+        gameOverPending = false;
         isGameOver = true;
+        Debug.Log("GAME OVER");
+        OnGameOver?.Invoke();
     }
 
     public void Next()
@@ -117,7 +135,24 @@ public class GameManager : MonoBehaviour
         if (nextLevel < level.Length)
             LoadLevel(nextLevel);
         else
-            SceneManager.LoadScene("MainMenu");
+            CompleteGame();
+    }
+
+    private void CompleteGame()
+    {
+        SaveData data = SaveManager.Load();
+        if (!data.hasCompletedGame)
+        {
+            Debug.LogError("Game completion is not saved!");
+            return;
+        }
+
+        Debug.Log("GAME COMPLETED!");
+        OnGameCompleted?.Invoke();
+
+#if UNITY_EDITOR
+        SceneManager.LoadScene("MainMenu");
+#endif
     }
 
     public void ReplayLevel()

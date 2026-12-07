@@ -128,15 +128,13 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (tentawalGrabber != null)
+        if (dead || tentawalGrabber != null)
             return;
         Movement();
         
         if (!isClimb)
             Direction();
 
-        if (dead && currentState != playerDie)
-            ChangeState(playerDie);
         /*
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -429,7 +427,7 @@ private void ReleaseLadder()
 
     public void FixedUpdate()
     {
-        if (tentawalGrabber != null || !rb.simulated)
+        if (dead || tentawalGrabber != null || !rb.simulated)
             return;
         if (!isClimb)
         {
@@ -562,8 +560,8 @@ private void ReleaseLadder()
         if (lethal)
         {
             Dead();
-            ChangeState(playerDie);
-            return;
+            if (dead)
+                return;
         }
 
         rb.position = transform.position;
@@ -578,38 +576,66 @@ private void ReleaseLadder()
 
     public void TakeDamage(float damage)
     {
-        if (tentawalGrabber != null || dead)
+        GameManager game = GameManager.Instance;
+        if (tentawalGrabber != null || dead || damage <= 0f || game == null || game.IsLevelEnding)
             return;
+
+        float oldHP = game.hp;
+        game.hp = Mathf.Max(0f, oldHP - damage);
+        onHpChange?.Invoke(game.hp - oldHP);
+
+        if (game.hp <= 0f)
+        {
+            Dead();
+            return;
+        }
+
         ChangeState(playerHurt);
-        onHpChange?.Invoke(-damage);
-        h.getHurt();
-        GameManager.Instance.hp -= damage;
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
+        if (h != null)
+            h.getHurt();
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
     }
 
     public void Dead()
     {
-        if (tentawalGrabber != null)
+        GameManager game = GameManager.Instance;
+        if (tentawalGrabber != null || dead || game == null || !game.BeginGameOver())
             return;
+
         dead = true;
-        
-        if (dead == true)
+        if (game.hp > 0f)
         {
-            if (playerDieSound == false)
-            {
-                Debug.Log("phat nhac player da chet");
-                StartCoroutine(GameOver());
-                playerDieSound = true;
-            }
+            float remainingHP = game.hp;
+            game.hp = 0f;
+            onHpChange?.Invoke(-remainingHP);
         }
-        
+
+        moveX = 0f;
+        moveY = 0f;
+        isMoving = false;
+        isShooting = false;
+        rb.linearVelocity = Vector2.zero;
+        StopAllCoroutines();
+        ChangeState(playerDie);
+
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.StopPlayerRun();
+
+        StartCoroutine(GameOver(game));
     }
-    
-    IEnumerator GameOver()
+
+    private IEnumerator GameOver(GameManager game)
     {
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
-        yield return new WaitForSeconds(1f);
-        GameManager.Instance.currentScene = SceneManager.GetActiveScene().name;
+        if (!playerDieSound && SoundManager.Instance != null)
+        {
+            playerDieSound = true;
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
+        }
+
+        yield return new WaitForSecondsRealtime(1f);
+        game.currentScene = SceneManager.GetActiveScene().name;
+        game.gameOver();
         SceneManager.LoadScene("Replay");
     }
 }
