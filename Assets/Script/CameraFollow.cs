@@ -23,6 +23,9 @@ public class CameraFollow : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         if (bossPosition.HasValue)
         {
             Vector3 destination = bossPosition.Value;

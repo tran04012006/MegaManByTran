@@ -45,6 +45,9 @@ public class NuclearMonkeyController : EnemyController
     // Update is called once per frame
     void Update()
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         //cho monkey luon xoay theo player
         if (gameObject.transform.position.x - playerController.transform.position.x < 0)
         {

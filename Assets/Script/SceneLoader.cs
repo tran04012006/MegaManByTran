@@ -106,8 +106,7 @@ public class SceneLoader : MonoBehaviour
 
     private IEnumerator LoadRoutine(string sceneName)
     {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
+        PauseManager.ResetPauseState();
 
         AsyncOperation operation = null;
 

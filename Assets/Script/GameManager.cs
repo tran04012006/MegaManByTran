@@ -86,8 +86,7 @@ public class GameManager : MonoBehaviour
 
     private void ResetLevelState()
     {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
+        PauseManager.ResetPauseState();
 
         score = 0;
         hp = maxHP;
@@ -122,7 +121,7 @@ public class GameManager : MonoBehaviour
 
     public bool CompleteCurrentLevel()
     {
-        if (SceneLoader.IsLoading ||
+        if (PauseManager.IsGameplaySuspended ||
             IsLevelEnding ||
             numberOfScene < 0 ||
             numberOfScene >= level.Length ||
@@ -157,7 +156,7 @@ public class GameManager : MonoBehaviour
 
     public void addScore(int amount)
     {
-        if (IsLevelEnding || SceneLoader.IsLoading)
+        if (IsLevelEnding || PauseManager.IsGameplaySuspended)
             return;
 
         score += amount;
@@ -167,7 +166,7 @@ public class GameManager : MonoBehaviour
 
     public void minusScore(int amount)
     {
-        if (IsLevelEnding || SceneLoader.IsLoading)
+        if (IsLevelEnding || PauseManager.IsGameplaySuspended)
             return;
 
         score = Mathf.Max(0, score - amount);
@@ -177,7 +176,7 @@ public class GameManager : MonoBehaviour
 
     internal bool BeginGameOver()
     {
-        if (IsLevelEnding || SceneLoader.IsLoading)
+        if (IsLevelEnding || PauseManager.IsGameplaySuspended)
             return false;
 
         gameOverPending = true;

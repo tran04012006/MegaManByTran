@@ -37,6 +37,9 @@ public class UFOController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         UpdateState(currentState);
         if (transform.position == dropPointPosition.position)
         {

@@ -128,7 +128,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (dead || tentawalGrabber != null)
+        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null)
             return;
         Movement();
         
@@ -427,7 +427,7 @@ private void ReleaseLadder()
 
     public void FixedUpdate()
     {
-        if (dead || tentawalGrabber != null || !rb.simulated)
+        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null || !rb.simulated)
             return;
         if (!isClimb)
         {
@@ -476,6 +476,9 @@ private void ReleaseLadder()
 
     public void ShootBullet()
     {
+        if (PauseManager.IsGameplaySuspended || dead)
+            return;
+
         
             if (isRight == true)
             {
@@ -499,12 +502,18 @@ private void ReleaseLadder()
 
     public void Jump()
     {
+        if (PauseManager.IsGameplaySuspended || dead)
+            return;
+
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         SoundManager.Instance.PlaySfx(SoundManager.SoundID.Jump);
     }
 
     public void Climb()
     {
+        if (PauseManager.IsGameplaySuspended || dead)
+            return;
+
         rb.linearVelocity = new Vector2(0, moveY * climSpeed);
         rb.bodyType = RigidbodyType2D.Kinematic;
         if (moveY != 0)
@@ -576,6 +585,9 @@ private void ReleaseLadder()
 
     public void TakeDamage(float damage)
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         GameManager game = GameManager.Instance;
         if (tentawalGrabber != null || dead || damage <= 0f || game == null || game.IsLevelEnding)
             return;

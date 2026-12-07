@@ -27,6 +27,9 @@ public class StageLaserController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         
         if (Vector2.Distance(transform.position, pointB.transform.position) <= 0.1f)
         {

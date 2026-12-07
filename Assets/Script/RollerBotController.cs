@@ -33,6 +33,9 @@ public class RollerBotController : EnemyController
     // Update is called once per frame
     void Update()
     {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
         //Debug.Log("currentState cua rollerbot: " + currentState);
         updateState(currentState);
     }
