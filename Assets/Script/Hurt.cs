@@ -11,6 +11,7 @@ public class Hurt : MonoBehaviour
     private Material originalMaterial;
     private Color originalColor;
     private Coroutine flashCoroutine;
+    private bool usesMaterial;
 
     private void Awake()
     {
@@ -37,7 +38,8 @@ public class Hurt : MonoBehaviour
 
     private IEnumerator FlashRoutine()
     {
-        if (hitFlashMaterial != null)
+        usesMaterial = hitFlashMaterial != null;
+        if (usesMaterial)
             spriteRenderer.sharedMaterial = hitFlashMaterial;
         else
             spriteRenderer.color = new Color(1f, 0f, 0f, originalColor.a);
@@ -50,8 +52,10 @@ public class Hurt : MonoBehaviour
     {
         if (spriteRenderer != null)
         {
-            spriteRenderer.sharedMaterial = originalMaterial;
-            spriteRenderer.color = originalColor;
+            if (usesMaterial)
+                spriteRenderer.sharedMaterial = originalMaterial;
+            else
+                spriteRenderer.color = originalColor;
         }
 
         flashCoroutine = null;

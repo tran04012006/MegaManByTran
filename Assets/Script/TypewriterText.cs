@@ -31,10 +31,7 @@ public class TypewriterText : MonoBehaviour
 
     private bool next = true;
 
-    private AudioSource _audioSource;
     
-    public AudioClip audioClip;
-    public AudioClip press;
 
     [Header("External audio source")] public AudioSource TypingSource;    
     
@@ -52,10 +49,6 @@ public class TypewriterText : MonoBehaviour
         dialogue.enabled = false;
         
         
-        _audioSource = GetComponent<AudioSource>();
-        _audioSource.clip = audioClip;
-        _audioSource.loop = true;
-        _audioSource.Play();
         
 
 
@@ -97,13 +90,13 @@ public class TypewriterText : MonoBehaviour
 
     public void Next()
     {
-        _audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         next = true;
     }
 
     public void Finish()
     {
-        _audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         GameManager.LoadLevel(0);
     }
 }

@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Net;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class MainBossController : MonoBehaviour
 {
@@ -44,7 +42,9 @@ public class MainBossController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("moveX: " + moveX);
+        if (player == null || PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
+            return;
+
         LookAtPlayer();
         Direction();
     }
@@ -53,6 +53,9 @@ public class MainBossController : MonoBehaviour
     {
         while (true)
         {
+            if (tmp != null)
+                Destroy(tmp);
+
             //idle
             _animator.SetInteger("Status", (int)State.Idle);
             if (isRight == false)
@@ -97,20 +100,33 @@ public class MainBossController : MonoBehaviour
 
     void Throw()
     {
-        tmp.transform.SetParent(null);
-        Animator animatorBomb = tmp.GetComponent<Animator>();
-        animatorBomb.SetInteger("Status", 1);
-        StartCoroutine(ThrowCoroutine());
+        if (tmp == null || player == null || PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
+            return;
+
+        GameObject thrownBomb = tmp;
+        tmp = null;
+        thrownBomb.transform.SetParent(null);
+        if (thrownBomb.TryGetComponent(out Animator animatorBomb))
+            animatorBomb.SetInteger("Status", 1);
+
+        StartCoroutine(ThrowCoroutine(thrownBomb, player.transform.position));
     }
 
-    IEnumerator ThrowCoroutine()
+    IEnumerator ThrowCoroutine(GameObject thrownBomb, Vector2 targetPosition)
     {
-        while (Vector2.Distance(tmp.transform.position, player.transform.position) > 0.1)
+        while (thrownBomb != null && !SceneLoader.IsLoading)
         {
-            tmp.transform.position = Vector2.MoveTowards
-            (tmp.transform.position,
-                player.transform.position, speedThrow);
-            yield return new WaitForSeconds(0.01f);
+            if (!PauseManager.IsGameplaySuspended && !PauseManager.IsHitStopped)
+            {
+                Transform bombTransform = thrownBomb.transform;
+                Vector2 nextPosition = Vector2.MoveTowards(bombTransform.position, targetPosition,
+                    speedThrow * Time.deltaTime);
+                bombTransform.position = new Vector3(nextPosition.x, nextPosition.y, bombTransform.position.z);
+                if ((nextPosition - targetPosition).sqrMagnitude <= 0.05f * 0.05f)
+                    yield break;
+            }
+
+            yield return null;
         }
     }
 

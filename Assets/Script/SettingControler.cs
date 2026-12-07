@@ -1,43 +1,74 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingControler : MonoBehaviour
 {
+    [SerializeField] private Slider masterVolumeSlider;
     public Slider volumeSlider;
     public Slider volumeSliderSPX;
-    
     public Toggle muteToggle;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat("volume");
-        volumeSliderSPX.value = PlayerPrefs.GetFloat("fbx");
-        muteToggle.isOn = PlayerPrefs.GetInt("mute") == 1 ? true : false;
+        RefreshControls();
+        masterVolumeSlider?.onValueChanged.AddListener(OnMasterVolumeChanged);
+        volumeSlider?.onValueChanged.AddListener(OnMusicVolumeChanged);
+        volumeSliderSPX?.onValueChanged.AddListener(OnSFXVolumeChanged);
+        muteToggle?.onValueChanged.AddListener(OnMuteChanged);
     }
+
+    private void RefreshControls()
+    {
+        SoundManager sound = SoundManager.Instance;
+        if (sound == null)
+            return;
+
+        SetSlider(masterVolumeSlider, sound.MasterVolume);
+        SetSlider(volumeSlider, sound.MusicVolume);
+        SetSlider(volumeSliderSPX, sound.SFXVolume);
+        muteToggle?.SetIsOnWithoutNotify(sound.IsMuted);
+    }
+
+    private static void SetSlider(Slider slider, float value)
+    {
+        if (slider == null)
+            return;
+
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.wholeNumbers = false;
+        slider.SetValueWithoutNotify(value);
+    }
+
+    private void OnMasterVolumeChanged(float value) => SoundManager.Instance?.SetMasterVolume(value);
+    private void OnMusicVolumeChanged(float value) => SoundManager.Instance?.SetMusicVolume(value);
+    private void OnSFXVolumeChanged(float value) => SoundManager.Instance?.SetSFXVolume(value);
+    private void OnMuteChanged(bool value) => SoundManager.Instance?.SetMute(value);
 
     public void Save()
     {
-        float volume = volumeSlider.value;
-        float fbx = volumeSliderSPX.value;
-        bool mute = muteToggle.isOn ? true : false;
-
-        PlayerPrefs.SetFloat("volume", volume);
-        PlayerPrefs.SetFloat("fbx", fbx);
-        PlayerPrefs.SetInt("mute", mute ? 1 : 0);
-        PlayerPrefs.Save();
+        SoundManager.Instance?.SaveAudioSettings();
+        SoundManager.Instance?.PlayButtonClick();
     }
-    
-    public void Back()
-{
-    SceneLoader.Load(SceneNames.MainMenu);
-}
 
-
-    // Update is called once per frame
-    void Update()
+    public void ResetSettings()
     {
-        
+        SoundManager.Instance?.ResetAudioSettings();
+        SoundManager.Instance?.PlayButtonClick();
+        RefreshControls();
+    }
+
+    public void Back()
+    {
+        Save();
+        SceneLoader.Load(SceneNames.MainMenu);
+    }
+
+    private void OnDestroy()
+    {
+        masterVolumeSlider?.onValueChanged.RemoveListener(OnMasterVolumeChanged);
+        volumeSlider?.onValueChanged.RemoveListener(OnMusicVolumeChanged);
+        volumeSliderSPX?.onValueChanged.RemoveListener(OnSFXVolumeChanged);
+        muteToggle?.onValueChanged.RemoveListener(OnMuteChanged);
     }
 }

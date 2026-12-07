@@ -1,55 +1,80 @@
-﻿using System;
 using System.Collections;
-using Unity.Burst;
-using Unity.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-150)]
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager Instance;
-    private bool playerDie = false;
+
+    [Header("Audio Mixer")]
+    [SerializeField] private AudioMixer audioMixer;
 
     [Header("Player")]
     public AudioClip musicBG;
     public AudioClip shoot;
     public AudioClip jump;
     public AudioClip hurt;
-    public AudioClip gameOver; //sau khi enemy bi chet
+    public AudioClip gameOver;
     public AudioClip playerHurt;
     public AudioClip reachCheckpoint;
     public AudioClip gameOverFun;
     public AudioClip playerRun;
     public PlayerController _playerController;
-    
+
     [Header("Enemy")]
-    public AudioClip enemy_Disappear; //sau khi enemy bi chet
+    public AudioClip enemy_Disappear;
     public AudioClip enemyShoot;
     public AudioClip nuclearMonkeyMusic;
     public AudioClip appear;
 
-    [Header("External audio source")] 
-    public AudioSource nuclearMonkeySource;
-    public AudioSource runSource;
-
-    [Header("Boss")] 
+    [Header("Boss")]
     public AudioClip bossAppear;
     public AudioClip bossDamage;
     public AudioClip bossAttack;
     public AudioClip bossDie;
 
+    [Header("Level Music")]
+    [SerializeField] private AudioClip level01Music;
+    [SerializeField] private AudioClip level02Music;
+    [SerializeField] private AudioClip level03Music;
 
+    [Header("Menu Music")]
+    [SerializeField] private AudioClip mainMenuMusic;
+    [SerializeField] private AudioClip welcomeMusic;
+    [SerializeField] private AudioClip storyMusic;
+    [SerializeField] private AudioClip checkpointMusic;
+    [SerializeField] private AudioClip replayMusic;
+    [SerializeField] private AudioClip chooseMusic;
+
+    [Header("UI Sound")]
+    [SerializeField] private AudioClip buttonClick;
 
     [Header("Audio Sources")]
+    public AudioSource nuclearMonkeySource;
+    public AudioSource runSource;
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioSource gameOverSource;
-    
-    private AudioClip currentMusicBG;
+    [SerializeField] private AudioSource uiSource;
+    [SerializeField] private AudioSource loopSource;
+    [SerializeField, Min(0f)] private float crossfadeDuration = 2f;
 
-    private bool isRunning = false;
+    private const string MasterKey = "MasterVolume";
+    private const string MusicKey = "MusicVolume";
+    private const string SFXKey = "SFXVolume";
+    private const string MuteKey = "IsMuted";
 
-    
+    public float MasterVolume { get; private set; } = 1f;
+    public float MusicVolume { get; private set; } = 1f;
+    public float SFXVolume { get; private set; } = 1f;
+    public bool IsMuted { get; private set; }
+
+    private bool playerDie;
+    private bool bossMusicActive;
+    private Coroutine crossfadeCoroutine;
+
     public enum SoundID
     {
         musicBG = 0,
@@ -67,10 +92,44 @@ public class SoundManager : MonoBehaviour
         BossAppear,
         BossDamage,
         BossAttack,
-        BossDie
+        BossDie,
+        ButtonClick
     }
 
-    public SoundID currentSound = SoundID.musicBG;
+    public SoundID currentSound = SoundID.NoSFX;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        ConfigureSource(musicSource, true);
+        ConfigureSource(nuclearMonkeySource, true);
+        ConfigureSource(sfxSource, false);
+        ConfigureSource(gameOverSource, false);
+        ConfigureSource(runSource, true);
+        ConfigureSource(uiSource, false);
+        ConfigureSource(loopSource, true);
+        if (uiSource != null)
+            uiSource.ignoreListenerPause = true;
+
+        MasterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterKey, 1f));
+        MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicKey, PlayerPrefs.GetFloat("volume", 1f)));
+        SFXVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(SFXKey, PlayerPrefs.GetFloat("fbx", 1f)));
+        IsMuted = PlayerPrefs.GetInt(MuteKey, PlayerPrefs.GetInt("mute", 0)) == 1;
+    }
+
+    private void Start()
+    {
+        if (Instance == this)
+            ApplyAudioSettings();
+    }
 
     private void OnEnable()
     {
@@ -82,228 +141,284 @@ public class SoundManager : MonoBehaviour
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
-    
-    private void OnSceneLoaded(
-    Scene scene,
-    LoadSceneMode mode)
-{
-    StopAllCoroutines();
 
-    StopPlayerRun();
-
-    musicSource.Stop();
-    nuclearMonkeySource.Stop();
-    gameOverSource.Stop();
-    sfxSource.Stop();
-
-    musicSource.volume = 1f;
-    nuclearMonkeySource.volume = 1f;
-
-    sfxSource.loop = false;
-
-    playerDie = false;
-    isRunning = false;
-
-    currentSound = SoundID.NoSFX;
-
-    switch (scene.name)
+    private void OnDestroy()
     {
-        case "Level01":
-        case "Level02":
-        case "Level03":
-
-            PlayMusic(musicBG);
-            break;
-
-        default:
-
-            musicSource.Stop();
-            break;
+        if (Instance == this)
+            Instance = null;
     }
-}
-    
+
+    private static void ConfigureSource(AudioSource source, bool loop)
+    {
+        if (source == null)
+            return;
+
+        source.playOnAwake = false;
+        source.spatialBlend = 0f;
+        source.loop = loop;
+    }
+
+    public void SetMasterVolume(float value)
+    {
+        MasterVolume = Mathf.Clamp01(value);
+        SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
+    }
+
+    public void SetMusicVolume(float value)
+    {
+        MusicVolume = Mathf.Clamp01(value);
+        SetMixerVolume(MusicKey, MusicVolume);
+    }
+
+    public void SetSFXVolume(float value)
+    {
+        SFXVolume = Mathf.Clamp01(value);
+        SetMixerVolume(SFXKey, SFXVolume);
+    }
+
+    public void SetMute(bool value)
+    {
+        IsMuted = value;
+        SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
+    }
+
+    public void SetMuteFromWeb(int value) => SetMute(value != 0);
+
+    public void ApplyAudioSettings()
+    {
+        SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
+        SetMixerVolume(MusicKey, MusicVolume);
+        SetMixerVolume(SFXKey, SFXVolume);
+    }
+
+    private void SetMixerVolume(string parameter, float volume)
+    {
+        float decibels = volume <= 0.0001f ? -80f : 20f * Mathf.Log10(volume);
+        if (audioMixer == null || !audioMixer.SetFloat(parameter, decibels))
+            Debug.LogWarning($"SoundManager: mixer parameter unavailable: {parameter}", this);
+    }
+
+    public void SaveAudioSettings()
+    {
+        PlayerPrefs.SetFloat(MasterKey, MasterVolume);
+        PlayerPrefs.SetFloat(MusicKey, MusicVolume);
+        PlayerPrefs.SetFloat(SFXKey, SFXVolume);
+        PlayerPrefs.SetInt(MuteKey, IsMuted ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void ResetAudioSettings()
+    {
+        MasterVolume = MusicVolume = SFXVolume = 1f;
+        IsMuted = false;
+        ApplyAudioSettings();
+        SaveAudioSettings();
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        CancelCrossfade();
+        StopSource(nuclearMonkeySource);
+        StopSource(sfxSource);
+        StopSource(gameOverSource);
+        StopLoopSound();
+        StopPlayerRun();
+        playerDie = false;
+        bossMusicActive = false;
+        currentSound = SoundID.NoSFX;
+
+        // Keep the same menu track playing while opening or closing Settings.
+        AudioClip clip = GetMusicForScene(scene.name);
+        if (clip != null && !scene.name.StartsWith("Level", System.StringComparison.Ordinal) &&
+            musicSource != null && musicSource.isPlaying && musicSource.clip == clip && musicSource.volume == 1f)
+            return;
+
+        StopSource(musicSource);
+        PlayMusic(clip);
+    }
+
+    private AudioClip GetMusicForScene(string sceneName)
+    {
+        return sceneName switch
+        {
+            SceneNames.Level01 => level01Music != null ? level01Music : musicBG,
+            SceneNames.Level02 => level02Music != null ? level02Music : musicBG,
+            SceneNames.Level03 => level03Music != null ? level03Music : musicBG,
+            SceneNames.MainMenu or SceneNames.Setting => mainMenuMusic,
+            SceneNames.Welcome => welcomeMusic,
+            SceneNames.Story => storyMusic,
+            SceneNames.Choose => chooseMusic != null ? chooseMusic : mainMenuMusic,
+            SceneNames.Checkpoint => checkpointMusic,
+            SceneNames.Replay => replayMusic,
+            _ => null
+        };
+    }
+
     public void PlayMusic(AudioClip clip)
     {
-        if (clip == null)
+        if (clip == null || musicSource == null ||
+            (!bossMusicActive && musicSource.clip == clip && musicSource.isPlaying))
             return;
 
-        if (musicSource.clip == clip &&
-            musicSource.isPlaying)
-            return;
-
+        CancelCrossfade();
+        StopSource(nuclearMonkeySource);
+        bossMusicActive = false;
         musicSource.Stop();
         musicSource.clip = clip;
-        musicSource.loop = true;
         musicSource.volume = 1f;
         musicSource.Play();
-    }
-    
-    // SoundManager.Instance.MeetNuclearMonkey();
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-
-        DontDestroyOnLoad(gameObject);
-    }
-
-    private void Start()
-    {
-        runSource.clip = playerRun;
-        runSource.loop = true;
-    }
-    
-
-    public void PlaySfx(SoundID sound)
-    {
-        
-        switch (sound)
-        {
-            case SoundID.Enemy_Disappear:
-                sfxSource.PlayOneShot(enemy_Disappear);
-                break;
-            
-            case SoundID.BossDie:
-                sfxSource.PlayOneShot(bossDie);
-                break;
-            
-            case SoundID.BossAttack:
-                sfxSource.PlayOneShot(bossAttack);
-                break;
-            
-            case SoundID.BossAppear:
-                sfxSource.PlayOneShot(bossAppear);
-                break;
-            
-            case SoundID.BossDamage:
-                sfxSource.PlayOneShot(bossDamage);
-                break;
-            
-            case SoundID.EnemyShoot:
-                sfxSource.PlayOneShot(enemyShoot);
-                break;
-            
-            case SoundID.Appear:
-                sfxSource.PlayOneShot(appear);
-                break;
-            
-            case SoundID.Shoot:
-                sfxSource.PlayOneShot(shoot);
-                break;
-            
-            case SoundID.Jump:
-                sfxSource.PlayOneShot(jump);
-                break;
-            
-            case SoundID.Hurt:
-                sfxSource.PlayOneShot(hurt);
-                break;
-            
-            case SoundID.GameOver:
-                if (!playerDie)
-                {
-                    playerDie = true;
-
-                    StopAllCoroutines();
-
-                    musicSource.Stop();
-                    nuclearMonkeySource.Stop();
-
-                    StopPlayerRun();
-
-                    gameOverSource.clip = gameOver;
-                    gameOverSource.loop = false;
-                    gameOverSource.Play();
-                }
-
-                break;
-            
-            case SoundID.PlayerHurt:
-                sfxSource.PlayOneShot(playerHurt);
-                break;
-            
-            case SoundID.ReachCheckpoint:
-                sfxSource.PlayOneShot(reachCheckpoint);
-                break;
-        }    
-        
-    }
-
-    public void StartPlayerRun()
-    {
-        if (isRunning == false)
-        {
-            isRunning = true;
-            runSource.Play();
-        }
-    }
-
-    public void StopPlayerRun()
-    {
-        isRunning = false;
-        runSource.Stop();
-    }
-    
-
-    public void PlaySound(AudioClip clip, bool loop)
-    {
-        sfxSource.PlayOneShot(clip);
-        sfxSource.loop = loop;
-    }
-    
-    IEnumerator GameOver()
-    {
-        yield return new WaitForSeconds(1f);
-        gameOverSource.PlayOneShot(gameOverFun);
     }
 
     public void MeetNuclearMonkey()
     {
-        ChangeMusicBG(nuclearMonkeyMusic);
-    }
+        if (bossMusicActive || playerDie || nuclearMonkeyMusic == null ||
+            musicSource == null || nuclearMonkeySource == null)
+            return;
 
-    void ChangeMusicBG(AudioClip newMusicBG)
-    {
-        StartCoroutine(CrossFadeMusic(newMusicBG, nuclearMonkeySource, 2f));
-    }
-    
-
-    IEnumerator CrossFadeMusic(
-        AudioClip newMusicBG,
-        AudioSource nuclearMonkeySource,
-        float duration)
-    {
-        float startVolume = musicSource.volume;
-
-        nuclearMonkeySource.clip = newMusicBG;
-        nuclearMonkeySource.loop = true;
-        nuclearMonkeySource.volume = 0f;
+        bossMusicActive = true;
+        nuclearMonkeySource.clip = nuclearMonkeyMusic;
+        nuclearMonkeySource.volume = crossfadeDuration > 0f ? 0f : 1f;
         nuclearMonkeySource.Play();
 
-        float t = 0f;
+        if (crossfadeDuration > 0f)
+            crossfadeCoroutine = StartCoroutine(CrossFadeMusic(crossfadeDuration));
+        else
+            musicSource.Stop();
+    }
 
-        while (t < duration)
+    private IEnumerator CrossFadeMusic(float duration)
+    {
+        float startingVolume = musicSource.volume;
+        float elapsed = 0f;
+        while (elapsed < duration)
         {
-            t += Time.deltaTime;
-
-            float progress = Mathf.Clamp01(t / duration);
-
-            musicSource.volume =
-                Mathf.Lerp(startVolume, 0f, progress);
-
-            nuclearMonkeySource.volume =
-                Mathf.Lerp(0f, 1f, progress);
-
             yield return null;
+            if (PauseManager.IsGameplaySuspended)
+                continue;
+
+            elapsed += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(elapsed / duration);
+            musicSource.volume = Mathf.Lerp(startingVolume, 0f, progress);
+            nuclearMonkeySource.volume = progress;
         }
 
         musicSource.Stop();
-        musicSource.volume = startVolume;
-        nuclearMonkeySource.volume = 1f;
+        musicSource.volume = 1f;
+        crossfadeCoroutine = null;
+    }
+
+    private void CancelCrossfade()
+    {
+        if (crossfadeCoroutine == null)
+            return;
+
+        StopCoroutine(crossfadeCoroutine);
+        crossfadeCoroutine = null;
+    }
+
+    public void PlaySfx(SoundID sound)
+    {
+        switch (sound)
+        {
+            case SoundID.ButtonClick:
+                PlayButtonClick();
+                return;
+            case SoundID.GameOver:
+                PlayGameOver();
+                return;
+            case SoundID.musicBG:
+                PlayMusic(musicBG);
+                return;
+            case SoundID.PlayerRun:
+                StartPlayerRun();
+                return;
+        }
+
+        AudioClip clip = sound switch
+        {
+            SoundID.Shoot => shoot,
+            SoundID.Jump => jump,
+            SoundID.Hurt => hurt,
+            SoundID.PlayerHurt => playerHurt,
+            SoundID.Enemy_Disappear => enemy_Disappear,
+            SoundID.EnemyShoot => enemyShoot,
+            SoundID.Appear => appear,
+            SoundID.ReachCheckpoint => reachCheckpoint,
+            SoundID.BossAppear => bossAppear,
+            SoundID.BossDamage => bossDamage,
+            SoundID.BossAttack => bossAttack,
+            SoundID.BossDie => bossDie,
+            _ => null
+        };
+        PlaySound(clip, false);
+    }
+
+    public void StartPlayerRun()
+    {
+        if (playerDie || PauseManager.IsGameplaySuspended || runSource == null ||
+            playerRun == null || runSource.isPlaying)
+            return;
+
+        runSource.clip = playerRun;
+        runSource.Play();
+    }
+
+    public void StopPlayerRun() => StopSource(runSource);
+
+    public void PlaySound(AudioClip clip, bool loop)
+    {
+        if (clip == null || playerDie || PauseManager.IsGameplaySuspended)
+            return;
+
+        if (!loop)
+        {
+            if (sfxSource != null)
+                sfxSource.PlayOneShot(clip);
+            return;
+        }
+
+        if (loopSource == null || (loopSource.clip == clip && loopSource.isPlaying))
+            return;
+
+        loopSource.Stop();
+        loopSource.clip = clip;
+        loopSource.Play();
+    }
+
+    public void StopLoopSound() => StopSource(loopSource);
+
+    public void PlayButtonClick() => PlayUISound(buttonClick);
+
+    public void PlayUISound(AudioClip clip)
+    {
+        if (clip != null && uiSource != null)
+            uiSource.PlayOneShot(clip);
+    }
+
+    private void PlayGameOver()
+    {
+        if (playerDie)
+            return;
+
+        playerDie = true;
+        bossMusicActive = false;
+        CancelCrossfade();
+        StopSource(musicSource);
+        StopSource(nuclearMonkeySource);
+        StopSource(sfxSource);
+        StopLoopSound();
+        StopPlayerRun();
+
+        if (gameOverSource != null && gameOver != null)
+        {
+            gameOverSource.clip = gameOver;
+            gameOverSource.Play();
+        }
+    }
+
+    private static void StopSource(AudioSource source)
+    {
+        if (source != null)
+            source.Stop();
     }
 }

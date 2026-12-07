@@ -1,23 +1,15 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class CheckpointMenu : MonoBehaviour
 {
-    private AudioSource audioSource;
 
-    public AudioClip audioClip;
-    public AudioClip press;
     public Text number;
     public Text level;
     [SerializeField] private Text highScoreText;
 
     private void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = audioClip;
-        audioSource.loop = true;
-        audioSource.Play();
 
         GameManager game = GameManager.Instance;
         if (game == null)
@@ -41,7 +33,7 @@ public class CheckpointMenu : MonoBehaviour
 
     public void Next()
     {
-        audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         GameManager game = GameManager.Instance;
         if (game == null)
             return;
@@ -53,14 +45,14 @@ public class CheckpointMenu : MonoBehaviour
 
     public void Replay()
     {
-        audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         if (GameManager.Instance != null)
             GameManager.Instance.ReplayLevel();
     }
 
     public void MainMenu()
 {
-    audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     SceneLoader.Load(SceneNames.MainMenu);
 }

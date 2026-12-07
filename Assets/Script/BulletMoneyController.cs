@@ -18,6 +18,11 @@ public class BulletMoneyController : MonoBehaviour
 
     public GameObject nuclearBomb;
 
+    public void SetDirection(bool isRight)
+    {
+        x = Mathf.Abs(x) * (isRight ? 1f : -1f);
+    }
+
     //public GameObject touchGround;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

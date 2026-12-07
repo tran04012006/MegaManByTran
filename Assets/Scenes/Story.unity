@@ -50007,6 +50007,19 @@ MonoBehaviour:
   bulletPrefab: {fileID: 8264760319671839443, guid: 34de0dcc7f5d65f429b69ecc5095e4ff, type: 3}
   playerDie: 0
   isShooting: 0
+--- !u!1001 &7230000000000000006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 568d0b229bef03d48a69738edca88310, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -50029,3 +50042,4 @@ SceneRoots:
   - {fileID: 6874057543859317065}
   - {fileID: 1025557874}
   - {fileID: 447658878}
+  - {fileID: 7230000000000000006}

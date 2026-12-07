@@ -1,26 +1,18 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ChooseController : MonoBehaviour
 {
     public GameObject chosen;
-    public AudioClip _audioClip;
-    public AudioClip press;
     [SerializeField] private Button level1Button;
     [SerializeField] private Button level2Button;
     [SerializeField] private Button level3Button;
 
-    private AudioSource audioSource;
     private bool isLoading;
 
     private void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = _audioClip;
-        audioSource.loop = true;
-        audioSource.Play();
 
         int highestUnlockedLevel = SaveManager.Load().highestUnlockedLevel;
         SetButtonState(level1Button, 0, highestUnlockedLevel);
@@ -52,7 +44,7 @@ public class ChooseController : MonoBehaviour
 }
 
         isLoading = true;
-        audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         StartCoroutine(LoadLevel(levelIndex, buttonPos));
     }
 
@@ -68,7 +60,7 @@ public class ChooseController : MonoBehaviour
 
    public void Back()
 {
-    audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     SceneLoader.Load(SceneNames.MainMenu);
 }

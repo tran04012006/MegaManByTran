@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 4512135486905747018}
   - component: {fileID: 1380756387736565516}
   - component: {fileID: 6894182938835032692}
+  - component: {fileID: 7291000000000000001}
   m_Layer: 0
   m_Name: Nuclear_Monkey_Boss_With_Nuclear_Ball_2 1
   m_TagString: Enemy
@@ -253,6 +254,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8653272883166747150}
+  - {fileID: 7291000000000000022}
+  - {fileID: 7291000000000000012}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3009694382498436414
@@ -324,7 +327,7 @@ Animator:
   m_GameObject: {fileID: 3293295420581431599}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d91380ebb45a05e499a8e6b14d093623, type: 2}
+  m_Controller: {fileID: 9100000, guid: 21dbe09612e5491a9eccde6729e6846c, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -430,6 +433,7 @@ MonoBehaviour:
   afterDie_2: {fileID: 380370102036821327, guid: 3c489f2154ded4648974b2113e94ee61, type: 3}
   isRight: 0
   pos: {fileID: 0}
+  telegraph: {fileID: 7291000000000000001}
 --- !u!114 &1380756387736565516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -456,8 +460,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daebf48b1a02d944c9ea666da10d592b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonkeyThrow
-  bulletPosRight: {fileID: 1228823856459096469, guid: 9c1be7909ad0e3148b058515b43ebad7, type: 3}
-  bulletPosLeft: {fileID: 8448501413317939432, guid: 76a415624d732e044aef485b2f6e4411, type: 3}
+  bulletPosRight: {fileID: 7291000000000000021}
+  bulletPosLeft: {fileID: 7291000000000000011}
   nuclearMonkeyBullet: {fileID: 8924995152165083402, guid: 65cb66f5ba9774a43abb8b8491576456, type: 3}
 --- !u!1 &5314180072130389314
 GameObject:
@@ -636,3 +640,79 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7291000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3293295420581431599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11b1dc63cea4db99229a611ed8605a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BossTelegraph
+  bossSprite: {fileID: 3009694382498436414}
+  warningColor: {r: 1, g: 0.65, b: 0.25, a: 1}
+--- !u!1 &7291000000000000011
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7291000000000000012}
+  m_Layer: 0
+  m_Name: BulletPosLeft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7291000000000000012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291000000000000011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.5, y: 3.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7823514628744929995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7291000000000000021
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7291000000000000022}
+  m_Layer: 0
+  m_Name: BulletPosRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7291000000000000022
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291000000000000021}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.5, y: 3.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7823514628744929995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

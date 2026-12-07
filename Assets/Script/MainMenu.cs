@@ -1,26 +1,18 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    private AudioSource _audioSource;
 
     public GameObject story;
     public GameObject closeStory;
     
-    public AudioClip background;
-    public AudioClip press;
     [SerializeField] private Button continueButton;
 
     private void Start()
     {
         closeStory.SetActive(false); //ban dau thi tat nut nay
         story.SetActive(false); //ban dau thi xoa story
-        _audioSource = GetComponent<AudioSource>();
-        _audioSource.clip = background;
-        _audioSource.loop = true;
-        _audioSource.Play();
         if (continueButton != null)
             continueButton.interactable = SaveManager.TryGetContinueLevel(out _);
     }
@@ -39,7 +31,7 @@ public class MainMenu : MonoBehaviour
     if (SceneLoader.IsLoading)
         return;
 
-    _audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     if (SaveManager.NewGame())
     {
@@ -52,34 +44,34 @@ public class MainMenu : MonoBehaviour
         if (!SaveManager.TryGetContinueLevel(out int levelIndex))
             return;
 
-        _audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         GameManager.LoadLevel(levelIndex);
     }
 
    public void ChooseLevel()
 {
-    _audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     SceneLoader.Load(SceneNames.Choose);
 }
 
     public void Exit()
     {        
-        _audioSource.PlayOneShot(press);        
+        SoundManager.Instance?.PlayButtonClick();
         Application.Quit();
 
     }
 
    public void Setting()
 {
-    _audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     SceneLoader.Load(SceneNames.Setting);
 }
     
     public void Story()
     {
-        _audioSource.PlayOneShot(press);        
+        SoundManager.Instance?.PlayButtonClick();
         Debug.Log("Story");
         //tim trong tat ca GameObject dang active trong scene, cai nao co tag la story
         //thi gan cai do vao story
@@ -94,7 +86,7 @@ public class MainMenu : MonoBehaviour
 
     public void CloseStory()
     {
-        _audioSource.PlayOneShot(press);
+        SoundManager.Instance?.PlayButtonClick();
         if (story.activeSelf == true)
         {
             //neu story dang active (co dau tick) thi dat no lai thanh false
@@ -106,7 +98,7 @@ public class MainMenu : MonoBehaviour
 
 	public void ReplayButoon()
 {
-    _audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     if (GameManager.Instance != null)
     {
@@ -116,7 +108,7 @@ public class MainMenu : MonoBehaviour
 
     public void Menu()
 {
-    _audioSource.PlayOneShot(press);
+    SoundManager.Instance?.PlayButtonClick();
 
     SceneLoader.Load(SceneNames.MainMenu);
 }

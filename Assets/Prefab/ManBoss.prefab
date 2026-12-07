@@ -243,7 +243,7 @@ MonoBehaviour:
   holdBombRight: {fileID: 0}
   speedRun: 15
   jump: 10
-  speedThrow: 0.5
+  speedThrow: 4
   player: {fileID: 0}
 --- !u!50 &2773526358856439780
 Rigidbody2D:

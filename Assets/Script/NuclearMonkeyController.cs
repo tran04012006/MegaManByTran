@@ -1,189 +1,325 @@
-using System;
-using System.Collections;
-using System.Numerics;
+﻿using System.Collections;
 using UnityEngine;
-using Quaternion = UnityEngine.Quaternion;
-using Vector3 = UnityEngine.Vector3;
 
 public class NuclearMonkeyController : EnemyController
 {
+    [Header("References")]
     public PlayerController playerController;
-    private SpriteRenderer sr;
-    private Animator _animator;
-    private bool attack = false;
     public GameObject particlePrefab;
     public GameObject afterDie_1;
     public GameObject afterDie_2;
-    private Collider2D _collider2D;
-    public bool isRight = false;
     public Transform pos;
-    private UnityEngine.Vector2 originalPos;
-    private MonkeyThrow _monkeyThrow;
-    private bool isDefeated;
+    public bool isRight;
+    [SerializeField] private BossTelegraph telegraph;
+
+    [Header("Attack Settings")]
+    [SerializeField, Min(0.1f)] private float singleTelegraphTime = 0.55f;
+    [SerializeField, Min(0.1f)] private float tripleTelegraphTime = 0.8f;
+    [SerializeField, Min(0.1f)] private float attackDuration = 1f;
+    [SerializeField, Min(0.01f)] private float attackInterval = 0.25f;
+    [SerializeField, Min(0.1f)] private float singleRecoveryTime = 1.2f;
+    [SerializeField, Min(0.1f)] private float tripleRecoveryTime = 1.8f;
+    [SerializeField, Range(0f, 1f)] private float tripleAttackChance = 0.4f;
+
+    [Header("Appearance")]
+    [SerializeField, Min(0.1f)] private float appearDuration = 0.6f;
+    [SerializeField, Min(0f)] private float teleportDelay = 0.4f;
 
     [Header("Boss Explosion Feedback")]
     [SerializeField, Min(0f)] private float smallExplosionShake = 0.12f;
     [SerializeField, Min(0f)] private float finalExplosionShake = 0.25f;
 
+    private static readonly int Status = Animator.StringToHash("Status");
+    private const int IdleStatus = 0;
+    private const int AttackStatus = 1;
 
-    private enum MonkeyState
+    private Animator animator;
+    private MonkeyThrow monkeyThrow;
+    private Collider2D[] bossColliders;
+    private bool[] originalColliderStates;
+    private Vector3 originalPosition;
+    private Coroutine battleCoroutine;
+    private bool initialized;
+    private bool battleStarted;
+    private bool isDefeated;
+    private bool directionLocked;
+    private bool shotPending;
+    private bool throwEventReceived;
+    private bool atOriginalPosition = true;
+    private bool previousAttackWasTriple;
+
+    private enum BattleState { Hidden, Appearing, Telegraph, Attacking, Recovery, Teleporting, Dead }
+
+    private BattleState battleState;
+
+    protected override void Start()
     {
-        Idle,
-        Attack 
+        InitializeBoss();
+
+        if (!battleStarted)
+        {
+            SetBossColliders(false);
+            sr.enabled = false;
+            gameObject.SetActive(false);
+        }
     }
 
-    private MonkeyState currentState = MonkeyState.Idle;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void InitializeBoss()
     {
+        if (initialized)
+            return;
+
         base.Start();
-        gameObject.SetActive(false);
-        sr = GetComponent<SpriteRenderer>();
-        _animator = GetComponent<Animator>();
-        _collider2D = GetComponent<BoxCollider2D>();
-        originalPos = gameObject.transform.position;
-        _monkeyThrow = GetComponent<MonkeyThrow>();
+        animator = GetComponent<Animator>();
+        monkeyThrow = GetComponent<MonkeyThrow>();
+        if (telegraph == null)
+            telegraph = GetComponent<BossTelegraph>();
+
+        bossColliders = GetComponentsInChildren<Collider2D>(true);
+        originalColliderStates = new bool[bossColliders.Length];
+        for (int i = 0; i < bossColliders.Length; i++)
+            originalColliderStates[i] = bossColliders[i].enabled;
+
+        originalPosition = transform.position;
+        initialized = true;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if (!battleStarted || isDefeated)
+            return;
+
+        if (!CanFight())
+        {
+            StopBattle();
+            return;
+        }
+
         if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
             return;
 
-        //cho monkey luon xoay theo player
-        if (gameObject.transform.position.x - playerController.transform.position.x < 0)
-        {
-            //monkey ben trai player
-            sr.flipX = true;
-            isRight = true;
-        }
-        else
-        {
-            sr.flipX = false;
-            isRight = false;
-        }
+        if (!directionLocked)
+            LookAtPlayer();
+
+        if (shotPending && throwEventReceived)
+            ReleaseShot();
     }
-    
+
+    private void LookAtPlayer()
+    {
+        float differenceX = playerController.transform.position.x - transform.position.x;
+        if (Mathf.Abs(differenceX) < 0.01f)
+            return;
+
+        isRight = differenceX > 0f;
+        sr.flipX = isRight;
+    }
 
     public void Appear()
     {
-        Debug.Log("appear");
+        if (battleStarted || isDefeated || SceneLoader.IsLoading)
+            return;
+
+        InitializeBoss();
+        if (playerController == null)
+            playerController = FindAnyObjectByType<PlayerController>();
+
+        if (playerController == null || playerController.dead || animator == null || monkeyThrow == null)
+            return;
+
+        battleStarted = true;
         gameObject.SetActive(true);
-
-        SoundManager.Instance.MeetNuclearMonkey();
-
-        sr.enabled = false;
-        StartCoroutine(ParitcleEffect());
-        StartCoroutine(BlinkOnAppear());
-    }
-    IEnumerator ParitcleEffect()
-    {
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossAppear);
-        Instantiate(particlePrefab, gameObject.transform.position, Quaternion.identity);
-        yield return new WaitForSeconds(1f);
+        SoundManager.Instance?.MeetNuclearMonkey();
+        battleCoroutine = StartCoroutine(BattleLoop());
     }
 
-    IEnumerator BlinkOnAppear()
+    private bool CanFight()
     {
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = false;
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = true;
-
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = false;
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = true;
-        
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = false;
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = true;
-
-        currentState = MonkeyState.Attack;
-        
-        StartCoroutine(AttackPattern());
-
+        GameManager game = GameManager.Instance;
+        return battleStarted && !isDefeated && playerController != null && !playerController.dead &&
+               !SceneLoader.IsLoading && (game == null || !game.IsLevelEnding);
     }
-    
 
-    IEnumerator AttackPattern()
+    private IEnumerator BattleLoop()
     {
-        while (true)
+        yield return AppearRoutine();
+
+        while (CanFight())
         {
-            //attack 3 lan
-            for (int i=0 ; i<1 ; i++)
-            {
-                SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossAttack);
-                _animator.SetInteger("Status", (int)MonkeyState.Attack); //attack
-                yield return new WaitForSeconds(1f);
-            
-                _animator.SetInteger("Status", (int)MonkeyState.Idle); //idle
-                yield return new WaitForSeconds(3f);
-            }
-            
-            //sau do doi vi tr
-            Disappear();
-            ChangePosition();
-            Appear();
+            bool triple = !previousAttackWasTriple && Random.value < tripleAttackChance;
+            previousAttackWasTriple = triple;
+            yield return AttackRoutine(triple);
 
+            if (!CanFight())
+                break;
+
+            yield return TeleportRoutine();
         }
+
+        battleCoroutine = null;
+        StopBattle();
     }
 
+    private IEnumerator AttackRoutine(bool triple)
+    {
+        battleState = BattleState.Telegraph;
+        LookAtPlayer();
+        directionLocked = true;
+        telegraph?.Show();
+        yield return new WaitForSeconds(triple ? tripleTelegraphTime : singleTelegraphTime);
+        telegraph?.Hide();
+
+        int throwCount = triple ? 3 : 1;
+        for (int i = 0; i < throwCount; i++)
+        {
+            if (!CanFight())
+                yield break;
+
+            battleState = BattleState.Attacking;
+            shotPending = true;
+            throwEventReceived = false;
+            animator.SetInteger(Status, AttackStatus);
+            yield return new WaitForSeconds(attackDuration);
+
+            shotPending = false;
+            animator.SetInteger(Status, IdleStatus);
+            if (i + 1 < throwCount)
+                yield return new WaitForSeconds(attackInterval);
+        }
+
+        battleState = BattleState.Recovery;
+        directionLocked = false;
+        yield return new WaitForSeconds(triple ? tripleRecoveryTime : singleRecoveryTime);
+    }
+
+    // Called by the combat Attack clip.
     public void Throw()
     {
-        _monkeyThrow.ThrowBullet(isRight);
+        if (!CanFight() || battleState != BattleState.Attacking || !shotPending)
+            return;
+
+        throwEventReceived = true;
+        if (!PauseManager.IsGameplaySuspended && !PauseManager.IsHitStopped)
+            ReleaseShot();
     }
-    
-    void ChangePosition()
+
+    private void ReleaseShot()
     {
-        if (gameObject.transform.position == pos.position)
-        {
-            gameObject.transform.position = originalPos;
-        }
-        else
-        {
-            gameObject.transform.position = pos.position;
-        }
-        
-        
+        shotPending = false;
+        if (monkeyThrow.TryThrowBullet(isRight, bossColliders))
+            SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAttack);
     }
-    
+
+    private IEnumerator AppearRoutine()
+    {
+        battleState = BattleState.Appearing;
+        directionLocked = true;
+        SetBossColliders(false);
+        animator.SetInteger(Status, IdleStatus);
+        SpawnEffect(particlePrefab);
+        SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAppear);
+
+        float elapsed = 0f;
+        while (elapsed < appearDuration && CanFight())
+        {
+            sr.enabled = Mathf.FloorToInt(elapsed / 0.1f) % 2 != 0;
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
+
+        sr.enabled = true;
+        if (CanFight())
+            SetBossColliders(true);
+
+        directionLocked = false;
+    }
+
+    private IEnumerator TeleportRoutine()
+    {
+        battleState = BattleState.Teleporting;
+        directionLocked = true;
+        SetBossColliders(false);
+        sr.enabled = false;
+        SpawnEffect(particlePrefab);
+        yield return new WaitForSeconds(teleportDelay);
+
+        if (!CanFight())
+            yield break;
+
+        if (pos != null)
+        {
+            atOriginalPosition = !atOriginalPosition;
+            transform.position = atOriginalPosition ? originalPosition : pos.position;
+        }
+
+        yield return AppearRoutine();
+    }
+
+    private void SetBossColliders(bool active)
+    {
+        if (bossColliders == null)
+            return;
+
+        for (int i = 0; i < bossColliders.Length; i++)
+        {
+            if (bossColliders[i] != null)
+                bossColliders[i].enabled = active && originalColliderStates[i];
+        }
+    }
+
+    protected override void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!CanFight() || battleState == BattleState.Appearing || battleState == BattleState.Teleporting ||
+            PauseManager.IsGameplaySuspended)
+            return;
+
+        float previousHP = hp;
+        base.OnTriggerEnter2D(other);
+        if (other.CompareTag("Bullet") && !isDefeated && hp < previousHP)
+            SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDamage);
+    }
+
+    private void StopBattle()
+    {
+        if (battleCoroutine != null)
+        {
+            StopCoroutine(battleCoroutine);
+            battleCoroutine = null;
+        }
+
+        battleStarted = false;
+        shotPending = false;
+        throwEventReceived = false;
+        telegraph?.Hide();
+        SetBossColliders(false);
+
+        if (animator != null && animator.isActiveAndEnabled)
+            animator.SetInteger(Status, IdleStatus);
+    }
+
     public override void IsDead()
     {
         if (isDefeated)
             return;
 
         isDefeated = true;
-        StopAllCoroutines();
-        Debug.Log("chay cua nuclear monkey");
-        _animator.SetInteger("Status", (int)MonkeyState.Idle); //idle
-        //cho cac hieu ung no nay no
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossDie);
-        StartCoroutine(Dead());
+        battleState = BattleState.Dead;
+        StopBattle();
+        sr.enabled = true;
+        SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDie);
+        StartCoroutine(DeathRoutine());
     }
 
-    
-
-    private IEnumerator Dead()
+    private IEnumerator DeathRoutine()
     {
-        if (_collider2D != null)
-            _collider2D.enabled = false;
-
         for (int i = 0; i < 3; i++)
         {
-            if (afterDie_1 != null)
-                Instantiate(afterDie_1, transform.position, Quaternion.identity);
-
+            SpawnEffect(afterDie_1);
             CameraShake.Play(0.15f, smallExplosionShake);
             yield return new WaitForSeconds(0.5f);
         }
 
-        if (afterDie_2 != null)
-            Instantiate(afterDie_2, transform.position, Quaternion.identity);
-
+        SpawnEffect(afterDie_2);
         CameraShake.Play(0.35f, finalExplosionShake);
         yield return new WaitForSeconds(0.6f);
 
@@ -196,23 +332,12 @@ public class NuclearMonkeyController : EnemyController
 
         Destroy(gameObject);
     }
-    
-    protected override void OnTriggerEnter2D(Collider2D other)
-    {
-        if (isDefeated)
-            return;
 
-        base.OnTriggerEnter2D(other);
-        if (other.gameObject.CompareTag("Bullet"))
-        {
-            SoundManager.Instance.PlaySfx(SoundManager.SoundID.BossDamage);
-        }
+    private void SpawnEffect(GameObject prefab)
+    {
+        if (prefab != null)
+            Instantiate(prefab, transform.position, Quaternion.identity);
     }
 
-    void Disappear()
-    {
-        Instantiate(particlePrefab, gameObject.transform.position, Quaternion.identity);
-        gameObject.SetActive(false);
-    }
-    
+    private void OnDisable() => StopBattle();
 }
