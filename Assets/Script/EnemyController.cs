@@ -12,6 +12,8 @@ public class EnemyController : MonoBehaviour
     public EnemyItem enemyData;
     private float damage;
     public float hp;
+    public float MaxHP { get; private set; }
+    public float HealthPercentage => MaxHP > 0f ? Mathf.Clamp01(hp / MaxHP) : 0f;
 
     [Header("Hit Feedback")]
     [SerializeField, Min(0f)] private float normalHitStop = 0.03f;
@@ -28,7 +30,8 @@ public class EnemyController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         h = GetComponent<Hurt>();
         damage = enemyData.damage;
-        hp = enemyData.hp;
+        MaxHP = enemyData.hp;
+        hp = MaxHP;
     }
     
 

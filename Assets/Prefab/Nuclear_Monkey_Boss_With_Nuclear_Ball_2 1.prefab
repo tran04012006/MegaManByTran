@@ -539,7 +539,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 4397272254041875697}
   m_HandleRect: {fileID: 0}
@@ -565,6 +565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enemyController: {fileID: 4512135486905747018}
   fill: {fileID: 2820313834819458232}
+  fillImage: {fileID: 4326832323032607502}
 --- !u!1 &5519859271260127573
 GameObject:
   m_ObjectHideFlags: 0

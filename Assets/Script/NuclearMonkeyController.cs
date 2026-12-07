@@ -12,14 +12,24 @@ public class NuclearMonkeyController : EnemyController
     public bool isRight;
     [SerializeField] private BossTelegraph telegraph;
 
+    [Header("Boss Phase Thresholds")]
+    [SerializeField, Range(0f, 1f)] private float phase2Threshold = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float phase3Threshold = 0.25f;
+
+    [Header("Phase 1 - Normal")]
+    [SerializeField, Min(0.1f)] private float phase1TelegraphTime = 0.8f;
+    [SerializeField, Min(0.1f)] private float phase1RecoveryTime = 2.5f;
+
+    [Header("Phase 2 - Aggressive")]
+    [SerializeField, Min(0.1f)] private float phase2TelegraphTime = 0.7f;
+    [SerializeField, Min(0.1f)] private float phase2RecoveryTime = 2.2f;
+
+    [Header("Phase 3 - Critical")]
+    [SerializeField, Min(0.1f)] private float phase3TelegraphTime = 0.65f;
+    [SerializeField, Min(0.1f)] private float phase3RecoveryTime = 2f;
+
     [Header("Attack Settings")]
-    [SerializeField, Min(0.1f)] private float singleTelegraphTime = 0.55f;
-    [SerializeField, Min(0.1f)] private float tripleTelegraphTime = 0.8f;
     [SerializeField, Min(0.1f)] private float attackDuration = 1f;
-    [SerializeField, Min(0.01f)] private float attackInterval = 0.25f;
-    [SerializeField, Min(0.1f)] private float singleRecoveryTime = 1.2f;
-    [SerializeField, Min(0.1f)] private float tripleRecoveryTime = 1.8f;
-    [SerializeField, Range(0f, 1f)] private float tripleAttackChance = 0.4f;
 
     [Header("Appearance")]
     [SerializeField, Min(0.1f)] private float appearDuration = 0.6f;
@@ -46,11 +56,20 @@ public class NuclearMonkeyController : EnemyController
     private bool shotPending;
     private bool throwEventReceived;
     private bool atOriginalPosition = true;
-    private bool previousAttackWasTriple;
+
+    public enum BossPhase { Normal, Aggressive, Critical, Defeated }
+
+    public BossPhase CurrentPhase { get; private set; } = BossPhase.Normal;
 
     private enum BattleState { Hidden, Appearing, Telegraph, Attacking, Recovery, Teleporting, Dead }
 
     private BattleState battleState;
+
+    private void OnValidate()
+    {
+        phase2Threshold = Mathf.Clamp01(phase2Threshold);
+        phase3Threshold = Mathf.Clamp(phase3Threshold, 0f, phase2Threshold);
+    }
 
     protected override void Start()
     {
@@ -146,9 +165,8 @@ public class NuclearMonkeyController : EnemyController
 
         while (CanFight())
         {
-            bool triple = !previousAttackWasTriple && Random.value < tripleAttackChance;
-            previousAttackWasTriple = triple;
-            yield return AttackRoutine(triple);
+            UpdateBossPhase();
+            yield return AttackRoutine();
 
             if (!CanFight())
                 break;
@@ -160,36 +178,57 @@ public class NuclearMonkeyController : EnemyController
         StopBattle();
     }
 
-    private IEnumerator AttackRoutine(bool triple)
+    private void UpdateBossPhase()
     {
+        float health = HealthPercentage;
+        BossPhase nextPhase = BossPhase.Normal;
+        if (health <= phase3Threshold)
+            nextPhase = BossPhase.Critical;
+        else if (health <= phase2Threshold)
+            nextPhase = BossPhase.Aggressive;
+
+        if (CurrentPhase == nextPhase)
+            return;
+
+        CurrentPhase = nextPhase;
+        CameraShake.Play(0.12f, 0.05f);
+    }
+
+    private IEnumerator AttackRoutine()
+    {
+        (float telegraphTime, float recoveryTime) = CurrentPhase switch
+        {
+            BossPhase.Aggressive => (phase2TelegraphTime, phase2RecoveryTime),
+            BossPhase.Critical => (phase3TelegraphTime, phase3RecoveryTime),
+            _ => (phase1TelegraphTime, phase1RecoveryTime)
+        };
+
         battleState = BattleState.Telegraph;
         LookAtPlayer();
         directionLocked = true;
+        animator.SetInteger(Status, IdleStatus);
         telegraph?.Show();
-        yield return new WaitForSeconds(triple ? tripleTelegraphTime : singleTelegraphTime);
+        yield return new WaitForSeconds(telegraphTime);
         telegraph?.Hide();
 
-        int throwCount = triple ? 3 : 1;
-        for (int i = 0; i < throwCount; i++)
-        {
-            if (!CanFight())
-                yield break;
+        if (!CanFight())
+            yield break;
 
-            battleState = BattleState.Attacking;
-            shotPending = true;
-            throwEventReceived = false;
-            animator.SetInteger(Status, AttackStatus);
-            yield return new WaitForSeconds(attackDuration);
+        battleState = BattleState.Attacking;
+        shotPending = true;
+        throwEventReceived = false;
+        animator.SetInteger(Status, AttackStatus);
+        yield return new WaitForSeconds(attackDuration);
 
-            shotPending = false;
-            animator.SetInteger(Status, IdleStatus);
-            if (i + 1 < throwCount)
-                yield return new WaitForSeconds(attackInterval);
-        }
+        shotPending = false;
+        throwEventReceived = false;
+        animator.SetInteger(Status, IdleStatus);
+        if (!CanFight())
+            yield break;
 
         battleState = BattleState.Recovery;
         directionLocked = false;
-        yield return new WaitForSeconds(triple ? tripleRecoveryTime : singleRecoveryTime);
+        yield return new WaitForSeconds(recoveryTime);
     }
 
     // Called by the combat Attack clip.
@@ -206,6 +245,7 @@ public class NuclearMonkeyController : EnemyController
     private void ReleaseShot()
     {
         shotPending = false;
+        throwEventReceived = false;
         if (monkeyThrow.TryThrowBullet(isRight, bossColliders))
             SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAttack);
     }
@@ -238,6 +278,8 @@ public class NuclearMonkeyController : EnemyController
     {
         battleState = BattleState.Teleporting;
         directionLocked = true;
+        shotPending = false;
+        throwEventReceived = false;
         SetBossColliders(false);
         sr.enabled = false;
         SpawnEffect(particlePrefab);
@@ -303,14 +345,20 @@ public class NuclearMonkeyController : EnemyController
             return;
 
         isDefeated = true;
+        CurrentPhase = BossPhase.Defeated;
         battleState = BattleState.Dead;
         StopBattle();
         sr.enabled = true;
+
+        GameManager game = GameManager.Instance;
+        bool levelCompleted = gameObject.scene.name == SceneNames.Level03 && game != null &&
+                              game.CompleteCurrentLevel();
+
         SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDie);
-        StartCoroutine(DeathRoutine());
+        StartCoroutine(DeathRoutine(levelCompleted));
     }
 
-    private IEnumerator DeathRoutine()
+    private IEnumerator DeathRoutine(bool levelCompleted)
     {
         for (int i = 0; i < 3; i++)
         {
@@ -323,10 +371,11 @@ public class NuclearMonkeyController : EnemyController
         CameraShake.Play(0.35f, finalExplosionShake);
         yield return new WaitForSeconds(0.6f);
 
-        GameManager game = GameManager.Instance;
-        if (gameObject.scene.name == SceneNames.Level03 && game != null && game.CompleteCurrentLevel())
+        if (levelCompleted)
         {
-            SceneLoader.Load(SceneNames.Checkpoint);
+            if (!SceneLoader.Load(SceneNames.Checkpoint))
+                Debug.LogError("Could not load Checkpoint scene.", this);
+
             yield break;
         }
 

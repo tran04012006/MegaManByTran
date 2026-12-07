@@ -1,72 +1,92 @@
-using System;
-using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Slider))]
 public class HPbarController : MonoBehaviour
 {
+    [Header("References")]
+    public EnemyController enemyController;
+    public GameObject fill;
+    [SerializeField] private Image fillImage;
+
+    [Header("Health Bar Colors")]
+    [SerializeField] private Color normalColor = Color.green;
+    [SerializeField] private Color warningColor = Color.yellow;
+    [SerializeField] private Color criticalColor = Color.red;
+
+    [Header("Health Thresholds")]
+    [SerializeField, Range(0f, 1f)] private float warningThreshold = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float criticalThreshold = 0.25f;
+
     private Slider slider;
 
-    public EnemyController enemyController;
-
-    public GameObject fill;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
         slider = GetComponent<Slider>();
-        EnemyController enemyController = GetComponent<EnemyController>();
-        if (enemyController != null)
-            slider.maxValue = enemyController.hp;
+        if (fillImage == null && fill != null)
+            fillImage = fill.GetComponent<Image>();
+        if (fillImage == null && slider.fillRect != null)
+            fillImage = slider.fillRect.GetComponent<Image>();
     }
 
     private void OnEnable()
     {
-        enemyController.HPEnemyChange += UpdateHP;
+        if (enemyController != null)
+            enemyController.HPEnemyChange += UpdateHP;
+
+        RefreshHealthBar();
     }
+
+    private void Start() => RefreshHealthBar();
 
     private void OnDisable()
     {
-        enemyController.HPEnemyChange -= UpdateHP;    
+        if (enemyController != null)
+            enemyController.HPEnemyChange -= UpdateHP;
     }
 
-    IEnumerator IsGoingToDie()
+    private void OnValidate()
     {
-        fill.SetActive(false);
-        yield return new WaitForSeconds(0.1f);
-        fill.SetActive(true);
-        yield return new WaitForSeconds(0.1f);
+        warningThreshold = Mathf.Clamp01(warningThreshold);
+        criticalThreshold = Mathf.Clamp(criticalThreshold, 0f, warningThreshold);
     }
-    
+
+    private void RefreshHealthBar()
+    {
+        if (slider == null || enemyController == null)
+            return;
+
+        float maxHP = enemyController.MaxHP;
+        if (maxHP <= 0f && enemyController.enemyData != null)
+            maxHP = enemyController.enemyData.hp;
+        if (maxHP <= 0f)
+            return;
+
+        slider.minValue = 0f;
+        slider.maxValue = maxHP;
+        UpdateHP(enemyController.MaxHP > 0f ? enemyController.hp : maxHP);
+    }
+
     public void UpdateHP(float currentHP)
     {
-        //cap nhat giao dien cho hp hien tai
-        slider.value = currentHP;
-        //Debug.Log("slider value: " + slider.value);
-        if (slider.value > slider.maxValue)
-        {
-            slider.value = slider.maxValue;
-        }
-        else if (slider.value < slider.minValue)
-        {
-            slider.value = slider.minValue;
-        }
-        
-        //khi sap can mau
-        if (slider.value <= 0.3)
-        {
-            //cho hien tuong chop tat
-            StartCoroutine(IsGoingToDie());
-        }
+        if (slider == null)
+            return;
+
+        if (enemyController != null && enemyController.MaxHP > 0f)
+            slider.maxValue = enemyController.MaxHP;
+
+        slider.SetValueWithoutNotify(currentHP);
+        if (fillImage == null)
+            return;
+
+        float percentage = slider.normalizedValue;
+        if (percentage <= criticalThreshold)
+            fillImage.color = criticalColor;
+        else if (percentage <= warningThreshold)
+            fillImage.color = warningColor;
+        else
+            fillImage.color = normalColor;
     }
 
-    public void fullHP()
-    {
-        slider.value = GameManager.Instance.maxHP;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public void fullHP() => RefreshHealthBar();
 }
