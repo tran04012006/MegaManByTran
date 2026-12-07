@@ -1,56 +1,49 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerJump : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
-    private float timer;
-    private float duration = 2f;
+    private readonly PlayerController player;
+    private readonly Animator animator;
 
-    //constructure
     public PlayerJump(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        Debug.Log("status la nhay, luc nay isGround = " + player.isGround);
-        _animator.SetInteger("Status", 2);
+        animator.SetInteger("Status", 2);
     }
 
     public void Update()
     {
-        if (player.moveY > 0f && player.TryStartClimb())
+        if (player.dead || (player.moveY > 0f && player.TryStartClimb()))
             return;
-        
-        if (player.isGround == true)
+
+        bool shootPressed = Input.GetKeyDown(KeyCode.Space);
+        if (player.isGround)
         {
-            Debug.Log("status la ko nhay nua");
-            if (player.moveX == 0)
+            if (Input.GetKeyDown(KeyCode.W) && player.TryGroundJump())
             {
-                player.ChangeState(player._playerIdle);
+                if (shootPressed)
+                    player.ChangeState(player.playerJumpShoot);
+                return;
             }
+
+            if (shootPressed)
+                player.ChangeState(player.playerShoot);
             else
-            {
-                player.ChangeState(player.playerRun);
-            }
-        }
-        
-        if (player.dead == true)
-        {
-            player.ChangeState(player.playerDie);
+                player.ReturnToLocomotion();
+
+            return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
+        if (shootPressed)
             player.ChangeState(player.playerJumpShoot);
-        }
     }
 
     public void Exit()
     {
-
     }
 }

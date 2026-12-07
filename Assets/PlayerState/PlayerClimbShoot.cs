@@ -1,38 +1,40 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerClimbShoot : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
+    private readonly PlayerController player;
+    private readonly Animator animator;
+    private const float Duration = 0.25f;
     private float timer;
-    private float duration = 0.25f;
 
-    //constructure
     public PlayerClimbShoot(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
-    public void Enter()
-    {
-        Debug.Log("dang chay " + this);
-        _animator.SetInteger("Status", 11);
-        player.ShootBullet();
-        timer = 0;
-    }
+   public void Enter()
+{
+    timer = 0f;
+
+    player.PrepareShot();
+
+    animator.SetInteger("Status", 11);
+}
 
     public void Update()
     {
+        if (player.dead)
+            return;
+
         timer += Time.deltaTime;
-        if (timer >= duration)
-        {
+        if (timer >= Duration)
             player.ChangeState(player.playerClimb);
-        }
     }
 
-    public void Exit()
-    {
-
-    }
+    
+public void Exit()
+{
+    player.CancelShot();
+}
 }

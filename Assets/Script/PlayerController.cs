@@ -99,7 +99,7 @@ public class PlayerController : MonoBehaviour
     public PlayerDie playerDie;
 
 
-
+private bool pendingShot;
     private void Start()
     {
         _playerIdle = new PlayerIdle(this);
@@ -113,8 +113,6 @@ public class PlayerController : MonoBehaviour
         playerClimbShoot = new PlayerClimbShoot(this);
         playerDie = new PlayerDie(this);
 
-        currentState = _playerIdle;
-        
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
@@ -123,11 +121,26 @@ public class PlayerController : MonoBehaviour
         nuclearMonkeyController = FindAnyObjectByType<NuclearMonkeyController>(FindObjectsInactive.Include);
 
         h = GetComponent<Hurt>();
-
+        isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
+        ChangeState(isGround ? (IPlayerState)_playerIdle : playerJump);
     }
 
     private void Update()
     {
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.F8))
+        {
+            Debug.Log(
+                $"State: {currentState?.GetType().Name}\n" +
+                $"Animator Status: {anim.GetInteger("Status")}\n" +
+                $"isClimb: {isClimb}\n" +
+                $"canClimb: {canClimb}\n" +
+                $"isGround: {isGround}\n" +
+                $"moveY: {moveY}\n" +
+                $"BodyType: {rb.bodyType}\n" +
+                $"Nearby Ladders: {nearbyLadders.Count}", this);
+        }
+#endif
         if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null)
             return;
         Movement();
@@ -194,6 +207,39 @@ public class PlayerController : MonoBehaviour
             Debug.Log("---------------------------------");
         }
     }
+    public void PrepareShot()
+{
+    pendingShot = true;
+    isShooting = true;
+}
+
+public void CancelShot()
+{
+    pendingShot = false;
+    isShooting = false;
+}
+
+public void FireAnimationEvent()
+{
+    if (!pendingShot ||
+        dead ||
+        PauseManager.IsPaused ||
+        SceneLoader.IsLoading)
+    {
+        return;
+    }
+
+    if (currentState != playerShoot &&
+        currentState != playerJumpShoot &&
+        currentState != playerClimbShoot)
+    {
+        return;
+    }
+
+    pendingShot = false;
+
+    ShootBullet();
+}
     public void RegisterLadder(Collider2D ladder)
 {
     if (!nearbyLadders.Contains(ladder))
@@ -306,13 +352,7 @@ private bool HasGroundBelow(float distance)
 public void ExitClimb()
 {
     isGround = HasGroundBelow(0.06f);
-
-    if (!isGround)
-        ChangeState(playerJump);
-    else if (moveX == 0f)
-        ChangeState(_playerIdle);
-    else
-        ChangeState(playerRun);
+    ReturnToLocomotion();
 }
 
 private void ReleaseLadder()
@@ -325,15 +365,6 @@ private void ReleaseLadder()
 }
 
 
-    private void OnCollisionEnter2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("isGround"))
-        {
-            isGround = true;
-            Instantiate(foot, down.transform.position, Quaternion.identity);
-        }
-    }
-    
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("ClimbEndPoint"))
@@ -359,12 +390,6 @@ private void ReleaseLadder()
                 }
             });
         }
-        
-        if (other.gameObject.CompareTag("isGround"))
-        {
-            isGround = true;
-            Instantiate(foot, down.transform.position, Quaternion.identity);
-        }
     }
     
     public void OnLeaveLadder()
@@ -373,15 +398,6 @@ private void ReleaseLadder()
         {
             ExitClimb();
         }
-    }
-
-    private void OnCollisionExit2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("isGround"))
-        {
-            isGround = false;
-            Instantiate(foot, down.transform.position, Quaternion.identity);
-        }  
     }
 
     void Movement()
@@ -409,7 +425,9 @@ private void ReleaseLadder()
 
     public void ChangeState(IPlayerState newState)
     {
-        Debug.Log($"[LADDER STATE] {currentState} -> {newState}", this);
+        if (newState == null || currentState == newState || (dead && newState != playerDie))
+            return;
+
         currentState?.Exit();
     
         if (isClimb &&
@@ -424,6 +442,38 @@ private void ReleaseLadder()
         currentState.Enter();
     }
 
+    public void ReturnToLocomotion()
+    {
+        if (dead)
+            return;
+
+        if (!isGround)
+        {
+            ChangeState(playerJump);
+            return;
+        }
+
+        ChangeState(Mathf.Abs(moveX) > 0.01f ? (IPlayerState)playerRun : _playerIdle);
+    }
+
+    public bool TryGroundJump()
+    {
+        if (dead || isClimb || !isGround || PauseManager.IsGameplaySuspended)
+            return false;
+
+        isGround = false;
+        Jump();
+        return true;
+    }
+
+    private void UpdateGroundState()
+    {
+        bool wasGrounded = isGround;
+        isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
+
+        if (!wasGrounded && isGround && foot != null && down != null)
+            Instantiate(foot, down.transform.position, Quaternion.identity);
+    }
 
     public void FixedUpdate()
     {
@@ -431,9 +481,9 @@ private void ReleaseLadder()
             return;
         if (!isClimb)
         {
-            isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
-
-            rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
+            UpdateGroundState();
+            float horizontalSpeed = currentState == playerHurt ? 0f : moveX * speed;
+            rb.linearVelocity = new Vector2(horizontalSpeed, rb.linearVelocity.y);
             return;
         }
 

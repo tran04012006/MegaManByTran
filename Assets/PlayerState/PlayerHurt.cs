@@ -1,62 +1,35 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerHurt : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
+    private readonly PlayerController player;
+    private readonly Animator animator;
+    private const float Duration = 0.4f;
     private float timer;
-    private float duration = 0.4f;
 
-    //constructure
     public PlayerHurt(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
-     
+        animator = player.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        Debug.Log("chay " + this);
-        timer = 0;
-        _animator.SetInteger("Status", 3);
+        timer = 0f;
+        animator.SetInteger("Status", 3);
     }
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            player.ChangeState(player.playerShoot);
-        }
-        
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            player.ChangeState(player.playerJump);
-        }
-        
-        if (player.moveX == 0)
-        {
-            player.ChangeState(player.playerRun);
-        } 
-        
+        if (player.dead)
+            return;
+
         timer += Time.deltaTime;
-        if (timer >= duration)
-        {
-            if (player.moveX == 0)
-            {
-                player.ChangeState(player._playerIdle);
-            }
-            else
-            {
-                player.ChangeState(player.playerRun);
-            }
-        }
-        
-        
+        if (timer >= Duration)
+            player.ReturnToLocomotion();
     }
 
     public void Exit()
     {
-
     }
 }

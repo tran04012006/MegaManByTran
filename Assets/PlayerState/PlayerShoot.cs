@@ -1,49 +1,48 @@
-﻿using UnityEngine;
-using System;
+using UnityEngine;
 
 public class PlayerShoot : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
-    private GameObject bulletPrefab;
+    private readonly PlayerController player;
+    private readonly Animator animator;
+    private const float Duration = 0.25f;
     private float timer;
-    private float duration = 0.25f;
 
-    //constructure
     public PlayerShoot(PlayerController player)
     {
         this.player = player;
-        this.bulletPrefab = bulletPrefab;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
-    public void Enter()
-    {
-        _animator.SetInteger("Status", 5);
-        player.ShootBullet();
-        timer = 0;
-    }
+ public void Enter()
+{
+    timer = 0f;
+
+    player.PrepareShot();
+
+    animator.SetInteger("Status", 5);
+}
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
+        if (player.dead)
+            return;
+
+        if (player.TryStartClimb())
+            return;
+
+        if ((Input.GetKeyDown(KeyCode.W) && player.TryGroundJump()) || !player.isGround)
         {
-            player.isGround = false;
-            player.Jump();
             player.ChangeState(player.playerJump);
             return;
         }
 
         timer += Time.deltaTime;
-
-        if (timer >= duration)
-        {
-            player.ChangeState(
-                player.moveX == 0f ? player._playerIdle : player.playerRun);
-        }
+        if (timer >= Duration)
+            player.ReturnToLocomotion();
     }
-    public void Exit()
-    {
 
-    }
+   public void Exit()
+{
+    player.CancelShot();
+}
 }

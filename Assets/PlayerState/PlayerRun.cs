@@ -1,20 +1,21 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerRun : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
+    private readonly PlayerController player;
+    private readonly Animator animator;
 
-    //constructure
     public PlayerRun(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        _animator.SetInteger("Status", 1);
+        animator.SetInteger("Status", 1);
+        if (player.isGround && SoundManager.Instance != null)
+            SoundManager.Instance.StartPlayerRun();
     }
 
     public void Update()
@@ -22,38 +23,28 @@ public class PlayerRun : IPlayerState
         if (player.TryStartClimb())
             return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (player.isGround)
-                player.ChangeState(player.playerShoot);
-            else
-                player.ChangeState(player.playerJumpShoot);
+        bool jumpPressed = Input.GetKeyDown(KeyCode.W);
+        bool shootPressed = Input.GetKeyDown(KeyCode.Space);
 
+        if ((jumpPressed && player.TryGroundJump()) || !player.isGround)
+        {
+            player.ChangeState(shootPressed ? (IPlayerState)player.playerJumpShoot : player.playerJump);
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
+        if (shootPressed)
         {
-            player.isGround = false;
-            player.Jump();
-            player.ChangeState(player.playerJump);
+            player.ChangeState(player.playerShoot);
             return;
         }
 
-        if (!player.isMoving)
-        {
+        if (Mathf.Abs(player.moveX) <= 0.01f)
             player.ChangeState(player._playerIdle);
-            return;
-        }
-
-        if (player.isGround)
-            SoundManager.Instance.StartPlayerRun();
-        else
-            SoundManager.Instance.StopPlayerRun();
     }
 
     public void Exit()
     {
-        SoundManager.Instance.StopPlayerRun();
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.StopPlayerRun();
     }
 }

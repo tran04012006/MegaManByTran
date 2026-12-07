@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerClimb : IPlayerState
 {
@@ -25,6 +25,15 @@ public class PlayerClimb : IPlayerState
 
     public void Update()
     {
+        if (player.dead || PauseManager.IsGameplaySuspended)
+            return;
+
+        if (!player.isClimb)
+        {
+            player.ReturnToLocomotion();
+            return;
+        }
+
         if (player.TryFinishClimbAtTop())
             return;
 
@@ -34,17 +43,26 @@ public class PlayerClimb : IPlayerState
             return;
         }
 
-        if (player.moveY == 0f)
+        if (Mathf.Abs(player.moveY) < 0.01f)
+        {
+            handTimer = 0f;
+            handPose = 4;
+            animator.SetInteger("Status", handPose);
             return;
+        }
 
         handTimer += Time.deltaTime;
         if (handTimer >= HandSwitchInterval)
         {
             handTimer -= HandSwitchInterval;
             handPose = handPose == 4 ? 9 : 4;
-            animator.SetInteger("Status", handPose);
         }
+
+        animator.SetInteger("Status", handPose);
     }
 
-    public void Exit() { }
+    public void Exit()
+    {
+        handTimer = 0f;
+    }
 }

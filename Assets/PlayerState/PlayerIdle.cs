@@ -1,20 +1,19 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerIdle : IPlayerState
 {
-    private PlayerController player;
-    private Animator _animator;
+    private readonly PlayerController player;
+    private readonly Animator animator;
 
-    //constructure
     public PlayerIdle(PlayerController player)
     {
         this.player = player;
-        _animator = player.GetComponent<Animator>();
+        animator = player.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        _animator.SetInteger("Status", 0);
+        animator.SetInteger("Status", 0);
     }
 
     public void Update()
@@ -22,30 +21,26 @@ public class PlayerIdle : IPlayerState
         if (player.TryStartClimb())
             return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (player.isGround)
-                player.ChangeState(player.playerShoot);
-            else
-                player.ChangeState(player.playerJumpShoot);
+        bool jumpPressed = Input.GetKeyDown(KeyCode.W);
+        bool shootPressed = Input.GetKeyDown(KeyCode.Space);
 
+        if ((jumpPressed && player.TryGroundJump()) || !player.isGround)
+        {
+            player.ChangeState(shootPressed ? (IPlayerState)player.playerJumpShoot : player.playerJump);
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.W) && player.isGround)
+        if (shootPressed)
         {
-            player.isGround = false;
-            player.Jump();
-            player.ChangeState(player.playerJump);
+            player.ChangeState(player.playerShoot);
             return;
         }
 
-        if (player.moveX != 0f)
+        if (Mathf.Abs(player.moveX) > 0.01f)
             player.ChangeState(player.playerRun);
     }
 
     public void Exit()
     {
-
     }
 }
