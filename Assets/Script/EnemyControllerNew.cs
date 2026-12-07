@@ -43,7 +43,7 @@ public class EnemyControllerNew : MonoBehaviour
 
     public void Update()
     {
-        if (PauseManager.IsGameplaySuspended)
+        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
             return;
 
         _moveStrategy?.Move();

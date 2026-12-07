@@ -330,6 +330,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afed1b046e454ed4a395f8bcb8c7db07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurt
+  hitFlashMaterial: {fileID: 2100000, guid: f4f51f8870834f1781704c7a5ceacc93, type: 2}
+  flashDuration: 0.08
 --- !u!114 &4509720723002818316
 MonoBehaviour:
   m_ObjectHideFlags: 0

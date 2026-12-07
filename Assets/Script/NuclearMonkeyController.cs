@@ -45,7 +45,7 @@ public class NuclearMonkeyController : EnemyController
     // Update is called once per frame
     void Update()
     {
-        if (PauseManager.IsGameplaySuspended)
+        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
             return;
 
         //cho monkey luon xoay theo player

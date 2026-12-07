@@ -160,7 +160,7 @@ private bool pendingShot;
                 $"Nearby Ladders: {nearbyLadders.Count}", this);
         }
 #endif
-        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null)
+        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped || dead || tentawalGrabber != null)
             return;
 
         UpdateInvincibility();
@@ -801,6 +801,8 @@ private void ReleaseLadder()
 
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
+
+        PauseManager.RequestHitStop(0.06f);
     }
 
     public void Dead()

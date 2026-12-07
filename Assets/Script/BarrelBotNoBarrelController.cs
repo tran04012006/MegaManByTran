@@ -36,7 +36,7 @@ public class BarrelBotNoBarrelController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (PauseManager.IsGameplaySuspended)
+        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
             return;
 
         if (meetPlayer == true && attackPattern == false)

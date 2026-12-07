@@ -1,30 +1,68 @@
-﻿using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using Vector2 = UnityEngine.Vector2;
+
 public class Hurt : MonoBehaviour
 {
-    private SpriteRenderer sr;
+    [Header("Hit Flash")]
+    [SerializeField] private Material hitFlashMaterial;
+    [SerializeField, Min(0.01f)] private float flashDuration = 0.08f;
 
-    private void Start()
+    private SpriteRenderer spriteRenderer;
+    private Material originalMaterial;
+    private Color originalColor;
+    private Coroutine flashCoroutine;
+
+    private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
-    
-    IEnumerator Hurt_interface()
-    {
-        sr.enabled = false; //mat
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = true; //hien
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = false; //mat
-        yield return new WaitForSeconds(0.1f);
-        sr.enabled = true; //hien
-    }
-    
+
     public void getHurt()
     {
-        StartCoroutine(Hurt_interface());
+        if (spriteRenderer == null || !isActiveAndEnabled)
+            return;
+
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+        else
+        {
+            originalMaterial = spriteRenderer.sharedMaterial;
+            originalColor = spriteRenderer.color;
+        }
+
+        flashCoroutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        if (hitFlashMaterial != null)
+            spriteRenderer.sharedMaterial = hitFlashMaterial;
+        else
+            spriteRenderer.color = new Color(1f, 0f, 0f, originalColor.a);
+
+        yield return new WaitForSeconds(flashDuration);
+        RestoreAppearance();
+    }
+
+    private void RestoreAppearance()
+    {
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sharedMaterial = originalMaterial;
+            spriteRenderer.color = originalColor;
+        }
+
+        flashCoroutine = null;
+    }
+
+    private void OnDisable()
+    {
+        if (flashCoroutine == null)
+            return;
+
+        StopCoroutine(flashCoroutine);
+        RestoreAppearance();
     }
 }

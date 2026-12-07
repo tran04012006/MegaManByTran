@@ -1,11 +1,9 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
     protected SpriteRenderer sr;
-    private GameManager gm;
     private Hurt h;
     public Action<float> HPEnemyChange;
     public float score;
@@ -15,6 +13,10 @@ public class EnemyController : MonoBehaviour
     private float damage;
     public float hp;
 
+    [Header("Hit Feedback")]
+    [SerializeField, Min(0f)] private float normalHitStop = 0.03f;
+    [SerializeField, Min(0f)] private float deathHitStop = 0.05f;
+    private bool isDefeatedByDamage;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
@@ -28,50 +30,62 @@ public class EnemyController : MonoBehaviour
 
     protected virtual void OnTriggerEnter2D(Collider2D other)
     {
-        //bi tan cong
+        if (PauseManager.IsGameplaySuspended || isDefeatedByDamage)
+            return;
+
         if (other.gameObject.CompareTag("Bullet"))
         {
-            h.getHurt();
             TakeDamage();
+            return;
         }
-        
+
         if (other.gameObject.CompareTag("Player"))
         {
-            //enemy dung vao player
-            PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage, transform.position);
+            PlayerController playerController = other.GetComponentInParent<PlayerController>();
+            if (playerController != null)
+                playerController.TakeDamage(damage, transform.position);
         }
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        if (PauseManager.IsGameplaySuspended || isDefeatedByDamage)
+            return;
+
         if (other.gameObject.CompareTag("Player"))
         {
-            //enemy dung vao player
-            PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage, transform.position);
+            PlayerController playerController = other.gameObject.GetComponentInParent<PlayerController>();
+            if (playerController != null)
+                playerController.TakeDamage(damage, transform.position);
         }
     }
     
     public void TakeDamage()
     {
-        //thay doi bar mau
-        hp = hp - damageOfPlayer;
-        Debug.Log("hp: !!!!!!!!!!!!!!!!!!!!!!!!! " + hp);
+        if (PauseManager.IsGameplaySuspended || isDefeatedByDamage || hp <= 0f)
+            return;
+
+        hp = Mathf.Max(0f, hp - damageOfPlayer);
+        bool lethal = hp <= 0f;
+        if (lethal)
+            isDefeatedByDamage = true;
+
         HPEnemyChange?.Invoke(hp);
-        //HPbarController
-        if (hp <= 0)
+
+        if (lethal)
         {
+            if (GameManager.Instance != null)
+                GameManager.Instance.addScore(10);
+
             IsDead();
-            GameManager.Instance.addScore(10);
+            PauseManager.RequestHitStop(deathHitStop);
+            return;
         }
+
+        if (!isDefeatedByDamage && h != null)
+            h.getHurt();
+
+        PauseManager.RequestHitStop(normalHitStop);
     }
 
     public virtual void IsDead()
