@@ -663,6 +663,7 @@ MonoBehaviour:
   isRight: 1
   boxCollider: {fileID: 0}
   bulletPrefab: {fileID: 8264760319671839443, guid: 34de0dcc7f5d65f429b69ecc5095e4ff, type: 3}
+  muzzleFlashPrefab: {fileID: 7100000000000000060, guid: ce94aa0fb9e5486995903905cd58e3e9, type: 3}
   isShooting: 0
   isClimb: 0
   dead: 0

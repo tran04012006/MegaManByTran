@@ -1,75 +1,61 @@
-using System;
-using System.Collections;
-using System.Numerics;
-using Unity.VisualScripting;
 using UnityEngine;
-using Quaternion = System.Numerics.Quaternion;
-using Vector2 = UnityEngine.Vector2;
 
 public class BulletController : MonoBehaviour
 {
+    [Header("Bullet Settings")]
     public float speed = 10f;
-
     public float lifeTime = 3f;
-
-    private bool isRight;
-
-    private SpriteRenderer sr;
-
     public float damage;
     public int score;
+
+    [Header("Impact VFX")]
     public GameObject particleEffect;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool isRight;
+    private bool hasImpacted;
+    private SpriteRenderer spriteRenderer;
+
+    private void Awake()
     {
-        //khi sinh ra la bi destroy luon
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
+    {
         Destroy(gameObject, lifeTime);
-        sr = GetComponent<SpriteRenderer>();
     }
 
     public void setDirection(bool isRight)
     {
-        //cai nay se quyet dinh huong cua vien dan
-        Debug.Log("this.isRight : " + isRight);
         this.isRight = isRight;
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = isRight;
     }
-    
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (hasImpacted || PauseManager.IsGameplaySuspended)
+            return;
+
+        if (!other.CompareTag("Enemy") && !other.CompareTag("isGround"))
+            return;
+
+        hasImpacted = true;
+        if (particleEffect != null)
         {
-            Debug.Log("dung enemy");
-            //GameManager.Instance.addScore(score);
-            // hieu ung dung nhan vat
-            Instantiate(particleEffect, gameObject.transform.position, UnityEngine.Quaternion.identity);
-            Destroy(gameObject);
+            Vector2 impactPosition = other.ClosestPoint(transform.position);
+            Instantiate(particleEffect, impactPosition, Quaternion.identity);
         }
 
-        if (other.gameObject.CompareTag("isGround"))
-        {
-            Instantiate(particleEffect, gameObject.transform.position, UnityEngine.Quaternion.identity);
-            Destroy(gameObject);
-        }
+        Destroy(gameObject);
     }
-    
-    // Update is called once per frame
-    void Update()
+
+    private void Update()
     {
-        
-        //cau lenh di chuyen nhan vat kha hay
-        if (isRight == true) //di ve ben phai
-        {
-            sr.flipX = true;
-            //dua dan di sang ben phai
-            transform.Translate(Vector2.right * speed * Time.deltaTime);
-        }
-        else if (isRight == false)
-        {
-            sr.flipX = false;
-            //dua dan di sang ben trai
-            transform.Translate(Vector2.left * speed * Time.deltaTime);
-        }
-        
+        if (hasImpacted || PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped)
+            return;
+
+        Vector2 direction = isRight ? Vector2.right : Vector2.left;
+        transform.Translate(direction * speed * Time.deltaTime, Space.World);
     }
 }

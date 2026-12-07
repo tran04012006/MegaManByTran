@@ -21,6 +21,10 @@ public class NuclearMonkeyController : EnemyController
     private MonkeyThrow _monkeyThrow;
     private bool isDefeated;
 
+    [Header("Boss Explosion Feedback")]
+    [SerializeField, Min(0f)] private float smallExplosionShake = 0.12f;
+    [SerializeField, Min(0f)] private float finalExplosionShake = 0.25f;
+
 
     private enum MonkeyState
     {
@@ -163,17 +167,26 @@ public class NuclearMonkeyController : EnemyController
 
     
 
-    IEnumerator Dead()
+    private IEnumerator Dead()
     {
+        if (_collider2D != null)
+            _collider2D.enabled = false;
 
-        Instantiate(afterDie_1, gameObject.transform.position, Quaternion.identity);
-        yield return new WaitForSeconds(0.5f);
-        Instantiate(afterDie_1, gameObject.transform.position, Quaternion.identity);
-        yield return new WaitForSeconds(0.5f);
-        Instantiate(afterDie_1, gameObject.transform.position, Quaternion.identity);
-        
-        Instantiate(afterDie_2, gameObject.transform.position, Quaternion.identity);
-        yield return new WaitForSeconds(0.2f);
+        for (int i = 0; i < 3; i++)
+        {
+            if (afterDie_1 != null)
+                Instantiate(afterDie_1, transform.position, Quaternion.identity);
+
+            CameraShake.Play(0.15f, smallExplosionShake);
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        if (afterDie_2 != null)
+            Instantiate(afterDie_2, transform.position, Quaternion.identity);
+
+        CameraShake.Play(0.35f, finalExplosionShake);
+        yield return new WaitForSeconds(0.6f);
+
         GameManager game = GameManager.Instance;
         if (gameObject.scene.name == SceneNames.Level03 && game != null && game.CompleteCurrentLevel())
         {

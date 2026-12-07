@@ -18,6 +18,10 @@ public class EnemyController : MonoBehaviour
     [SerializeField, Min(0f)] private float deathHitStop = 0.05f;
     private bool isDefeatedByDamage;
 
+    [Header("Death Feedback")]
+    [SerializeField, Min(0f)] private float deathShakeDuration = 0.1f;
+    [SerializeField, Min(0f)] private float deathShakeStrength = 0.04f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
@@ -77,6 +81,7 @@ public class EnemyController : MonoBehaviour
             if (GameManager.Instance != null)
                 GameManager.Instance.addScore(10);
 
+            CameraShake.Play(deathShakeDuration, deathShakeStrength);
             IsDead();
             PauseManager.RequestHitStop(deathHitStop);
             return;

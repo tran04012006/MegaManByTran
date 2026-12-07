@@ -29,17 +29,27 @@ public class CameraFollow : MonoBehaviour
     [Header("Boss Camera")]
     [SerializeField, Min(0.01f)] private float bossPanSpeed = 5f;
 
+    [Header("Screen Shake")]
+    [SerializeField] private bool enableScreenShake = true;
+    [SerializeField, Range(0f, 2f)] private float shakeMultiplier = 1f;
+
     private Camera mainCamera;
     private float previousPlayerX;
     private float currentLookAhead;
+    private Vector3 basePosition;
     private Vector3? bossPosition;
     private Action onBossCameraArrived;
+    private float shakeDuration;
+    private float shakeRemaining;
+    private float shakeStrength;
+    private bool initialized;
 
     public bool IsBossCameraLocked => bossPosition.HasValue;
 
     private void Awake()
     {
         mainCamera = GetComponent<Camera>();
+        basePosition = transform.position;
     }
 
     private void Start()
@@ -58,26 +68,40 @@ public class CameraFollow : MonoBehaviour
         position.x += horizontalOffset;
         position.y += verticalOffset;
         position.z = transform.position.z;
-        transform.position = ClampToBounds(position);
+        basePosition = ClampToBounds(position);
+        transform.position = basePosition;
+        initialized = true;
     }
 
     private void LateUpdate()
     {
-        if (PauseManager.IsGameplaySuspended)
+        if (!initialized)
             return;
 
-        if (player == null || player.dead)
-            return;
-
-        if (bossPosition.HasValue)
+        if (PauseManager.IsGameplaySuspended || player == null || player.dead)
         {
-            UpdateBossCamera();
+            StopShake();
             return;
         }
 
-        Vector3 target = player.transform.position;
-        UpdateLookAhead(target.x);
-        FollowPlayer(target);
+        Action onArrived = null;
+        if (!PauseManager.IsHitStopped)
+        {
+            if (bossPosition.HasValue)
+            {
+                onArrived = UpdateBossCamera();
+            }
+            else
+            {
+                Vector3 target = player.transform.position;
+                UpdateLookAhead(target.x);
+                FollowPlayer(target);
+            }
+        }
+
+        basePosition = ClampToBounds(basePosition);
+        transform.position = ClampToBounds(basePosition + UpdateShake());
+        onArrived?.Invoke();
     }
 
     private void UpdateLookAhead(float playerX)
@@ -100,7 +124,7 @@ public class CameraFollow : MonoBehaviour
 
     private void FollowPlayer(Vector3 target)
     {
-        Vector3 position = transform.position;
+        Vector3 position = basePosition;
         target.x += horizontalOffset + currentLookAhead;
         target.y += verticalOffset;
 
@@ -112,7 +136,7 @@ public class CameraFollow : MonoBehaviour
             position.z);
 
         float smoothing = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
-        transform.position = ClampToBounds(Vector3.Lerp(position, ClampToBounds(destination), smoothing));
+        basePosition = Vector3.Lerp(position, ClampToBounds(destination), smoothing);
     }
 
     private Vector3 ClampToBounds(Vector3 position)
@@ -140,6 +164,59 @@ public class CameraFollow : MonoBehaviour
             : (min + max) * 0.5f;
     }
 
+    public void Shake(float duration, float strength)
+    {
+        if (!initialized || !isActiveAndEnabled || !enableScreenShake || shakeMultiplier <= 0f ||
+            PauseManager.IsGameplaySuspended || player == null || player.dead ||
+            duration <= 0f || float.IsNaN(duration) || float.IsInfinity(duration) ||
+            strength <= 0f || float.IsNaN(strength) || float.IsInfinity(strength))
+            return;
+
+        shakeStrength = shakeRemaining > 0f ? Mathf.Max(shakeStrength, strength) : strength;
+        shakeRemaining = Mathf.Max(shakeRemaining, duration);
+        shakeDuration = shakeRemaining;
+    }
+
+    private Vector3 UpdateShake()
+    {
+        if (!enableScreenShake || shakeMultiplier <= 0f || shakeRemaining <= 0f)
+        {
+            shakeRemaining = 0f;
+            shakeDuration = 0f;
+            shakeStrength = 0f;
+            return Vector3.zero;
+        }
+
+        float strength = shakeStrength * shakeMultiplier * (shakeRemaining / shakeDuration);
+        Vector2 offset = UnityEngine.Random.insideUnitCircle * strength;
+        shakeRemaining = Mathf.Max(0f, shakeRemaining - Time.unscaledDeltaTime);
+        return new Vector3(offset.x, offset.y, 0f);
+    }
+
+    public void StopShake()
+    {
+        shakeRemaining = 0f;
+        shakeDuration = 0f;
+        shakeStrength = 0f;
+        if (initialized)
+            transform.position = basePosition;
+    }
+
+    public void SetScreenShakeMultiplier(float value)
+    {
+        if (float.IsNaN(value) || float.IsInfinity(value))
+            return;
+
+        shakeMultiplier = Mathf.Clamp(value, 0f, 2f);
+        if (shakeMultiplier <= 0f)
+            StopShake();
+    }
+
+    private void OnDisable()
+    {
+        StopShake();
+    }
+
     public void FrameBossRoom(Transform anchor, Action onArrived)
     {
         if (anchor == null)
@@ -149,23 +226,22 @@ public class CameraFollow : MonoBehaviour
         }
 
         Vector3 destination = anchor.position;
-        destination.z = transform.position.z;
+        destination.z = basePosition.z;
         bossPosition = destination;
         onBossCameraArrived = onArrived;
     }
 
-    private void UpdateBossCamera()
+    private Action UpdateBossCamera()
     {
         Vector3 destination = ClampToBounds(bossPosition.Value);
-        Vector3 position = Vector3.MoveTowards(transform.position, destination, bossPanSpeed * Time.deltaTime);
-        transform.position = position;
-        if ((position - destination).sqrMagnitude > 0.0001f)
-            return;
+        basePosition = Vector3.MoveTowards(basePosition, destination, bossPanSpeed * Time.deltaTime);
+        if ((basePosition - destination).sqrMagnitude > 0.0001f)
+            return null;
 
-        transform.position = destination;
+        basePosition = destination;
         Action callback = onBossCameraArrived;
         onBossCameraArrived = null;
-        callback?.Invoke();
+        return callback;
     }
 
     public void UnlockBossCamera()

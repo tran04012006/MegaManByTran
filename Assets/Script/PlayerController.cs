@@ -50,6 +50,8 @@ public class PlayerController : MonoBehaviour
     [Header("Combat")]
     private Transform firePoint; //quyet dinh vi tri cua firePoint
     public GameObject bulletPrefab;
+    [Header("Shooting VFX")]
+    [SerializeField] private GameObject muzzleFlashPrefab;
     public bool isShooting = false;
     private TentawalController tentawalGrabber;
     [Header("PlayerStatus")]
@@ -79,6 +81,10 @@ public class PlayerController : MonoBehaviour
     private float blinkCounter;
     private float knockbackCounter;
     private float knockbackDirection;
+
+    [Header("Damage Feedback")]
+    [SerializeField, Min(0f)] private float damageShakeDuration = 0.18f;
+    [SerializeField, Min(0f)] private float damageShakeStrength = 0.15f;
 
     public bool IsInvincible => invincibilityCounter > 0f;
     
@@ -604,28 +610,22 @@ private void ReleaseLadder()
 
     public void ShootBullet()
     {
-        if (PauseManager.IsGameplaySuspended || dead)
+        if (PauseManager.IsGameplaySuspended || dead || bulletPrefab == null)
             return;
 
-        
-            if (isRight == true)
-            {
-                firePoint = transform.GetChild(1);
-            }
-            else
-            {
-                firePoint = transform.GetChild(0);
-            }
-        
+        firePoint = transform.GetChild(isRight ? 1 : 0);
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
+        if (bullet.TryGetComponent(out BulletController bulletController))
+            bulletController.setDirection(isRight);
 
-        //lay cai bullet ra roi moi doi huong
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.transform.position, 
-            Quaternion.identity);
-        
-        BulletController bulletController = bullet.GetComponent<BulletController>();
+        if (muzzleFlashPrefab != null)
+        {
+            Quaternion flashRotation = isRight ? Quaternion.identity : Quaternion.Euler(0f, 180f, 0f);
+            Instantiate(muzzleFlashPrefab, firePoint.position, flashRotation);
+        }
 
-        bulletController.setDirection(isRight);
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.Shoot);
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.Shoot);
     }
 
     public void Jump()
@@ -798,6 +798,7 @@ private void ReleaseLadder()
         ClearJumpAssistance();
         ChangeState(playerHurt);
         ApplyKnockback(sourcePosition);
+        CameraShake.Play(damageShakeDuration, damageShakeStrength);
 
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
