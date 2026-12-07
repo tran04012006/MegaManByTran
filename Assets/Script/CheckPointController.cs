@@ -22,9 +22,10 @@ public class CheckPointController : MonoBehaviour
         StartCoroutine(ShowResults());
     }
 
-    private IEnumerator ShowResults()
-    {
-        yield return new WaitForSeconds(1f);
-        SceneManager.LoadScene("Checkpoint");
-    }
+   private IEnumerator ShowResults()
+{
+    yield return new WaitForSeconds(1f);
+
+    SceneLoader.Load(SceneNames.Checkpoint);
+}
 }

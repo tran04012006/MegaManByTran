@@ -44,8 +44,12 @@ public class ChooseController : MonoBehaviour
 
     private void SelectLevel(int levelIndex, GameObject buttonPos)
     {
-        if (isLoading || !SaveManager.IsLevelUnlocked(levelIndex))
-            return;
+        if (isLoading ||
+    SceneLoader.IsLoading ||
+    !SaveManager.IsLevelUnlocked(levelIndex))
+{
+    return;
+}
 
         isLoading = true;
         audioSource.PlayOneShot(press);
@@ -62,9 +66,10 @@ public class ChooseController : MonoBehaviour
         isLoading = false;
     }
 
-    public void Back()
-    {
-        audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("MainMenu");
-    }
+   public void Back()
+{
+    audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.MainMenu);
+}
 }

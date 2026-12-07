@@ -1,37 +1,51 @@
-using System.Collections;
-using Unity.Loading;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class WelcomeController : MonoBehaviour
 {
     public Slider slider;
+
     private AudioSource audioSource;
+
     public AudioClip audioClip;
 
     public GameObject welcomeParticle;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        StartCoroutine(Loading());
-        audioSource = GetComponent<AudioSource>();
-        audioSource.clip = audioClip;
-        audioSource.loop = true;
-        audioSource.Play();
-    }
 
-    IEnumerator Loading()
+    private void Start()
     {
-        while (slider.value < slider.maxValue)
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null && audioClip != null)
         {
-            slider.value += 0.1f;
-            yield return new WaitForSeconds(0.2f);
+            audioSource.clip = audioClip;
+            audioSource.loop = true;
+            audioSource.Play();
         }
 
-        Instantiate(welcomeParticle, Vector2.zero, Quaternion.identity);
-        
-        yield return new WaitForSeconds(0.2f);
-        SceneManager.LoadScene("MainMenu");
+        if (slider != null)
+        {
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 0f;
+        }
+
+        if (welcomeParticle != null)
+        {
+            Instantiate(
+                welcomeParticle,
+                Vector2.zero,
+                Quaternion.identity
+            );
+        }
+
+        SceneLoader.Load(SceneNames.MainMenu);
+    }
+
+    private void Update()
+    {
+        if (slider != null)
+        {
+            slider.value = SceneLoader.Progress;
+        }
     }
 }

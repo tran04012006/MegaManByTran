@@ -424,7 +424,7 @@ public class Nhap : MonoBehaviour
         GameManager.Instance.currentScene =
             SceneManager.GetActiveScene().name;
 
-        SceneManager.LoadScene("Replay");
+        SceneLoader.Load(SceneNames.Replay);
     }
 
 

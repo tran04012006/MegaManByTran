@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Numerics;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Quaternion = UnityEngine.Quaternion;
 using Vector3 = UnityEngine.Vector3;
 
@@ -172,9 +171,10 @@ public class NuclearMonkeyController : EnemyController
         
         Instantiate(afterDie_2, gameObject.transform.position, Quaternion.identity);
         yield return new WaitForSeconds(0.2f);
-        if (gameObject.scene.name == "Level03" && GameManager.Instance.CompleteCurrentLevel())
+        GameManager game = GameManager.Instance;
+        if (gameObject.scene.name == SceneNames.Level03 && game != null && game.CompleteCurrentLevel())
         {
-            SceneManager.LoadScene("Checkpoint");
+            SceneLoader.Load(SceneNames.Checkpoint);
             yield break;
         }
 

@@ -59,8 +59,9 @@ public class CheckpointMenu : MonoBehaviour
     }
 
     public void MainMenu()
-    {
-        audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("MainMenu");
-    }
+{
+    audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.MainMenu);
+}
 }

@@ -30,9 +30,9 @@ public class SettingControler : MonoBehaviour
     }
     
     public void Back()
-    {
-        SceneManager.LoadScene("Menu");
-    }
+{
+    SceneLoader.Load(SceneNames.MainMenu);
+}
 
 
     // Update is called once per frame

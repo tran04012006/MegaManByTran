@@ -444,7 +444,7 @@ public class PlayerController11 : MonoBehaviour
         SoundManager.Instance.PlaySfx(SoundManager.SoundID.GameOver);
         yield return new WaitForSeconds(1f);
         GameManager.Instance.currentScene = SceneManager.GetActiveScene().name;
-        SceneManager.LoadScene("Replay");
+        SceneLoader.Load(SceneNames.Replay);
     }
 
     IEnumerator ClimbEndPoint()

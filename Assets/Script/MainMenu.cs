@@ -35,11 +35,17 @@ public class MainMenu : MonoBehaviour
     }
 
     public void NewGame()
+{
+    if (SceneLoader.IsLoading)
+        return;
+
+    _audioSource.PlayOneShot(press);
+
+    if (SaveManager.NewGame())
     {
-        _audioSource.PlayOneShot(press);
-        if (SaveManager.NewGame())
-            SceneManager.LoadScene("Story");
+        SceneLoader.Load(SceneNames.Story);
     }
+}
 
     public void ContinueGame()
     {
@@ -50,11 +56,12 @@ public class MainMenu : MonoBehaviour
         GameManager.LoadLevel(levelIndex);
     }
 
-    public void ChooseLevel()
-    {
-        _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("Choose");
-    }
+   public void ChooseLevel()
+{
+    _audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.Choose);
+}
 
     public void Exit()
     {        
@@ -63,12 +70,12 @@ public class MainMenu : MonoBehaviour
 
     }
 
-    public void Setting()
-    {
-        _audioSource.PlayOneShot(press);        
-        SceneManager.LoadScene("Setting");
-        //chuyen sang scene Setting
-    }
+   public void Setting()
+{
+    _audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.Setting);
+}
     
     public void Story()
     {
@@ -98,16 +105,20 @@ public class MainMenu : MonoBehaviour
     }
 
 	public void ReplayButoon()
+{
+    _audioSource.PlayOneShot(press);
+
+    if (GameManager.Instance != null)
     {
-        _audioSource.PlayOneShot(press);
-        string scene = GameManager.Instance.currentScene;
-        SceneManager.LoadScene(scene);
+        GameManager.Instance.ReplayLevel();
     }
+}
 
     public void Menu()
-    {
-        _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("MainMenu");
-    }
+{
+    _audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.MainMenu);
+}
     
 }

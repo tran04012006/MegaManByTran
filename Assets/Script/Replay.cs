@@ -25,9 +25,10 @@ public class Replay : MonoBehaviour
         GameManager.Instance.ReplayLevel();
     }
 
-    public void Menu()
-    {
-        _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("MainMenu");
-    }
+   public void Menu()
+{
+    _audioSource.PlayOneShot(press);
+
+    SceneLoader.Load(SceneNames.MainMenu);
+}
 }

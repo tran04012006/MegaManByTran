@@ -3,7 +3,6 @@ using System.Collections;
 using System.Runtime.InteropServices;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class TypewriterText : MonoBehaviour
@@ -105,6 +104,6 @@ public class TypewriterText : MonoBehaviour
     public void Finish()
     {
         _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("Level01");
+        GameManager.LoadLevel(0);
     }
 }

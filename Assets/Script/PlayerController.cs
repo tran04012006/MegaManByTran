@@ -636,6 +636,6 @@ private void ReleaseLadder()
         yield return new WaitForSecondsRealtime(1f);
         game.currentScene = SceneManager.GetActiveScene().name;
         game.gameOver();
-        SceneManager.LoadScene("Replay");
-    }
+SceneLoader.Load(SceneNames.Replay);    
+}
 }
