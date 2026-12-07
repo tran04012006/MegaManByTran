@@ -30,7 +30,7 @@ public class PlayerShoot : IPlayerState
         if (player.TryStartClimb())
             return;
 
-        if ((Input.GetKeyDown(KeyCode.W) && player.TryGroundJump()) || !player.isGround)
+        if (player.TryGroundJump() || !player.isGround)
         {
             player.ChangeState(player.playerJump);
             return;

@@ -22,15 +22,15 @@ public class PlayerJump : IPlayerState
             return;
 
         bool shootPressed = Input.GetKeyDown(KeyCode.Space);
+        if (player.TryGroundJump())
+        {
+            if (shootPressed)
+                player.ChangeState(player.playerJumpShoot);
+            return;
+        }
+
         if (player.isGround)
         {
-            if (Input.GetKeyDown(KeyCode.W) && player.TryGroundJump())
-            {
-                if (shootPressed)
-                    player.ChangeState(player.playerJumpShoot);
-                return;
-            }
-
             if (shootPressed)
                 player.ChangeState(player.playerShoot);
             else

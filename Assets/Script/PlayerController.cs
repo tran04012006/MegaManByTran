@@ -63,6 +63,13 @@ public class PlayerController : MonoBehaviour
     public bool isGround = true;
     public bool isMoving = false;
     public bool isClimbEnd = false;
+
+    [Header("Jump Assistance")]
+    [SerializeField, Min(0f)] private float coyoteTime = 0.12f;
+    [SerializeField, Min(0f)] private float jumpBufferTime = 0.15f;
+    private float coyoteTimeCounter;
+    private float jumpBufferCounter;
+    private bool jumpConsumed;
     
     [Header("Sound")]
     public bool playerDieSound = false;
@@ -122,6 +129,8 @@ private bool pendingShot;
 
         h = GetComponent<Hurt>();
         isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
+        jumpConsumed = !isGround;
+        coyoteTimeCounter = isGround ? coyoteTime : 0f;
         ChangeState(isGround ? (IPlayerState)_playerIdle : playerJump);
     }
 
@@ -193,6 +202,7 @@ private bool pendingShot;
             }
         }
         */
+        UpdateJumpAssistance();
         currentState.Update();
         
         if (Input.GetKeyDown(KeyCode.W))
@@ -298,6 +308,7 @@ public bool TryStartClimb()
 
     isGround = false;
     isClimb = true;
+    ClearJumpAssistance();
     ChangeState(playerClimb);
     return true;
 }
@@ -352,6 +363,8 @@ private bool HasGroundBelow(float distance)
 public void ExitClimb()
 {
     isGround = HasGroundBelow(0.06f);
+    ClearJumpAssistance();
+    jumpConsumed = !isGround;
     ReturnToLocomotion();
 }
 
@@ -439,6 +452,9 @@ private void ReleaseLadder()
         }
     
         currentState = newState;
+        if (newState == playerHurt || newState == playerDie)
+            ClearJumpAssistance();
+
         currentState.Enter();
     }
 
@@ -456,14 +472,50 @@ private void ReleaseLadder()
         ChangeState(Mathf.Abs(moveX) > 0.01f ? (IPlayerState)playerRun : _playerIdle);
     }
 
+    private void ClearJumpAssistance()
+    {
+        coyoteTimeCounter = 0f;
+        jumpBufferCounter = 0f;
+        jumpConsumed = true;
+    }
+
+    private void UpdateJumpAssistance()
+    {
+        if (dead || isClimb || currentState == playerHurt || tentawalGrabber != null)
+        {
+            ClearJumpAssistance();
+            return;
+        }
+
+        coyoteTimeCounter = isGround && !jumpConsumed
+            ? coyoteTime
+            : Mathf.Max(0f, coyoteTimeCounter - Time.deltaTime);
+        jumpBufferCounter = Mathf.Max(0f, jumpBufferCounter - Time.deltaTime);
+        if (Input.GetKeyDown(KeyCode.W))
+            jumpBufferCounter = jumpBufferTime;
+    }
+
     public bool TryGroundJump()
     {
-        if (dead || isClimb || !isGround || PauseManager.IsGameplaySuspended)
+        if (dead || isClimb || jumpConsumed || tentawalGrabber != null ||
+            currentState == playerHurt || PauseManager.IsGameplaySuspended)
             return false;
 
+        bool canJump = isGround || coyoteTimeCounter > 0f;
+        bool hasJumpInput = jumpBufferCounter > 0f || Input.GetKeyDown(KeyCode.W);
+        if (!canJump || !hasJumpInput)
+            return false;
+
+        ClearJumpAssistance();
         isGround = false;
         Jump();
         return true;
+    }
+
+    public void ResetJumpAfterHurt()
+    {
+        ClearJumpAssistance();
+        jumpConsumed = !isGround;
     }
 
     private void UpdateGroundState()
@@ -471,8 +523,12 @@ private void ReleaseLadder()
         bool wasGrounded = isGround;
         isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
 
-        if (!wasGrounded && isGround && foot != null && down != null)
-            Instantiate(foot, down.transform.position, Quaternion.identity);
+        if (!wasGrounded && isGround)
+        {
+            jumpConsumed = false;
+            if (foot != null && down != null)
+                Instantiate(foot, down.transform.position, Quaternion.identity);
+        }
     }
 
     public void FixedUpdate()
@@ -587,6 +643,7 @@ private void ReleaseLadder()
 
         tentawalGrabber = grabber;
         isGround = false;
+        ClearJumpAssistance();
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
 
@@ -626,6 +683,7 @@ private void ReleaseLadder()
         rb.position = transform.position;
         rb.simulated = true;
         isGround = HasGroundBelow(0.06f);
+        jumpConsumed = !isGround;
 
         if (isGround)
             ChangeState(_playerIdle);

@@ -23,10 +23,9 @@ public class PlayerRun : IPlayerState
         if (player.TryStartClimb())
             return;
 
-        bool jumpPressed = Input.GetKeyDown(KeyCode.W);
         bool shootPressed = Input.GetKeyDown(KeyCode.Space);
 
-        if ((jumpPressed && player.TryGroundJump()) || !player.isGround)
+        if (player.TryGroundJump() || !player.isGround)
         {
             player.ChangeState(shootPressed ? (IPlayerState)player.playerJumpShoot : player.playerJump);
             return;

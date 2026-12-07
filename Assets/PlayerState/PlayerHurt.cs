@@ -26,7 +26,10 @@ public class PlayerHurt : IPlayerState
 
         timer += Time.deltaTime;
         if (timer >= Duration)
+        {
+            player.ResetJumpAfterHurt();
             player.ReturnToLocomotion();
+        }
     }
 
     public void Exit()

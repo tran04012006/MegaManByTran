@@ -27,13 +27,15 @@ public class PlayerJumpShoot : IPlayerState
         if (player.dead)
             return;
 
+        if (player.TryGroundJump())
+        {
+            player.ChangeState(player.playerJump);
+            return;
+        }
+
         if (player.isGround)
         {
-            if (Input.GetKeyDown(KeyCode.W) && player.TryGroundJump())
-                player.ChangeState(player.playerJump);
-            else
-                player.ReturnToLocomotion();
-
+            player.ReturnToLocomotion();
             return;
         }
 
