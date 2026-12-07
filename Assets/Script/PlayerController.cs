@@ -57,8 +57,6 @@ public class PlayerController : MonoBehaviour
     
     public bool isClimb = false;
     public bool dead = false;
-    public Hurt h;
-    private bool isHurt = false;
     public Action<float> onHpChange;
     public bool isGround = true;
     public bool isMoving = false;
@@ -70,6 +68,19 @@ public class PlayerController : MonoBehaviour
     private float coyoteTimeCounter;
     private float jumpBufferCounter;
     private bool jumpConsumed;
+
+    [Header("Damage & Invincibility")]
+    [SerializeField, Min(0.4f)] private float invincibilityDuration = 1f;
+    [SerializeField, Min(0.01f)] private float blinkInterval = 0.1f;
+    [SerializeField, Min(0f)] private float knockbackForceX = 4f;
+    [SerializeField, Min(0f)] private float knockbackForceY = 3f;
+    [SerializeField, Min(0f)] private float knockbackDuration = 0.2f;
+    private float invincibilityCounter;
+    private float blinkCounter;
+    private float knockbackCounter;
+    private float knockbackDirection;
+
+    public bool IsInvincible => invincibilityCounter > 0f;
     
     [Header("Sound")]
     public bool playerDieSound = false;
@@ -127,7 +138,6 @@ private bool pendingShot;
         
         nuclearMonkeyController = FindAnyObjectByType<NuclearMonkeyController>(FindObjectsInactive.Include);
 
-        h = GetComponent<Hurt>();
         isGround = rb.linearVelocity.y <= 0.05f && HasGroundBelow(0.06f);
         jumpConsumed = !isGround;
         coyoteTimeCounter = isGround ? coyoteTime : 0f;
@@ -152,6 +162,8 @@ private bool pendingShot;
 #endif
         if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null)
             return;
+
+        UpdateInvincibility();
         Movement();
         
         if (!isClimb)
@@ -538,7 +550,17 @@ private void ReleaseLadder()
         if (!isClimb)
         {
             UpdateGroundState();
-            float horizontalSpeed = currentState == playerHurt ? 0f : moveX * speed;
+            float horizontalSpeed = moveX * speed;
+            if (currentState == playerHurt)
+            {
+                horizontalSpeed = knockbackCounter > 0f ? knockbackDirection * knockbackForceX : 0f;
+                knockbackCounter = Mathf.Max(0f, knockbackCounter - Time.fixedDeltaTime);
+            }
+            else
+            {
+                knockbackCounter = 0f;
+            }
+
             rb.linearVelocity = new Vector2(horizontalSpeed, rb.linearVelocity.y);
             return;
         }
@@ -643,6 +665,9 @@ private void ReleaseLadder()
 
         tentawalGrabber = grabber;
         isGround = false;
+        StopInvincibility();
+        knockbackCounter = 0f;
+        CancelShot();
         ClearJumpAssistance();
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
@@ -691,28 +716,89 @@ private void ReleaseLadder()
             ChangeState(playerJump);
     }
 
+    private void StartInvincibility()
+    {
+        invincibilityCounter = invincibilityDuration;
+        blinkCounter = 0f;
+        if (sr != null)
+            sr.enabled = true;
+    }
+
+    private void UpdateInvincibility()
+    {
+        if (!IsInvincible)
+            return;
+
+        invincibilityCounter = Mathf.Max(0f, invincibilityCounter - Time.deltaTime);
+        if (!IsInvincible)
+        {
+            StopInvincibility();
+            return;
+        }
+
+        blinkCounter += Time.deltaTime;
+        if (blinkCounter >= blinkInterval)
+        {
+            blinkCounter = 0f;
+            if (sr != null)
+                sr.enabled = !sr.enabled;
+        }
+    }
+
+    private void StopInvincibility()
+    {
+        invincibilityCounter = 0f;
+        blinkCounter = 0f;
+        if (sr != null)
+            sr.enabled = true;
+    }
+
+    private void ApplyKnockback(Vector2 sourcePosition)
+    {
+        if (rb == null || !rb.simulated || rb.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        float differenceX = rb.position.x - sourcePosition.x;
+        knockbackDirection = Mathf.Abs(differenceX) < 0.01f
+            ? (isRight ? -1f : 1f)
+            : Mathf.Sign(differenceX);
+        knockbackCounter = knockbackDuration;
+        isGround = false;
+        rb.linearVelocity = new Vector2(knockbackDirection * knockbackForceX, knockbackForceY);
+    }
+
     public void TakeDamage(float damage)
     {
-        if (PauseManager.IsGameplaySuspended)
+        Vector2 position = rb != null ? rb.position : (Vector2)transform.position;
+        TakeDamage(damage, position + Vector2.right * (isRight ? 1f : -1f));
+    }
+
+    public void TakeDamage(float damage, Vector2 sourcePosition)
+    {
+        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null ||
+            IsInvincible || damage <= 0f || float.IsNaN(damage) || float.IsInfinity(damage))
             return;
 
         GameManager game = GameManager.Instance;
-        if (tentawalGrabber != null || dead || damage <= 0f || game == null || game.IsLevelEnding)
+        if (game == null || game.IsLevelEnding)
             return;
 
         float oldHP = game.hp;
         game.hp = Mathf.Max(0f, oldHP - damage);
-        onHpChange?.Invoke(game.hp - oldHP);
-
         if (game.hp <= 0f)
         {
+            onHpChange?.Invoke(game.hp - oldHP);
             Dead();
             return;
         }
 
+        StartInvincibility();
+        onHpChange?.Invoke(game.hp - oldHP);
+        CancelShot();
+        ClearJumpAssistance();
         ChangeState(playerHurt);
-        if (h != null)
-            h.getHurt();
+        ApplyKnockback(sourcePosition);
+
         if (SoundManager.Instance != null)
             SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
     }
@@ -724,6 +810,10 @@ private void ReleaseLadder()
             return;
 
         dead = true;
+        StopInvincibility();
+        knockbackCounter = 0f;
+        CancelShot();
+        ClearJumpAssistance();
         if (game.hp > 0f)
         {
             float remainingHP = game.hp;

@@ -342,7 +342,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 25
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6982150597078849568, guid: 9a230659d7358466395e6cc0f3a88e00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -661,14 +661,21 @@ MonoBehaviour:
   canClimb: 0
   rb: {fileID: 0}
   isRight: 1
+  boxCollider: {fileID: 0}
   bulletPrefab: {fileID: 8264760319671839443, guid: 34de0dcc7f5d65f429b69ecc5095e4ff, type: 3}
   isShooting: 0
   isClimb: 0
   dead: 0
-  h: {fileID: 0}
   isGround: 1
   isMoving: 0
   isClimbEnd: 0
+  coyoteTime: 0.12
+  jumpBufferTime: 0.15
+  invincibilityDuration: 1
+  blinkInterval: 0.1
+  knockbackForceX: 4
+  knockbackForceY: 3
+  knockbackDuration: 0.2
   playerDieSound: 0
   foot: {fileID: 932710704383210939, guid: 75a513a429aaa2d4c8c502d21d615059, type: 3}
   up: {fileID: 0}

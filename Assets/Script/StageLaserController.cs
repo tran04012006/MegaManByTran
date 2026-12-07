@@ -20,7 +20,7 @@ public class StageLaserController : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             PlayerController playerController = other.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage);
+            playerController.TakeDamage(damage, transform.position);
         }
     }
 

@@ -39,7 +39,7 @@ public class EnemyController : MonoBehaviour
         {
             //enemy dung vao player
             PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage);
+            playerController.TakeDamage(damage, transform.position);
         }
     }
 
@@ -56,7 +56,7 @@ public class EnemyController : MonoBehaviour
         {
             //enemy dung vao player
             PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage);
+            playerController.TakeDamage(damage, transform.position);
         }
     }
     

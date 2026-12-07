@@ -44,7 +44,7 @@ public class EnemyBulletController : MonoBehaviour
             Debug.Log("dung player");
             //thong bao cho player biet can phai tru hp
             PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            playerController.TakeDamage(damage);
+            playerController.TakeDamage(damage, transform.position);
             Instantiate(particleEffect, transform.position, Quaternion.identity);
         }
 
