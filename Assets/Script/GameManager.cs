@@ -1,162 +1,139 @@
-﻿using System;
-using System.IO;
-using Unity.VisualScripting.FullSerializer;
-using UnityEditor;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
-{ 
+{
     public static GameManager Instance { get; private set; }
-    public int numberOfScene = 0;
+    public int numberOfScene;
     public string currentScene;
-    public string[] level = new[]
-    {
-        "Level01", 
-        "Level02",
-        "Level03"
-    };
-    public int score  {
-        get;
-        set;
-    }
-
+    public string[] level = { "Level01", "Level02", "Level03" };
+    public int score { get; set; }
     public float hp = 17;
     public int maxHP = 17;
-    //score: diem player dat duoc sau moi lan giet duoc yeu quai
-    public bool isGameOver = false;
+    public bool isGameOver;
     public Text scoreCamera;
-    private bool scoreAtStart = false;
-    
-    //khai bao action, bao khi diem thay doi
     public Action<int> onScoreChange;
 
-    private PlayerController playerController;
+    private bool levelCompleted;
+    public bool ProgressSaved { get; private set; }
 
-    
-    void Awake()
+    private void Awake()
     {
-        //neu co GameManager roi
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-        
-        //neu chua co
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        score = 0;
     }
-    
+
     private void OnEnable()
     {
-        Debug.Log("dang ki su kien thay doi score");
-        SceneManager.sceneLoaded += onSceneLoad;
+        if (Instance == this)
+            SceneManager.sceneLoaded += OnSceneLoad;
     }
 
     private void OnDisable()
     {
-        SceneManager.sceneLoaded -= onSceneLoad;
+        SceneManager.sceneLoaded -= OnSceneLoad;
     }
 
-    private void Update()
-    {
-        //Debug.Log("numberOfScene: " + numberOfScene);
-    }
-
-    public void ReachCheckPoint(int checkPoint)
-    {
-        SoundManager.Instance.PlaySfx(SoundManager.SoundID.ReachCheckpoint);
-        //luu lai du lieu
-        SaveCheckPoint(level[checkPoint], checkPoint, hp, this.score);
-        //chuan bi chuyen sang scene tiep theo
-    }
-
-    private void onSceneLoad(Scene scene, LoadSceneMode loadSceneMode)
+    private void OnSceneLoad(Scene scene, LoadSceneMode mode)
     {
         int levelIndex = Array.IndexOf(level, scene.name);
-
         if (levelIndex >= 0)
         {
-            // Vừa vào Level01, Level02 hoặc Level03.
             numberOfScene = levelIndex;
+            currentScene = scene.name;
             score = 0;
-        }
-        else if (scene.name == "Checkpoint")
-        {
-            string path = Path.Combine(Application.persistentDataPath, "SaveData.json");
-
-            if (File.Exists(path))
-            {
-                string json = File.ReadAllText(path);
-                SaveData saveData = JsonUtility.FromJson<SaveData>(json);
-
-                score = saveData.score;
-                File.Delete(path);
-            }
+            hp = maxHP;
+            isGameOver = false;
+            levelCompleted = false;
+            ProgressSaved = false;
         }
 
         onScoreChange?.Invoke(score);
     }
-    public void SaveCheckPoint(string sceneName, int checkPoint, float hp, int score)
-    {
-       SaveData saveData = new SaveData();
-       saveData.sceneName = sceneName;
-       saveData.checkPoint = checkPoint;
-       saveData.health = hp;
-       //ko luu score
-       saveData.score = score;
-       string json = JsonUtility.ToJson(saveData);
-       string path = Application.persistentDataPath + "/SaveData.json";
-       File.WriteAllText(path, json);
-       Debug.Log("Saved checkpoint !!!!");
-    }
-    
 
-    public void addScore(int score)
+    public bool CompleteCurrentLevel()
     {
-        //tang score
-        Debug.Log("cong 10d");
-        this.score += score;
-        //thong bao diem thay doi
-        onScoreChange?.Invoke(this.score);
+        if (levelCompleted || numberOfScene < 0 || numberOfScene >= level.Length ||
+            SceneManager.GetActiveScene().name != level[numberOfScene])
+            return false;
+
+        levelCompleted = true;
+        SaveLevelResult();
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlaySfx(SoundManager.SoundID.ReachCheckpoint);
+        return true;
     }
 
-    public void minusScore(int score)
+    private void SaveLevelResult()
     {
-        this.score -= score;
-        if (this.score <= 0)
-            this.score = 0;
-        onScoreChange?.Invoke(this.score);
-        if (this.score <= 0)
+        ProgressSaved = SaveManager.CompleteLevel(numberOfScene, score);
+    }
+
+    public void addScore(int amount)
+    {
+        if (levelCompleted)
+            return;
+
+        score += amount;
+        onScoreChange?.Invoke(score);
+    }
+
+    public void minusScore(int amount)
+    {
+        if (levelCompleted)
+            return;
+
+        score = Mathf.Max(0, score - amount);
+        onScoreChange?.Invoke(score);
+        if (score == 0)
             gameOver();
     }
 
     public void gameOver()
     {
         isGameOver = true;
-        //instantiate gameover prefab hoac dung game
     }
 
     public void Next()
     {
-        //cap nhat numberOfScene
-        //Debug.Log("level.Length: " +  level.Length);
-        
-        //Debug.Log("numberOfScene tham so: " +  numberOfScene);
-        if (numberOfScene < level.Length - 1)
-        {
-            numberOfScene = numberOfScene + 1;
-            Debug.Log("cong 1 vao scene, scene = " + numberOfScene );
-            string tmp = level[numberOfScene];
-            SceneManager.LoadScene(tmp);
-        }
+        if (!levelCompleted)
+            return;
+
+        if (!ProgressSaved)
+            SaveLevelResult();
+        if (!ProgressSaved)
+            return;
+
+        int nextLevel = numberOfScene + 1;
+        if (nextLevel < level.Length)
+            LoadLevel(nextLevel);
         else
-        {
-            //Da hoan thanh game
-        }
+            SceneManager.LoadScene("MainMenu");
+    }
+
+    public void ReplayLevel()
+    {
+        if (!string.IsNullOrEmpty(currentScene))
+            SceneManager.LoadScene(currentScene);
+    }
+
+    public static void LoadLevel(int levelIndex)
+    {
+        if (!SaveManager.IsLevelUnlocked(levelIndex))
+            return;
+
+        string sceneName = Instance != null && levelIndex < Instance.level.Length
+            ? Instance.level[levelIndex]
+            : $"Level{levelIndex + 1:00}";
+        SceneManager.LoadScene(sceneName);
     }
 }

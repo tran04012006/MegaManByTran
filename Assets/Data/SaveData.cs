@@ -1,10 +1,12 @@
 using System;
-using UnityEngine;
+
 [Serializable]
 public class SaveData
 {
-    public string sceneName; //ten man choi, level
-    public int checkPoint;
-    public float health;
-    public int score;
+    public int version = SaveManager.CurrentVersion;
+    public bool hasStartedGame;
+    public bool hasCompletedGame;
+    public int currentLevel;
+    public int highestUnlockedLevel;
+    public int[] highScores = new int[SaveManager.LevelCount];
 }

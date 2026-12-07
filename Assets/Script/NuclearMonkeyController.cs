@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Numerics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Quaternion = UnityEngine.Quaternion;
 using Vector3 = UnityEngine.Vector3;
 
@@ -19,6 +20,7 @@ public class NuclearMonkeyController : EnemyController
     public Transform pos;
     private UnityEngine.Vector2 originalPos;
     private MonkeyThrow _monkeyThrow;
+    private bool isDefeated;
 
 
     private enum MonkeyState
@@ -145,6 +147,11 @@ public class NuclearMonkeyController : EnemyController
     
     public override void IsDead()
     {
+        if (isDefeated)
+            return;
+
+        isDefeated = true;
+        StopAllCoroutines();
         Debug.Log("chay cua nuclear monkey");
         _animator.SetInteger("Status", (int)MonkeyState.Idle); //idle
         //cho cac hieu ung no nay no
@@ -165,13 +172,20 @@ public class NuclearMonkeyController : EnemyController
         
         Instantiate(afterDie_2, gameObject.transform.position, Quaternion.identity);
         yield return new WaitForSeconds(0.2f);
+        if (gameObject.scene.name == "Level03" && GameManager.Instance.CompleteCurrentLevel())
+        {
+            SceneManager.LoadScene("Checkpoint");
+            yield break;
+        }
+
         Destroy(gameObject);
-        
-        yield return new WaitForSeconds(0.2f);
     }
     
     protected override void OnTriggerEnter2D(Collider2D other)
     {
+        if (isDefeated)
+            return;
+
         base.OnTriggerEnter2D(other);
         if (other.gameObject.CompareTag("Bullet"))
         {

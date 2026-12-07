@@ -4,46 +4,63 @@ using UnityEngine.UI;
 
 public class CheckpointMenu : MonoBehaviour
 {
-
-    private AudioSource _audioSource;
+    private AudioSource audioSource;
 
     public AudioClip audioClip;
     public AudioClip press;
     public Text number;
     public Text level;
+    [SerializeField] private Text highScoreText;
 
-    private string scene; 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        _audioSource = GetComponent<AudioSource>();
-        _audioSource.clip = audioClip;
-        _audioSource.loop = true;
-        _audioSource.Play();
-        
-        //cap nhat number
-        number.text = "" + GameManager.Instance.score;
+        audioSource = GetComponent<AudioSource>();
+        audioSource.clip = audioClip;
+        audioSource.loop = true;
+        audioSource.Play();
+
+        GameManager game = GameManager.Instance;
+        if (game == null)
+            return;
+
+        number.text = game.score.ToString();
+        level.text = game.level[game.numberOfScene];
+        ShowHighScore(game);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void ShowHighScore(GameManager game)
     {
-        scene = GameManager.Instance.level[GameManager.Instance.numberOfScene];
-        level.text = "" + scene;
+        if (highScoreText == null)
+            return;
 
+        int highScore = SaveManager.Load().highScores[game.numberOfScene];
+        highScoreText.text = $"High score: {highScore}";
+        if (!game.ProgressSaved)
+            highScoreText.text += "\nSave failed. Select Next to retry.";
     }
 
     public void Next()
     {
-        _audioSource.PlayOneShot(press);
-        GameManager.Instance.Next();
+        audioSource.PlayOneShot(press);
+        GameManager game = GameManager.Instance;
+        if (game == null)
+            return;
+
+        game.Next();
+        if (!game.ProgressSaved)
+            ShowHighScore(game);
     }
 
     public void Replay()
     {
-        _audioSource.PlayOneShot(press);
-        Debug.Log("scene: " + scene);
-        SceneManager.LoadScene(scene);
+        audioSource.PlayOneShot(press);
+        if (GameManager.Instance != null)
+            GameManager.Instance.ReplayLevel();
+    }
+
+    public void MainMenu()
+    {
+        audioSource.PlayOneShot(press);
+        SceneManager.LoadScene("MainMenu");
     }
 }

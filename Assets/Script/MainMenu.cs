@@ -1,10 +1,9 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    private bool isShowStory = false;
     private AudioSource _audioSource;
 
     public GameObject story;
@@ -12,6 +11,7 @@ public class MainMenu : MonoBehaviour
     
     public AudioClip background;
     public AudioClip press;
+    [SerializeField] private Button continueButton;
 
     private void Start()
     {
@@ -21,6 +21,8 @@ public class MainMenu : MonoBehaviour
         _audioSource.clip = background;
         _audioSource.loop = true;
         _audioSource.Play();
+        if (continueButton != null)
+            continueButton.interactable = SaveManager.TryGetContinueLevel(out _);
     }
 
     // khai bao story xong thi ko can getcomponent, vi ta chi can thao tac tren GameObject
@@ -29,16 +31,35 @@ public class MainMenu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void Play()
     {
-        Debug.Log("Play");
-        //truyen vao ten cua scene
+        NewGame();
+    }
+
+    public void NewGame()
+    {
         _audioSource.PlayOneShot(press);
-        SceneManager.LoadScene("Story");
+        if (SaveManager.NewGame())
+            SceneManager.LoadScene("Story");
+    }
+
+    public void ContinueGame()
+    {
+        if (!SaveManager.TryGetContinueLevel(out int levelIndex))
+            return;
+
+        _audioSource.PlayOneShot(press);
+        GameManager.LoadLevel(levelIndex);
+    }
+
+    public void ChooseLevel()
+    {
+        _audioSource.PlayOneShot(press);
+        SceneManager.LoadScene("Choose");
     }
 
     public void Exit()
     {        
         _audioSource.PlayOneShot(press);        
-        Debug.Log("Exit");
+        Application.Quit();
 
     }
 
