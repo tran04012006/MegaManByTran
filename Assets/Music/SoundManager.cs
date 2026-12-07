@@ -84,40 +84,43 @@ public class SoundManager : MonoBehaviour
     }
     
     private void OnSceneLoaded(
-        Scene scene,
-        LoadSceneMode mode)
+    Scene scene,
+    LoadSceneMode mode)
+{
+    StopAllCoroutines();
+
+    StopPlayerRun();
+
+    musicSource.Stop();
+    nuclearMonkeySource.Stop();
+    gameOverSource.Stop();
+    sfxSource.Stop();
+
+    musicSource.volume = 1f;
+    nuclearMonkeySource.volume = 1f;
+
+    sfxSource.loop = false;
+
+    playerDie = false;
+    isRunning = false;
+
+    currentSound = SoundID.NoSFX;
+
+    switch (scene.name)
     {
-        StopPlayerRun();
+        case "Level01":
+        case "Level02":
+        case "Level03":
 
-        StopAllCoroutines();
+            PlayMusic(musicBG);
+            break;
 
-        nuclearMonkeySource.Stop();
-        gameOverSource.Stop();
-        sfxSource.Stop();
+        default:
 
-        playerDie = false;
-        currentSound = SoundID.NoSFX;
-
-        switch (scene.name)
-        {
-            case "Level01":
-                PlayMusic(musicBG);
-                break;
-
-            case "Level02":
-                PlayMusic(musicBG);
-                break;
-
-            case "Level03":
-                PlayMusic(musicBG);
-                break;
-
-            
-            default:
-                musicSource.Stop();
-                break;
-        }
+            musicSource.Stop();
+            break;
     }
+}
     
     public void PlayMusic(AudioClip clip)
     {

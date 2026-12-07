@@ -18,7 +18,7 @@ public class GameManager : MonoBehaviour
     public Action<int> onScoreChange;
     public event Action OnGameOver;
     public event Action OnGameCompleted;
-
+    private bool isSceneLoading = false;
     private bool levelCompleted;
     private bool gameOverPending;
     public bool ProgressSaved { get; private set; }
@@ -47,23 +47,66 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoad;
     }
 
-    private void OnSceneLoad(Scene scene, LoadSceneMode mode)
-    {
-        int levelIndex = Array.IndexOf(level, scene.name);
-        if (levelIndex >= 0)
-        {
-            numberOfScene = levelIndex;
-            currentScene = scene.name;
-            score = 0;
-            hp = maxHP;
-            isGameOver = false;
-            gameOverPending = false;
-            levelCompleted = false;
-            ProgressSaved = false;
-        }
+    private void ResetLevelState()
+{
+    Time.timeScale = 1f;
+    AudioListener.pause = false;
 
-        onScoreChange?.Invoke(score);
+    score = 0;
+    hp = maxHP;
+
+    isGameOver = false;
+    gameOverPending = false;
+    levelCompleted = false;
+    ProgressSaved = false;
+}
+
+private void LoadSceneSafely(string sceneName)
+{
+    if (isSceneLoading)
+        return;
+
+    if (string.IsNullOrEmpty(sceneName))
+        return;
+
+    if (!Application.CanStreamedLevelBeLoaded(sceneName))
+    {
+        Debug.LogError(
+            "Scene not available: " + sceneName
+        );
+
+        return;
     }
+
+    isSceneLoading = true;
+
+    Time.timeScale = 1f;
+    AudioListener.pause = false;
+
+    SceneManager.LoadScene(sceneName);
+}
+
+    private void OnSceneLoad(
+    Scene scene,
+    LoadSceneMode mode)
+{
+    isSceneLoading = false;
+
+    int levelIndex = Array.IndexOf(
+        level,
+        scene.name
+    );
+
+    if (levelIndex >= 0)
+    {
+        numberOfScene = levelIndex;
+        currentScene = scene.name;
+
+        ResetLevelState();
+    }
+
+    onScoreChange?.Invoke(score);
+}
 
     public bool CompleteCurrentLevel()
     {
@@ -156,10 +199,18 @@ public class GameManager : MonoBehaviour
     }
 
     public void ReplayLevel()
+{
+    if (Array.IndexOf(level, currentScene) < 0)
     {
-        if (!string.IsNullOrEmpty(currentScene))
-            SceneManager.LoadScene(currentScene);
+        Debug.LogWarning(
+            "No valid level to replay."
+        );
+
+        return;
     }
+
+    LoadSceneSafely(currentScene);
+}
 
     public static void LoadLevel(int levelIndex)
     {
