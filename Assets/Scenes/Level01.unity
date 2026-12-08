@@ -123429,10 +123429,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 348, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 232233781796155534, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
       propertyPath: m_Name
       value: Canvas (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3993811028704996902, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.55345905
+      objectReference: {fileID: 0}
+    - target: {fileID: 3993811028704996902, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.21648462
+      objectReference: {fileID: 0}
+    - target: {fileID: 3993811028704996902, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.0330682
+      objectReference: {fileID: 0}
+    - target: {fileID: 5029170263683362603, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_SpriteState.m_PressedSprite
+      value: 
+      objectReference: {fileID: -4750416615015351291, guid: 69babb027d1deac49868ab74331ba4d1, type: 3}
     - target: {fileID: 5582420819632237235, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -123529,8 +123549,29 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 7444153646459350400, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 5.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 7444153646459350400, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 6.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 7444153646459350400, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 873.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7444153646459350400, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 443.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 9019323798957402115, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4228875558436600330, guid: 19124e875d6d0f9409a661bc94e07972, type: 3}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6385929414174931804, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}

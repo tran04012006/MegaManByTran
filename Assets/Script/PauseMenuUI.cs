@@ -34,10 +34,6 @@ public class PauseMenuUI : MonoBehaviour
         if (pauseButton == null)
             pauseButton = transform.parent?.Find("PauseButton")?.GetComponent<Button>();
 
-        Canvas hudCanvas = GetComponentInParent<Canvas>();
-        if (hudCanvas != null)
-            pauseOverlay.GetComponent<Canvas>().worldCamera = hudCanvas.worldCamera;
-
         pauseOverlay.gameObject.SetActive(false);
         settingsPanel.gameObject.SetActive(false);
 
@@ -242,15 +238,26 @@ public class PauseMenuUI : MonoBehaviour
 
     private void FitPanels()
     {
-        Vector2 available = ((RectTransform)transform).rect.size - Vector2.one * 32f;
+        Canvas.ForceUpdateCanvases();
+
+        Vector2 available = pauseOverlay.rect.size - Vector2.one * 32f;
+        if (available.x <= 0f || available.y <= 0f)
+            return;
+
         FitPanel(pausePanel, available);
         FitPanel(settingsPanel, available);
     }
 
     private static void FitPanel(RectTransform panel, Vector2 available)
     {
-        Vector2 size = panel.sizeDelta;
-        float scale = Mathf.Clamp(Mathf.Min(available.x / size.x, available.y / size.y), 0f, 1f);
+        if (panel == null)
+            return;
+
+        Vector2 size = panel.rect.size;
+        if (size.x <= 0f || size.y <= 0f)
+            return;
+
+        float scale = Mathf.Clamp(Mathf.Min(available.x / size.x, available.y / size.y), 0.01f, 1f);
         panel.localScale = Vector3.one * scale;
     }
 }

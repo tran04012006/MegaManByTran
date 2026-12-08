@@ -50,10 +50,10 @@ public class PauseManager : MonoBehaviour
         if (isHitStopped && Time.unscaledTime >= hitStopEndTime)
             CancelHitStop();
 
-#if UNITY_EDITOR || !UNITY_WEBGL
         if (Input.GetKeyDown(KeyCode.Escape))
+        {
             TogglePause();
-#endif
+        }
     }
 
     private static bool CanPause()
