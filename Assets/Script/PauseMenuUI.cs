@@ -68,6 +68,10 @@ public class PauseMenuUI : MonoBehaviour
 
     private void OnPauseChanged(bool isPaused)
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("PauseMenuUI received: " + isPaused, this);
+#endif
+
         if (!isPaused)
         {
             SaveAudioSettings();
@@ -76,7 +80,7 @@ public class PauseMenuUI : MonoBehaviour
         }
 
         settingsPanel.gameObject.SetActive(false);
-        pausePanel.gameObject.SetActive(isPaused);
+        pausePanel.gameObject.SetActive(true);
         pauseOverlay.gameObject.SetActive(isPaused);
 
         if (pauseButton != null)
@@ -87,6 +91,13 @@ public class PauseMenuUI : MonoBehaviour
             FitPanels();
             resumeButton.Select();
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("Overlay activeSelf: " + pauseOverlay.gameObject.activeSelf +
+                  "\nOverlay activeInHierarchy: " + pauseOverlay.gameObject.activeInHierarchy +
+                  "\nOverlay size: " + pauseOverlay.rect.size +
+                  "\nPanel scale: " + pausePanel.localScale, this);
+#endif
     }
 
     public void Resume()
