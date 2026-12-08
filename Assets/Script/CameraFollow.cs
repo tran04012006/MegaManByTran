@@ -156,8 +156,7 @@ public class CameraFollow : MonoBehaviour
             return;
 
         if (PauseManager.IsGameplaySuspended ||
-            player == null ||
-            player.dead)
+            player == null)
         {
             StopShake();
 
@@ -166,7 +165,7 @@ public class CameraFollow : MonoBehaviour
 
         Action onArrived = null;
 
-        if (!PauseManager.IsHitStopped)
+        if (!player.dead && !PauseManager.IsHitStopped)
         {
             if (bossPosition.HasValue)
             {
@@ -572,7 +571,6 @@ public class CameraFollow : MonoBehaviour
             shakeMultiplier <= 0f ||
             PauseManager.IsGameplaySuspended ||
             player == null ||
-            player.dead ||
             duration <= 0f ||
             float.IsNaN(duration) ||
             float.IsInfinity(duration) ||
