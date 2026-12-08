@@ -70,7 +70,11 @@ public class ChooseController : MonoBehaviour
         }
 
         yield return new WaitForSecondsRealtime(selectionDuration);
-        GameManager.LoadLevel(levelIndex);
+
+        if (levelIndex == 0)
+            SceneLoader.Load(SceneNames.Story);
+        else
+            GameManager.LoadLevel(levelIndex);
 
         if (selection != null && !SceneLoader.IsLoading)
             Destroy(selection);

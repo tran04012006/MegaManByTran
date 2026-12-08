@@ -84916,6 +84916,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 786
       objectReference: {fileID: 0}
+    - target: {fileID: 7242000000000000104, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: pc
+      value:
+      objectReference: {fileID: 2138889255}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1653169746831092131, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
@@ -85048,7 +85052,12 @@ PrefabInstance:
       propertyPath: cameraFollow
       value: 
       objectReference: {fileID: 1820712325}
-    m_RemovedComponents: []
+    - target: {fileID: 3752506138357366254, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5373280388202625001, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -181575,7 +181575,12 @@ PrefabInstance:
       propertyPath: cameraFollow
       value: 
       objectReference: {fileID: 7100000000000000014}
-    m_RemovedComponents: []
+    - target: {fileID: 3752506138357366254, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5373280388202625001, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
     m_RemovedGameObjects:
     - {fileID: 758534878739953936, guid: 01d037cbad3867a47ba2f6df1f410025, type: 3}
     m_AddedGameObjects: []
@@ -184537,6 +184542,10 @@ PrefabInstance:
       propertyPath: textMeshPro
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7242000000000000104, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
+      propertyPath: pc
+      value:
+      objectReference: {fileID: 434098246}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3704398197748897115, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}

@@ -3,18 +3,10 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    public GameObject story;
-    public GameObject closeStory;
-
     [SerializeField] private Button continueButton;
 
     private void Start()
     {
-        if (story != null)
-            story.SetActive(false);
-        if (closeStory != null)
-            closeStory.SetActive(false);
-
         if (continueButton != null)
             continueButton.interactable = SaveManager.TryGetContinueLevel(out _);
     }
@@ -52,24 +44,6 @@ public class MainMenu : MonoBehaviour
     {
         SoundManager.Instance?.PlayButtonClick();
         SceneLoader.Load(SceneNames.Setting);
-    }
-
-    public void Story()
-    {
-        SoundManager.Instance?.PlayButtonClick();
-        if (story != null)
-            story.SetActive(true);
-        if (closeStory != null)
-            closeStory.SetActive(true);
-    }
-
-    public void CloseStory()
-    {
-        SoundManager.Instance?.PlayButtonClick();
-        if (story != null)
-            story.SetActive(false);
-        if (closeStory != null)
-            closeStory.SetActive(false);
     }
 
     public void ReplayButoon()
