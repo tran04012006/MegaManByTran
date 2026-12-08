@@ -61,8 +61,8 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource loopSource;
     [SerializeField, Min(0f)] private float crossfadeDuration = 2f;
 
-    [Header("Music Volume")]
-    [SerializeField, Range(0f, 1f)] private float backgroundMusicVolume = 0.2f;
+    [Header("Gameplay Music Volume")]
+    [SerializeField, Range(0f, 1f)] private float backgroundMusicVolume = 0.3f;
     [SerializeField, Range(0f, 1f)] private float bossMusicVolume = 1f;
 
     private const string MasterKey = "MasterVolume";
@@ -124,15 +124,30 @@ public class SoundManager : MonoBehaviour
             uiSource.ignoreListenerPause = true;
 
         MasterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterKey, 1f));
-        MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicKey, PlayerPrefs.GetFloat("volume", 1f)));
-        SFXVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(SFXKey, PlayerPrefs.GetFloat("fbx", 1f)));
+        MusicVolume = LoadChannelVolume(MusicKey, "volume");
+        SFXVolume = LoadChannelVolume(SFXKey, "fbx");
         IsMuted = PlayerPrefs.GetInt(MuteKey, PlayerPrefs.GetInt("mute", 0)) == 1;
+    }
+
+    private static float LoadChannelVolume(string key, string legacyKey)
+    {
+        if (PlayerPrefs.HasKey(key))
+            return Mathf.Clamp01(PlayerPrefs.GetFloat(key, 1f));
+
+        // The old Settings screen initialized missing sliders to zero and saved them without applying them.
+        float legacyVolume = PlayerPrefs.GetFloat(legacyKey, 1f);
+        return legacyVolume > 0f ? Mathf.Clamp01(legacyVolume) : 1f;
     }
 
     private void Start()
     {
-        if (Instance == this)
-            ApplyAudioSettings();
+        if (Instance != this)
+            return;
+
+        ApplyAudioSettings();
+
+        if (!bossMusicActive)
+            PlayMusic(GetMusicForScene(SceneManager.GetActiveScene().name));
     }
 
     private void OnEnable()
@@ -270,6 +285,7 @@ public class SoundManager : MonoBehaviour
         bossMusicActive = false;
         musicSource.Stop();
         musicSource.clip = clip;
+        musicSource.loop = true;
         musicSource.volume = backgroundMusicVolume;
         musicSource.Play();
     }
@@ -282,6 +298,7 @@ public class SoundManager : MonoBehaviour
 
         bossMusicActive = true;
         nuclearMonkeySource.clip = nuclearMonkeyMusic;
+        nuclearMonkeySource.loop = true;
         nuclearMonkeySource.volume = crossfadeDuration > 0f ? 0f : bossMusicVolume;
         nuclearMonkeySource.Play();
 

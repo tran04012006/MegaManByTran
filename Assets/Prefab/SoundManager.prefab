@@ -828,6 +828,8 @@ MonoBehaviour:
   uiSource: {fileID: 7210000000000000013}
   loopSource: {fileID: 7210000000000000023}
   crossfadeDuration: 2
+  backgroundMusicVolume: 0.3
+  bossMusicVolume: 1
   currentSound: 0
 --- !u!1 &7210000000000000011
 GameObject:

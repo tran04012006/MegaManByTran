@@ -342,7 +342,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 25
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6982150597078849568, guid: 9a230659d7358466395e6cc0f3a88e00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -399,6 +399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afed1b046e454ed4a395f8bcb8c7db07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurt
+  hitFlashMaterial: {fileID: 0}
+  flashDuration: 0.08
 --- !u!1 &4220950074460645586
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,6 +642,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afed1b046e454ed4a395f8bcb8c7db07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hurt
+  hitFlashMaterial: {fileID: 0}
+  flashDuration: 0.08
 --- !u!114 &5482766822263863849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -677,6 +681,8 @@ MonoBehaviour:
   knockbackForceX: 4
   knockbackForceY: 3
   knockbackDuration: 0.2
+  damageShakeDuration: 0.18
+  damageShakeStrength: 0.15
   playerDieSound: 0
   foot: {fileID: 932710704383210939, guid: 75a513a429aaa2d4c8c502d21d615059, type: 3}
   up: {fileID: 0}
