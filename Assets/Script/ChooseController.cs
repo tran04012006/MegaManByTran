@@ -1,33 +1,48 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class ChooseController : MonoBehaviour
 {
+    [Header("Selection Animation")]
     public GameObject chosen;
+    [SerializeField, Min(0f)] private float selectionDuration = 1f;
+
+    [Header("Level Buttons")]
     [SerializeField] private Button level1Button;
     [SerializeField] private Button level2Button;
     [SerializeField] private Button level3Button;
 
+    [Header("Level Completed Objects")]
+    [SerializeField] private GameObject level1Done;
+    [SerializeField] private GameObject level2Done;
+    [SerializeField] private GameObject level3Done;
+
     private bool isLoading;
 
-    private void Start()
-    {
+    private void Start() => RefreshLevelButtons();
 
-        int highestUnlockedLevel = SaveManager.Load().highestUnlockedLevel;
-        SetButtonState(level1Button, 0, highestUnlockedLevel);
-        SetButtonState(level2Button, 1, highestUnlockedLevel);
-        SetButtonState(level3Button, 2, highestUnlockedLevel);
+    public void RefreshLevelButtons()
+    {
+        SaveData data = SaveManager.Load();
+        SetButtonState(level1Button, level1Done, 0, data);
+        SetButtonState(level2Button, level2Done, 1, data);
+        SetButtonState(level3Button, level3Done, 2, data);
     }
 
-    private static void SetButtonState(Button button, int levelIndex, int highestUnlockedLevel)
+    private static void SetButtonState(Button button, GameObject doneObject, int levelIndex, SaveData data)
     {
-        if (button == null)
-            return;
+        bool isUnlocked = levelIndex <= data.highestUnlockedLevel;
+        bool isCompleted = levelIndex < data.highestUnlockedLevel || data.hasCompletedGame;
 
-        button.interactable = levelIndex <= highestUnlockedLevel;
-        if (button.TryGetComponent(out Image image) && !button.interactable)
-            image.color = new Color(0.12f, 0.12f, 0.16f, 0.55f);
+        if (button != null)
+        {
+            button.transition = Selectable.Transition.None;
+            button.interactable = isUnlocked;
+        }
+
+        if (doneObject != null)
+            doneObject.SetActive(isCompleted);
     }
 
     public void Level1(GameObject buttonPos) => SelectLevel(0, buttonPos);
@@ -36,12 +51,8 @@ public class ChooseController : MonoBehaviour
 
     private void SelectLevel(int levelIndex, GameObject buttonPos)
     {
-        if (isLoading ||
-    SceneLoader.IsLoading ||
-    !SaveManager.IsLevelUnlocked(levelIndex))
-{
-    return;
-}
+        if (isLoading || SceneLoader.IsLoading || !SaveManager.IsLevelUnlocked(levelIndex))
+            return;
 
         isLoading = true;
         SoundManager.Instance?.PlayButtonClick();
@@ -50,18 +61,28 @@ public class ChooseController : MonoBehaviour
 
     private IEnumerator LoadLevel(int levelIndex, GameObject buttonPos)
     {
+        GameObject selection = null;
         if (chosen != null && buttonPos != null)
-            Instantiate(chosen, buttonPos.transform.position, Quaternion.identity);
+        {
+            selection = Instantiate(chosen, buttonPos.transform.position, Quaternion.identity);
+            if (selection.TryGetComponent(out Animator animator))
+                animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        }
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSecondsRealtime(selectionDuration);
         GameManager.LoadLevel(levelIndex);
+
+        if (selection != null && !SceneLoader.IsLoading)
+            Destroy(selection);
         isLoading = false;
     }
 
-   public void Back()
-{
-    SoundManager.Instance?.PlayButtonClick();
+    public void Back()
+    {
+        if (isLoading || SceneLoader.IsLoading)
+            return;
 
-    SceneLoader.Load(SceneNames.MainMenu);
-}
+        SoundManager.Instance?.PlayButtonClick();
+        SceneLoader.Load(SceneNames.MainMenu);
+    }
 }

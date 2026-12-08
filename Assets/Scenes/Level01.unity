@@ -238079,7 +238079,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7531927354154259800, guid: 43ecd4fd5ffcb88489cc42452d5f7b13, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.08
+      value: 3.14
       objectReference: {fileID: 0}
     - target: {fileID: 7531927354154259800, guid: 43ecd4fd5ffcb88489cc42452d5f7b13, type: 3}
       propertyPath: m_LocalPosition.z
@@ -238854,7 +238854,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 23
+  m_SortingOrder: 27
   m_TargetDisplay: 0
 --- !u!114 &7100000000000000203
 MonoBehaviour:
@@ -239236,7 +239236,7 @@ Transform:
   m_GameObject: {fileID: 7100000000000000214}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.5, y: 4.5, z: 0}
+  m_LocalPosition: {x: -10.55, y: 4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -239314,75 +239314,6 @@ MonoBehaviour:
   - message: Press SPACE to shoot enemies.
     requiredKeys: 20000000
     requireAllKeys: 0
---- !u!1001 &8887246458463041349
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2023275098}
-    m_Modifications:
-    - target: {fileID: 1413304217022303943, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: up
-      value: 
-      objectReference: {fileID: 1578154351}
-    - target: {fileID: 1413304217022303943, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: dropPointPosition
-      value: 
-      objectReference: {fileID: 28519298}
-    - target: {fileID: 3044396575259427763, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 847767922}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -18.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.88
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7566393662553460419, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
-      propertyPath: m_Name
-      value: UFOholdBomb (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
 --- !u!1 &7100000000000000240
 GameObject:
   m_ObjectHideFlags: 0
@@ -239489,7 +239420,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0.65}
@@ -239564,7 +239495,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -239701,7 +239632,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -239711,7 +239642,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "NOW YOU'RE READY TO FIGHT!"
+  m_text: NOW YOU'RE READY TO FIGHT!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -239793,18 +239724,87 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3cc8f484f134d18a7e467fd5368ac1a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialCompletion
   firstEnemy: {fileID: 449445248}
   completionPanel: {fileID: 7100000000000000240}
   canvasGroup: {fileID: 7100000000000000242}
   completionText: {fileID: 7100000000000000254}
-  message: "NOW YOU'RE READY TO FIGHT!"
+  message: NOW YOU'RE READY TO FIGHT!
   completionSound: {fileID: 8300000, guid: 4cbcc5e1933d598499b55c4d1525aebd, type: 3}
   appearDuration: 0.3
   displayDuration: 3
   fadeDuration: 0.6
   typingSpeed: 0.035
+--- !u!1001 &8887246458463041349
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2023275098}
+    m_Modifications:
+    - target: {fileID: 1413304217022303943, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: up
+      value: 
+      objectReference: {fileID: 1578154351}
+    - target: {fileID: 1413304217022303943, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: dropPointPosition
+      value: 
+      objectReference: {fileID: 28519298}
+    - target: {fileID: 3044396575259427763, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 847767922}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -18.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4789766105100619376, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7566393662553460419, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
+      propertyPath: m_Name
+      value: UFOholdBomb (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 55a4dc28099bfa342acb94e4dfa69da5, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
