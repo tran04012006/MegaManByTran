@@ -148,7 +148,7 @@ public class NuclearMonkeyController : EnemyController
 
         battleStarted = true;
         gameObject.SetActive(true);
-        SoundManager.Instance?.MeetNuclearMonkey();
+        PlayBossMusic();
         battleCoroutine = StartCoroutine(BattleLoop());
     }
 
@@ -195,42 +195,63 @@ public class NuclearMonkeyController : EnemyController
     }
 
     private IEnumerator AttackRoutine()
+{
+    (float telegraphTime, float recoveryTime) = CurrentPhase switch
     {
-        (float telegraphTime, float recoveryTime) = CurrentPhase switch
-        {
-            BossPhase.Aggressive => (phase2TelegraphTime, phase2RecoveryTime),
-            BossPhase.Critical => (phase3TelegraphTime, phase3RecoveryTime),
-            _ => (phase1TelegraphTime, phase1RecoveryTime)
-        };
+        BossPhase.Aggressive =>
+            (phase2TelegraphTime, phase2RecoveryTime),
 
-        battleState = BattleState.Telegraph;
-        LookAtPlayer();
-        directionLocked = true;
-        animator.SetInteger(Status, IdleStatus);
-        telegraph?.Show();
-        yield return new WaitForSeconds(telegraphTime);
-        telegraph?.Hide();
+        BossPhase.Critical =>
+            (phase3TelegraphTime, phase3RecoveryTime),
 
-        if (!CanFight())
-            yield break;
+        _ => (phase1TelegraphTime, phase1RecoveryTime)
+    };
 
-        battleState = BattleState.Attacking;
-        shotPending = true;
-        throwEventReceived = false;
-        animator.SetInteger(Status, AttackStatus);
-        yield return new WaitForSeconds(attackDuration);
+    battleState = BattleState.Telegraph;
 
-        shotPending = false;
-        throwEventReceived = false;
-        animator.SetInteger(Status, IdleStatus);
-        if (!CanFight())
-            yield break;
+    LookAtPlayer();
 
-        battleState = BattleState.Recovery;
-        directionLocked = false;
-        yield return new WaitForSeconds(recoveryTime);
-    }
+    directionLocked = true;
 
+    animator.SetInteger(Status, IdleStatus);
+
+    telegraph?.Show();
+
+    yield return new WaitForSeconds(telegraphTime);
+
+    telegraph?.Hide();
+
+    if (!CanFight())
+        yield break;
+
+    battleState = BattleState.Attacking;
+
+    shotPending = true;
+    throwEventReceived = false;
+
+    // Restore original boss attack sound
+    SoundManager.Instance?.PlaySfx(
+        SoundManager.SoundID.BossAttack
+    );
+
+    animator.SetInteger(Status, AttackStatus);
+
+    yield return new WaitForSeconds(attackDuration);
+
+    shotPending = false;
+    throwEventReceived = false;
+
+    animator.SetInteger(Status, IdleStatus);
+
+    if (!CanFight())
+        yield break;
+
+    battleState = BattleState.Recovery;
+
+    directionLocked = false;
+
+    yield return new WaitForSeconds(recoveryTime);
+}
     // Called by the combat Attack clip.
     public void Throw()
     {
@@ -242,13 +263,13 @@ public class NuclearMonkeyController : EnemyController
             ReleaseShot();
     }
 
-    private void ReleaseShot()
-    {
-        shotPending = false;
-        throwEventReceived = false;
-        if (monkeyThrow.TryThrowBullet(isRight, bossColliders))
-            SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAttack);
-    }
+   private void ReleaseShot()
+{
+    shotPending = false;
+    throwEventReceived = false;
+
+    monkeyThrow.TryThrowBullet(isRight, bossColliders);
+}
 
     private IEnumerator AppearRoutine()
     {
@@ -257,7 +278,7 @@ public class NuclearMonkeyController : EnemyController
         SetBossColliders(false);
         animator.SetInteger(Status, IdleStatus);
         SpawnEffect(particlePrefab);
-        SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAppear);
+        PlayAppearSound();
 
         float elapsed = 0f;
         while (elapsed < appearDuration && CanFight())
@@ -318,7 +339,7 @@ public class NuclearMonkeyController : EnemyController
         float previousHP = hp;
         base.OnTriggerEnter2D(other);
         if (other.CompareTag("Bullet") && !isDefeated && hp < previousHP)
-            SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDamage);
+            PlayHurtSound();
     }
 
     private void StopBattle()
@@ -340,53 +361,88 @@ public class NuclearMonkeyController : EnemyController
     }
 
     public override void IsDead()
+{
+    if (isDefeated)
+        return;
+
+    isDefeated = true;
+
+    CurrentPhase = BossPhase.Defeated;
+    battleState = BattleState.Dead;
+
+    StopBattle();
+
+    sr.enabled = true;
+
+    // Restore original boss death sound
+    SoundManager.Instance?.PlaySfx(
+        SoundManager.SoundID.BossDie
+    );
+
+    StartCoroutine(DeathRoutine());
+}
+
+    private IEnumerator DeathRoutine()
+{
+    // Small explosions
+    for (int i = 0; i < 3; i++)
     {
-        if (isDefeated)
-            return;
+        SpawnEffect(afterDie_1);
 
-        isDefeated = true;
-        CurrentPhase = BossPhase.Defeated;
-        battleState = BattleState.Dead;
-        StopBattle();
-        sr.enabled = true;
+        CameraShake.Play(
+            0.15f,
+            smallExplosionShake
+        );
 
-        GameManager game = GameManager.Instance;
-        bool levelCompleted = gameObject.scene.name == SceneNames.Level03 && game != null &&
-                              game.CompleteCurrentLevel();
-
-        SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDie);
-        StartCoroutine(DeathRoutine(levelCompleted));
+        yield return new WaitForSeconds(0.5f);
     }
 
-    private IEnumerator DeathRoutine(bool levelCompleted)
+    // Final explosion
+    SpawnEffect(afterDie_2);
+
+    CameraShake.Play(
+        0.35f,
+        finalExplosionShake
+    );
+
+    yield return new WaitForSeconds(0.6f);
+
+    // Complete level after death effects
+    GameManager game = GameManager.Instance;
+
+    if (gameObject.scene.name == SceneNames.Level03 &&
+        game != null &&
+        game.CompleteCurrentLevel())
     {
-        for (int i = 0; i < 3; i++)
+        if (!SceneLoader.Load(SceneNames.Checkpoint))
         {
-            SpawnEffect(afterDie_1);
-            CameraShake.Play(0.15f, smallExplosionShake);
-            yield return new WaitForSeconds(0.5f);
+            Debug.LogError(
+                "Could not load Checkpoint scene.",
+                this
+            );
         }
 
-        SpawnEffect(afterDie_2);
-        CameraShake.Play(0.35f, finalExplosionShake);
-        yield return new WaitForSeconds(0.6f);
-
-        if (levelCompleted)
-        {
-            if (!SceneLoader.Load(SceneNames.Checkpoint))
-                Debug.LogError("Could not load Checkpoint scene.", this);
-
-            yield break;
-        }
-
-        Destroy(gameObject);
+        yield break;
     }
+
+    Destroy(gameObject);
+}
 
     private void SpawnEffect(GameObject prefab)
     {
         if (prefab != null)
             Instantiate(prefab, transform.position, Quaternion.identity);
     }
+
+    private void PlayBossMusic() => SoundManager.Instance?.MeetNuclearMonkey();
+
+    private void PlayAppearSound() => SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAppear);
+
+    private void PlayAttackSound() => SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossAttack);
+
+    private void PlayHurtSound() => SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDamage);
+
+    private void PlayDieSound() => SoundManager.Instance?.PlaySfx(SoundManager.SoundID.BossDie);
 
     private void OnDisable() => StopBattle();
 }

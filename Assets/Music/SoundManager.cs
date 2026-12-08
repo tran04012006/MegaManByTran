@@ -61,6 +61,10 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioSource loopSource;
     [SerializeField, Min(0f)] private float crossfadeDuration = 2f;
 
+    [Header("Music Volume")]
+    [SerializeField, Range(0f, 1f)] private float backgroundMusicVolume = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float bossMusicVolume = 1f;
+
     private const string MasterKey = "MasterVolume";
     private const string MusicKey = "MusicVolume";
     private const string SFXKey = "SFXVolume";
@@ -230,7 +234,8 @@ public class SoundManager : MonoBehaviour
         // Keep the same menu track playing while opening or closing Settings.
         AudioClip clip = GetMusicForScene(scene.name);
         if (clip != null && !scene.name.StartsWith("Level", System.StringComparison.Ordinal) &&
-            musicSource != null && musicSource.isPlaying && musicSource.clip == clip && musicSource.volume == 1f)
+            musicSource != null && musicSource.isPlaying && musicSource.clip == clip &&
+            Mathf.Approximately(musicSource.volume, backgroundMusicVolume))
             return;
 
         StopSource(musicSource);
@@ -265,7 +270,7 @@ public class SoundManager : MonoBehaviour
         bossMusicActive = false;
         musicSource.Stop();
         musicSource.clip = clip;
-        musicSource.volume = 1f;
+        musicSource.volume = backgroundMusicVolume;
         musicSource.Play();
     }
 
@@ -277,7 +282,7 @@ public class SoundManager : MonoBehaviour
 
         bossMusicActive = true;
         nuclearMonkeySource.clip = nuclearMonkeyMusic;
-        nuclearMonkeySource.volume = crossfadeDuration > 0f ? 0f : 1f;
+        nuclearMonkeySource.volume = crossfadeDuration > 0f ? 0f : bossMusicVolume;
         nuclearMonkeySource.Play();
 
         if (crossfadeDuration > 0f)
@@ -299,11 +304,12 @@ public class SoundManager : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(elapsed / duration);
             musicSource.volume = Mathf.Lerp(startingVolume, 0f, progress);
-            nuclearMonkeySource.volume = progress;
+            nuclearMonkeySource.volume = Mathf.Lerp(0f, bossMusicVolume, progress);
         }
 
         musicSource.Stop();
-        musicSource.volume = 1f;
+        musicSource.volume = backgroundMusicVolume;
+        nuclearMonkeySource.volume = bossMusicVolume;
         crossfadeCoroutine = null;
     }
 

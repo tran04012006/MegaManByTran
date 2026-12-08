@@ -23,12 +23,10 @@ using UnityEngine;
             finish = false;
             textMeshPro.text = "";
             TypingSource.Play();
-            Debug.Log("typing: " +TypingSource.isPlaying);
 
             for (int i=0 ; i<sentence.Length ; i++)
             {
                 char character = sentence[i];
-                Debug.Log("sentence[i] !!!!!!!!!!!!  : " + sentence[i]);
                 textMeshPro.text += character;
                 yield return new WaitForSeconds(typingSpeed);
             }
