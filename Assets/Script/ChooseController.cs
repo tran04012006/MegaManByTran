@@ -14,7 +14,7 @@ public class ChooseController : MonoBehaviour
     private struct LevelEntry
     {
         public Button button;
-        public Image icon;
+        public GameObject completedIcon;
     }
 
     [Header("Level Progress")]
@@ -22,8 +22,6 @@ public class ChooseController : MonoBehaviour
     private LevelEntry[] levelEntries =
         System.Array.Empty<LevelEntry>();
 
-    [SerializeField] private Sprite completedIcon;
-    [SerializeField] private Sprite lockedIcon;
     [SerializeField] private GameObject allStagesCleared;
 
     private bool isLoading;
@@ -68,6 +66,7 @@ public class ChooseController : MonoBehaviour
             levelIndex < data.highestUnlockedLevel ||
             data.hasCompletedGame;
 
+        // Configure level button
         if (entry.button != null)
         {
             entry.button.transition =
@@ -91,17 +90,17 @@ public class ChooseController : MonoBehaviour
             }
         }
 
-        if (entry.icon != null)
+        // Show completed GameObject
+        if (entry.completedIcon != null)
         {
-            entry.icon.sprite =
-                isCompleted
-                ? completedIcon
-                : lockedIcon;
+            entry.completedIcon.SetActive(isCompleted);
 
-            entry.icon.enabled =
-                isCompleted || !isUnlocked;
-
-            entry.icon.raycastTarget = false;
+            foreach (Graphic graphic in
+                entry.completedIcon
+                    .GetComponentsInChildren<Graphic>(true))
+            {
+                graphic.raycastTarget = false;
+            }
         }
     }
 
