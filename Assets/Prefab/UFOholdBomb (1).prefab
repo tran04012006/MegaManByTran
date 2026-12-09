@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8246127736515901613}
   - component: {fileID: 1413304217022303943}
   - component: {fileID: 6202175080835829709}
+  - component: {fileID: 8523000000000000007}
   m_Layer: 9
   m_Name: UFOholdBomb (1)
   m_TagString: Enemy
@@ -208,11 +209,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 308176448831635656, guid: 5ee796d6f69631f47b41360a98aad531, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 4be13bd53746c604f8062d6e0bf15740, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -506,3 +507,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &8523000000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7566393662553460419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 5984426697561856747}
+  audioSource: {fileID: 6202175080835829709}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15

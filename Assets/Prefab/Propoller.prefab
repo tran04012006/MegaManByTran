@@ -335,6 +335,8 @@ GameObject:
   - component: {fileID: 2560686866918754823}
   - component: {fileID: 1002042381474135288}
   - component: {fileID: 5610925573351971802}
+  - component: {fileID: 8523000000001000025}
+  - component: {fileID: 8523000000000000025}
   m_Layer: 9
   m_Name: Propoller
   m_TagString: Enemy
@@ -566,6 +568,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9864f9cef6f74ae9a6063884cc24437a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Propoller
+  _enemyItem: {fileID: 11400000, guid: c71540abb5146b642bb42d582a966d17, type: 2}
+  propollerSound: {fileID: 8300000, guid: e33e13fcdc2e05646824fab2aa6d84fc, type: 3}
 --- !u!1 &6760607999241681028
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,3 +645,118 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!82 &8523000000001000025
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5313251796793121223}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 308176448831635656, guid: 5ee796d6f69631f47b41360a98aad531, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e33e13fcdc2e05646824fab2aa6d84fc, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &8523000000000000025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5313251796793121223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 6322612234262139909}
+  audioSource: {fileID: 8523000000001000025}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15

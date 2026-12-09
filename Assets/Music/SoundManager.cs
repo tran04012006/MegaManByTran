@@ -262,7 +262,7 @@ public class SoundManager : MonoBehaviour
         playerDie = false;
         currentSound = SoundID.NoSFX;
 
-        // Keep the same menu track playing while opening or closing Settings.
+        // Keep the current track playing across menu scenes that share it.
         AudioClip clip = GetMusicForScene(scene.name);
         if (clip != null && !scene.name.StartsWith("Level", System.StringComparison.Ordinal) &&
             musicSource != null && musicSource.isPlaying && musicSource.clip == clip &&
@@ -280,12 +280,14 @@ public class SoundManager : MonoBehaviour
             SceneNames.Level01 => level01Music != null ? level01Music : musicBG,
             SceneNames.Level02 => level02Music != null ? level02Music : musicBG,
             SceneNames.Level03 => level03Music != null ? level03Music : musicBG,
-            SceneNames.MainMenu or SceneNames.Setting => mainMenuMusic,
+            SceneNames.MainMenu or
+            SceneNames.Setting or
+            SceneNames.Choose or
+            SceneNames.Checkpoint or
+            SceneNames.Replay =>
+                chooseMusic != null ? chooseMusic : mainMenuMusic,
             SceneNames.Welcome => welcomeMusic,
             SceneNames.Story => storyMusic,
-            SceneNames.Choose => chooseMusic != null ? chooseMusic : mainMenuMusic,
-            SceneNames.Checkpoint => checkpointMusic,
-            SceneNames.Replay => replayMusic,
             _ => null
         };
     }

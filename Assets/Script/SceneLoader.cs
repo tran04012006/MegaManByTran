@@ -113,6 +113,10 @@ public class SceneLoader : MonoBehaviour
     {
         PauseManager.ResetPauseState();
 
+        SceneTransition transition = SceneTransition.Instance;
+        if (transition != null)
+            yield return transition.FadeOut();
+
         AsyncOperation operation = null;
 
         try
@@ -132,14 +136,31 @@ public class SceneLoader : MonoBehaviour
 
         if (operation == null)
         {
-            IsLoading = false;
             Progress = 0f;
+            if (transition != null)
+                yield return transition.FadeIn();
+
+            IsLoading = false;
             if (previousEventSystem != null)
                 previousEventSystem.enabled = true;
+            WebUIBridge.Instance?.FinishTransition("Unable to continue. Please try again.");
 
             yield break;
         }
 
+        EventSystem nextEventSystem = null;
+        bool previousNavigation = false;
+        void BlockNavigation(Scene scene, LoadSceneMode mode)
+        {
+            nextEventSystem = EventSystem.current;
+            if (nextEventSystem != null)
+            {
+                previousNavigation = nextEventSystem.sendNavigationEvents;
+                nextEventSystem.sendNavigationEvents = false;
+            }
+        }
+
+        SceneManager.sceneLoaded += BlockNavigation;
         OnLoadingStarted?.Invoke(sceneName);
 
         while (!operation.isDone)
@@ -153,13 +174,26 @@ public class SceneLoader : MonoBehaviour
             yield return null;
         }
 
+        SceneManager.sceneLoaded -= BlockNavigation;
         Progress = 1f;
 
         OnLoadingProgress?.Invoke(Progress);
 
+        // Let the new scene run Start before revealing it.
+        yield return null;
+
+        if (WebUIBridge.Instance != null)
+            yield return WebUIBridge.Instance.WaitUntilScreenReady();
+
+        if (transition != null)
+            yield return transition.FadeIn();
+
         IsLoading = false;
+        if (nextEventSystem != null)
+            nextEventSystem.sendNavigationEvents = previousNavigation;
         if (previousEventSystem != null)
             previousEventSystem.enabled = true;
+        WebUIBridge.Instance?.FinishTransition();
 
         OnLoadingCompleted?.Invoke(sceneName);
     }

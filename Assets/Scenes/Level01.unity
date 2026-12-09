@@ -125549,6 +125549,7 @@ GameObject:
   - component: {fileID: 1422165578}
   - component: {fileID: 1422165577}
   - component: {fileID: 1422165582}
+  - component: {fileID: 8523000000000000418}
   m_Layer: 9
   m_Name: UFOholdBomb (2)
   m_TagString: Enemy
@@ -125747,11 +125748,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 308176448831635656, guid: 5ee796d6f69631f47b41360a98aad531, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 4be13bd53746c604f8062d6e0bf15740, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -237292,6 +237293,7 @@ GameObject:
   - component: {fileID: 2107337516}
   - component: {fileID: 2107337515}
   - component: {fileID: 2107337521}
+  - component: {fileID: 8523000000000000674}
   m_Layer: 9
   m_Name: UFOholdBomb
   m_TagString: Enemy
@@ -237490,11 +237492,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 308176448831635656, guid: 5ee796d6f69631f47b41360a98aad531, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 4be13bd53746c604f8062d6e0bf15740, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 0.56
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -240067,3 +240069,39 @@ SceneRoots:
   - {fileID: 1001612189}
   - {fileID: 1489089591}
   - {fileID: 450187629}
+--- !u!114 &8523000000000000418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422165575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 1422165581}
+  audioSource: {fileID: 1422165582}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15
+--- !u!114 &8523000000000000674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107337514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 2107337519}
+  audioSource: {fileID: 2107337521}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15

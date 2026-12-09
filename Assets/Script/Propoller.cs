@@ -19,9 +19,12 @@ public class Propoller : MonoBehaviour
         damage = _enemyItem.damage;
         hp = _enemyItem.hp;
         _audioSource = GetComponent<AudioSource>();
-        _audioSource.clip = propollerSound;
-        _audioSource.loop = true;
-        _audioSource.Play();
+        if (_audioSource != null)
+        {
+            _audioSource.clip = propollerSound;
+            _audioSource.loop = true;
+            _audioSource.playOnAwake = false;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)

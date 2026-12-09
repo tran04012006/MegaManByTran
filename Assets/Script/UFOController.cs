@@ -29,9 +29,12 @@ public class UFOController : MonoBehaviour
         _enemyController = GetComponent<EnemyController>();
         
         _audioSource = GetComponent<AudioSource>();
-        _audioSource.clip = UFO_Fly;
-        _audioSource.loop = true;
-        _audioSource.Play();
+        if (_audioSource != null)
+        {
+            _audioSource.clip = UFO_Fly;
+            _audioSource.loop = true;
+            _audioSource.playOnAwake = false;
+        }
     }
 
     // Update is called once per frame
