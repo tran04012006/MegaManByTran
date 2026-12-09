@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
     private bool levelCompleted;
     private bool gameOverPending;
     private bool victoryNotified;
+    private int newlyUnlockedLevel = -1;
 
     public bool ProgressSaved
     {
@@ -147,11 +148,16 @@ public class GameManager : MonoBehaviour
 
     private void SaveLevelResult()
     {
-        ProgressSaved =
-            SaveManager.CompleteLevel(
-                numberOfScene,
-                score
-            );
+        ProgressSaved = SaveManager.CompleteLevel(numberOfScene, score, out int unlockedLevel);
+        if (unlockedLevel >= 0)
+            newlyUnlockedLevel = unlockedLevel;
+    }
+
+    internal int ConsumeNewlyUnlockedLevel()
+    {
+        int unlockedLevel = newlyUnlockedLevel;
+        newlyUnlockedLevel = -1;
+        return unlockedLevel;
     }
 
     public void addScore(int amount)
@@ -199,8 +205,7 @@ public class GameManager : MonoBehaviour
 
     public void Next()
     {
-        if (!levelCompleted ||
-            SceneLoader.IsLoading)
+        if (!levelCompleted || SceneLoader.IsLoading)
         {
             return;
         }
@@ -219,7 +224,7 @@ public class GameManager : MonoBehaviour
 
         if (nextLevel < level.Length)
         {
-            LoadLevel(nextLevel);
+            SceneLoader.Load(SceneNames.Choose);
         }
         else
         {
@@ -229,28 +234,21 @@ public class GameManager : MonoBehaviour
 
     private void CompleteGame()
     {
-        if (victoryNotified)
-            return;
-
-        SaveData data = SaveManager.Load();
-
-        if (!data.hasCompletedGame)
+        if (!victoryNotified)
         {
-            Debug.LogError(
-                "Game completion is not saved!"
-            );
+            SaveData data = SaveManager.Load();
+            if (!data.hasCompletedGame)
+            {
+                Debug.LogError("Game completion is not saved!");
+                return;
+            }
 
-            return;
+            victoryNotified = true;
+            Debug.Log("GAME COMPLETED!");
+            OnGameCompleted?.Invoke();
         }
 
-        victoryNotified = true;
-
-        Debug.Log("GAME COMPLETED!");
-
-        OnGameCompleted?.Invoke();
-
-        // Temporary fallback until Web UI is ready.
-        SceneLoader.Load(SceneNames.MainMenu);
+        SceneLoader.Load(SceneNames.Choose);
     }
 
     public void ReplayLevel()

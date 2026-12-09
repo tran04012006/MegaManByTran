@@ -663,10 +663,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7316d87303da11478e2c0c879127850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  story: {fileID: 2024809255}
-  closeStory: {fileID: 1445219045}
-  background: {fileID: 0}
-  press: {fileID: 0}
+  continueButton: {fileID: 0}
+  quitButton: {fileID: 0}
 --- !u!1 &275659112
 GameObject:
   m_ObjectHideFlags: 0

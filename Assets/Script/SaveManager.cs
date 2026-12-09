@@ -99,10 +99,17 @@ public static class SaveManager
 
     public static bool CompleteLevel(int levelIndex, int score)
     {
+        return CompleteLevel(levelIndex, score, out _);
+    }
+
+    internal static bool CompleteLevel(int levelIndex, int score, out int newlyUnlockedLevel)
+    {
+        newlyUnlockedLevel = -1;
         SaveData data = Load();
         if (levelIndex < 0 || levelIndex > data.highestUnlockedLevel)
             return false;
 
+        int previouslyUnlockedLevel = data.highestUnlockedLevel;
         data.hasStartedGame = true;
         data.highScores[levelIndex] = Mathf.Max(data.highScores[levelIndex], score);
         if (levelIndex == LevelCount - 1)
@@ -116,6 +123,12 @@ public static class SaveManager
             data.highestUnlockedLevel = Mathf.Max(data.highestUnlockedLevel, nextLevel);
         }
 
-        return Save(data);
+        if (!Save(data))
+            return false;
+
+        if (data.highestUnlockedLevel > previouslyUnlockedLevel)
+            newlyUnlockedLevel = data.highestUnlockedLevel;
+
+        return true;
     }
 }

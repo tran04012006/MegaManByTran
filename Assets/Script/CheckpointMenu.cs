@@ -28,7 +28,7 @@ public class CheckpointMenu : MonoBehaviour
         int highScore = SaveManager.Load().highScores[game.numberOfScene];
         highScoreText.text = $"High score: {highScore}";
         if (!game.ProgressSaved)
-            highScoreText.text += "\nSave failed. Select Next to retry.";
+            highScoreText.text += "\nSave failed. Press Level Select to retry.";
     }
 
     public void Next()
