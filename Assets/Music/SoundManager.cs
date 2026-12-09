@@ -115,6 +115,16 @@ public class SoundManager : MonoBehaviour
 
         ConfigureSource(musicSource, true);
         ConfigureSource(nuclearMonkeySource, true);
+
+        if (nuclearMonkeySource != null)
+        {
+            nuclearMonkeySource.playOnAwake = false;
+            nuclearMonkeySource.Stop();
+            nuclearMonkeySource.volume = 0f;
+        }
+
+        bossMusicActive = false;
+
         ConfigureSource(sfxSource, false);
         ConfigureSource(gameOverSource, false);
         ConfigureSource(runSource, true);
@@ -237,13 +247,19 @@ public class SoundManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         CancelCrossfade();
-        StopSource(nuclearMonkeySource);
+
+        if (nuclearMonkeySource != null)
+        {
+            nuclearMonkeySource.Stop();
+            nuclearMonkeySource.volume = 0f;
+        }
+
+        bossMusicActive = false;
         StopSource(sfxSource);
         StopSource(gameOverSource);
         StopLoopSound();
         StopPlayerRun();
         playerDie = false;
-        bossMusicActive = false;
         currentSound = SoundID.NoSFX;
 
         // Keep the same menu track playing while opening or closing Settings.
@@ -276,13 +292,23 @@ public class SoundManager : MonoBehaviour
 
     public void PlayMusic(AudioClip clip)
     {
-        if (clip == null || musicSource == null ||
-            (!bossMusicActive && musicSource.clip == clip && musicSource.isPlaying))
+        if (clip == null || musicSource == null)
             return;
 
         CancelCrossfade();
-        StopSource(nuclearMonkeySource);
+
+        // Always stop boss music before playing background music.
+        if (nuclearMonkeySource != null)
+        {
+            nuclearMonkeySource.Stop();
+            nuclearMonkeySource.volume = 0f;
+        }
+
         bossMusicActive = false;
+
+        if (musicSource.clip == clip && musicSource.isPlaying)
+            return;
+
         musicSource.Stop();
         musicSource.clip = clip;
         musicSource.loop = true;
