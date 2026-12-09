@@ -81,6 +81,7 @@ public class TutorialTrigger : MonoBehaviour
             while (CanContinue(player))
             {
                 if (!PauseManager.IsGameplaySuspended && !PauseManager.IsHitStopped &&
+                    KeyboardNavigation.LastUIInputFrame != Time.frameCount &&
                     ReadStepInput(step, pressed, ref remaining))
                     break;
 

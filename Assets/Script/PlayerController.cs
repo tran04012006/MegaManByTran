@@ -173,7 +173,9 @@ private bool pendingShot;
                 $"Nearby Ladders: {nearbyLadders.Count}", this);
         }
 #endif
-        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped || dead || tentawalGrabber != null)
+        if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped || dead || tentawalGrabber != null ||
+            GameManager.Instance?.IsLevelEnding == true || KeyboardNavigation.LastUIInputFrame == Time.frameCount ||
+            Input.GetKeyDown(KeyCode.Escape))
             return;
 
         UpdateInvincibility();
@@ -561,8 +563,18 @@ private void ReleaseLadder()
 
     public void FixedUpdate()
     {
-        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null || !rb.simulated)
+        if (PauseManager.IsGameplaySuspended || dead || tentawalGrabber != null || rb == null || !rb.simulated)
             return;
+
+        if (GameManager.Instance?.IsLevelEnding == true)
+        {
+            if (isClimb)
+                ReleaseLadder();
+
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+
         if (!isClimb)
         {
             UpdateGroundState();
@@ -620,7 +632,8 @@ private void ReleaseLadder()
 
     public void ShootBullet()
     {
-        if (PauseManager.IsGameplaySuspended || dead || bulletPrefab == null)
+        if (PauseManager.IsGameplaySuspended || dead || bulletPrefab == null ||
+            GameManager.Instance?.IsLevelEnding == true || KeyboardNavigation.LastUIInputFrame == Time.frameCount)
             return;
 
         firePoint = transform.GetChild(isRight ? 1 : 0);

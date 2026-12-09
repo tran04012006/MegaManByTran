@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-200)]
@@ -50,9 +51,25 @@ public class PauseManager : MonoBehaviour
         if (isHitStopped && Time.unscaledTime >= hitStopEndTime)
             CancelHitStop();
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (!Application.isFocused || SceneLoader.IsLoading || Keyboard.current?.escapeKey.wasPressedThisFrame != true)
+            return;
+
+        if (IsPaused)
         {
-            TogglePause();
+            KeyboardNavigation.MarkKeyboardInput();
+            PauseMenuUI pauseUI = FindAnyObjectByType<PauseMenuUI>();
+            if (pauseUI != null && pauseUI.IsSettingsOpen)
+            {
+                pauseUI.BackToPauseMenu();
+                return;
+            }
+
+            Resume();
+        }
+        else if (CanPause())
+        {
+            KeyboardNavigation.MarkKeyboardInput();
+            Pause();
         }
     }
 

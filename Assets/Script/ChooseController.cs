@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Read the cursor's UI hit after CursorManager updates it in LateUpdate.
@@ -71,13 +72,22 @@ public class ChooseController : MonoBehaviour
         if (isLoading)
             return;
 
-        CursorManager cursor = CursorManager.Instance;
-        if (cursor != null &&
-            cursor.HoveredSelectable is Button hoveredButton && hoveredButton.transform is RectTransform target)
+        Button targetButton;
+        if (KeyboardNavigation.IsKeyboardMode)
+        {
+            GameObject selected = EventSystem.current?.currentSelectedGameObject;
+            targetButton = selected != null ? selected.GetComponent<Button>() : null;
+        }
+        else
+        {
+            targetButton = CursorManager.Instance?.HoveredSelectable as Button;
+        }
+
+        if (targetButton != null && targetButton.transform is RectTransform target)
         {
             foreach (LevelEntry entry in levelEntries)
             {
-                if (entry.button == hoveredButton)
+                if (entry.button == targetButton)
                 {
                     ShowChooseFrame(target);
                     return;

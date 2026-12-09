@@ -29,6 +29,8 @@ public class PauseMenuUI : MonoBehaviour
     private bool initialized;
     private bool audioSettingsChanged;
 
+    public bool IsSettingsOpen => settingsPanel != null && settingsPanel.gameObject.activeInHierarchy;
+
     private void Awake()
     {
         if (pauseButton == null)

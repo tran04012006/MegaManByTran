@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
@@ -97,14 +98,18 @@ public class SceneLoader : MonoBehaviour
         IsLoading = true;
         Progress = 0f;
 
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem != null)
+            eventSystem.enabled = false;
+
         Instance.StartCoroutine(
-            Instance.LoadRoutine(sceneName)
+            Instance.LoadRoutine(sceneName, eventSystem)
         );
 
         return true;
     }
 
-    private IEnumerator LoadRoutine(string sceneName)
+    private IEnumerator LoadRoutine(string sceneName, EventSystem previousEventSystem)
     {
         PauseManager.ResetPauseState();
 
@@ -129,6 +134,9 @@ public class SceneLoader : MonoBehaviour
         {
             IsLoading = false;
             Progress = 0f;
+            if (previousEventSystem != null)
+                previousEventSystem.enabled = true;
+
             yield break;
         }
 
@@ -150,6 +158,8 @@ public class SceneLoader : MonoBehaviour
         OnLoadingProgress?.Invoke(Progress);
 
         IsLoading = false;
+        if (previousEventSystem != null)
+            previousEventSystem.enabled = true;
 
         OnLoadingCompleted?.Invoke(sceneName);
     }
