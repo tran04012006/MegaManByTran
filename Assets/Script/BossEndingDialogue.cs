@@ -19,9 +19,7 @@ public class BossEndingDialogue : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField] private string[] sentences =
     {
-        "You think you've defeated me?",
-        "I'm not dead yet, Mega Man.",
-        "I'll return... and have my revenge!"
+        "I'm not dead yet, Mega Man... I'll return and have my revenge!"
     };
 
     private bool isPlaying;

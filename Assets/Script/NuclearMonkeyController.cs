@@ -14,6 +14,7 @@ public class NuclearMonkeyController : EnemyController
 
     [Header("Ending Dialogue")]
     [SerializeField] private BossEndingDialogue endingDialogue;
+    [SerializeField, Min(0f)] private float endingDialogueDelay = 0.5f;
 
     [Header("Boss Phase Thresholds")]
     [SerializeField, Range(0f, 1f)] private float phase2Threshold = 0.6f;
@@ -471,11 +472,21 @@ public class NuclearMonkeyController : EnemyController
 
             if (game.CompleteCurrentLevel())
             {
+                float victorySoundEndTime = Time.time;
                 if (sound != null && sound.reachCheckpoint != null)
-                    yield return new WaitForSeconds(sound.reachCheckpoint.length);
+                    victorySoundEndTime += sound.reachCheckpoint.length;
 
                 if (endingDialogue != null)
+                {
+                    if (endingDialogueDelay > 0f)
+                        yield return new WaitForSeconds(endingDialogueDelay);
+
                     yield return endingDialogue.PlayDialogue();
+                }
+
+                float remainingVictorySoundTime = victorySoundEndTime - Time.time;
+                if (remainingVictorySoundTime > 0f)
+                    yield return new WaitForSeconds(remainingVictorySoundTime);
 
                 if (!SceneLoader.Load(SceneNames.Checkpoint))
                     Debug.LogError("Could not load Checkpoint scene.", this);
