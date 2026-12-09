@@ -332,8 +332,21 @@ public class NuclearMonkeyController : EnemyController
 
     protected override void OnTriggerEnter2D(Collider2D other)
     {
-        if (!CanFight() || battleState == BattleState.Appearing || battleState == BattleState.Teleporting ||
+        if (!CanFight() ||
+            battleState == BattleState.Teleporting ||
             PauseManager.IsGameplaySuspended)
+            return;
+
+        PlayerController player = other.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            if (!player.dead && !player.IsInvincible)
+                player.TakeDamage(enemyData.damage, transform.position);
+
+            return;
+        }
+
+        if (battleState == BattleState.Appearing)
             return;
 
         float previousHP = hp;

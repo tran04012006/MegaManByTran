@@ -396,11 +396,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.7223816, y: 0}
+  m_Offset: {x: 2.2223816, y: -3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -410,7 +410,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 12.915085, y: 20}
+  m_Size: {x: 11.915085, y: 14}
   m_EdgeRadius: 0
 --- !u!114 &4512135486905747018
 MonoBehaviour:
@@ -427,13 +427,31 @@ MonoBehaviour:
   score: 0
   particleEffect: {fileID: 380370102036821327, guid: 3c489f2154ded4648974b2113e94ee61, type: 3}
   enemyData: {fileID: 11400000, guid: 79d105f8410055347ae2a38ad1e608bd, type: 2}
+  hp: 0
+  normalHitStop: 0.03
+  deathHitStop: 0.05
+  deathShakeDuration: 0.1
+  deathShakeStrength: 0.04
   playerController: {fileID: 0}
   particlePrefab: {fileID: 4910440203768223862, guid: 0ac48299701d343499b0de212944adb0, type: 3}
   afterDie_1: {fileID: 1951473410347485886, guid: 9a680ef5960da454da3d51bb0c45b761, type: 3}
   afterDie_2: {fileID: 380370102036821327, guid: 3c489f2154ded4648974b2113e94ee61, type: 3}
-  isRight: 0
   pos: {fileID: 0}
+  isRight: 0
   telegraph: {fileID: 7291000000000000001}
+  phase2Threshold: 0.6
+  phase3Threshold: 0.25
+  phase1TelegraphTime: 0.8
+  phase1RecoveryTime: 2.5
+  phase2TelegraphTime: 0.7
+  phase2RecoveryTime: 2.2
+  phase3TelegraphTime: 0.65
+  phase3RecoveryTime: 2
+  attackDuration: 1
+  appearDuration: 0.6
+  teleportDelay: 0.4
+  smallExplosionShake: 0.12
+  finalExplosionShake: 0.25
 --- !u!114 &1380756387736565516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -463,6 +481,20 @@ MonoBehaviour:
   bulletPosRight: {fileID: 7291000000000000021}
   bulletPosLeft: {fileID: 7291000000000000011}
   nuclearMonkeyBullet: {fileID: 8924995152165083402, guid: 65cb66f5ba9774a43abb8b8491576456, type: 3}
+--- !u!114 &7291000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3293295420581431599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11b1dc63cea4db99229a611ed8605a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossTelegraph
+  bossSprite: {fileID: 3009694382498436414}
+  warningColor: {r: 1, g: 0.65, b: 0.25, a: 1}
 --- !u!1 &5314180072130389314
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,6 +598,11 @@ MonoBehaviour:
   enemyController: {fileID: 4512135486905747018}
   fill: {fileID: 2820313834819458232}
   fillImage: {fileID: 4326832323032607502}
+  normalColor: {r: 0, g: 1, b: 0, a: 1}
+  warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  criticalColor: {r: 1, g: 0, b: 0, a: 1}
+  warningThreshold: 0.6
+  criticalThreshold: 0.25
 --- !u!1 &5519859271260127573
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,20 +678,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7291000000000000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3293295420581431599}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c11b1dc63cea4db99229a611ed8605a9, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::BossTelegraph
-  bossSprite: {fileID: 3009694382498436414}
-  warningColor: {r: 1, g: 0.65, b: 0.25, a: 1}
 --- !u!1 &7291000000000000011
 GameObject:
   m_ObjectHideFlags: 0

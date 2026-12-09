@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -7,15 +6,13 @@ public class BulletMoneyController : MonoBehaviour
     private Rigidbody2D rb;
 
     public float speed = 8f;
-
     public float x = -0.7f;
-
     public int y = -1;
+
     public float damage = 2f;
     public float lifeTime = 3f;
 
     public GameObject attackPlayer;
-
     public GameObject nuclearBomb;
 
     public void SetDirection(bool isRight)
@@ -23,40 +20,58 @@ public class BulletMoneyController : MonoBehaviour
         x = Mathf.Abs(x) * (isRight ? 1f : -1f);
     }
 
-    //public GameObject touchGround;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.AddForce(new Vector2(x,y) * speed, ForceMode2D.Impulse);
+
+        rb.AddForce(
+            new Vector2(x, y) * speed,
+            ForceMode2D.Impulse
+        );
+
         StartCoroutine(ParticleEffect());
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            PlayerController playerController = other.gameObject.GetComponent<PlayerController>();
-            //playerController.isAttack(damage);
-        }
-
-        if (other.gameObject.CompareTag("isGround"))
-        {
-            Vector2 pos = new Vector2(transform.position.x, transform.position.y - 4);
-            //Instantiate(touchGround, pos, Quaternion.identity);
-        }
+        DamagePlayer(other.collider);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        
+        DamagePlayer(other);
     }
 
-    IEnumerator ParticleEffect()
+    private void DamagePlayer(Collider2D other)
+    {
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
+        PlayerController player =
+            other.GetComponentInParent<PlayerController>();
+
+        if (player == null || player.dead)
+            return;
+
+        player.TakeDamage(
+            damage,
+            transform.position
+        );
+    }
+
+    private IEnumerator ParticleEffect()
     {
         yield return new WaitForSeconds(lifeTime);
-        Instantiate(nuclearBomb, gameObject.transform.position, Quaternion.identity);
+
+        if (nuclearBomb != null)
+        {
+            Instantiate(
+                nuclearBomb,
+                transform.position,
+                Quaternion.identity
+            );
+        }
+
         Destroy(gameObject);
     }
 }
