@@ -444,50 +444,42 @@ public class NuclearMonkeyController : EnemyController
 }
 
     private IEnumerator DeathRoutine()
-{
-    // Small explosions
-    for (int i = 0; i < 3; i++)
     {
-        SpawnEffect(afterDie_1);
-
-        CameraShake.Play(
-            0.15f,
-            smallExplosionShake
-        );
-
-        yield return new WaitForSeconds(0.5f);
-    }
-
-    // Final explosion
-    SpawnEffect(afterDie_2);
-
-    CameraShake.Play(
-        0.35f,
-        finalExplosionShake
-    );
-
-    yield return new WaitForSeconds(0.6f);
-
-    // Complete level after death effects
-    GameManager game = GameManager.Instance;
-
-    if (gameObject.scene.name == SceneNames.Level03 &&
-        game != null &&
-        game.CompleteCurrentLevel())
-    {
-        if (!SceneLoader.Load(SceneNames.Checkpoint))
+        for (int i = 0; i < 3; i++)
         {
-            Debug.LogError(
-                "Could not load Checkpoint scene.",
-                this
-            );
+            SpawnEffect(afterDie_1);
+            CameraShake.Play(0.15f, smallExplosionShake);
+            yield return new WaitForSeconds(0.5f);
         }
 
-        yield break;
-    }
+        SpawnEffect(afterDie_2);
+        CameraShake.Play(0.35f, finalExplosionShake);
+        yield return new WaitForSeconds(0.6f);
 
-    Destroy(gameObject);
-}
+        sr.enabled = false;
+        SetBossColliders(false);
+
+        GameManager game = GameManager.Instance;
+        SoundManager sound = SoundManager.Instance;
+
+        if (gameObject.scene.name == SceneNames.Level03 && game != null)
+        {
+            sound?.StopBackgroundMusic();
+
+            if (game.CompleteCurrentLevel())
+            {
+                if (sound != null && sound.reachCheckpoint != null)
+                    yield return new WaitForSeconds(sound.reachCheckpoint.length);
+
+                if (!SceneLoader.Load(SceneNames.Checkpoint))
+                    Debug.LogError("Could not load Checkpoint scene.", this);
+
+                yield break;
+            }
+        }
+
+        Destroy(gameObject);
+    }
 
     private void SpawnEffect(GameObject prefab)
     {

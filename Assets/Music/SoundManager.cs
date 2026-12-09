@@ -316,6 +316,16 @@ public class SoundManager : MonoBehaviour
         musicSource.Play();
     }
 
+    public void StopBackgroundMusic()
+    {
+        CancelCrossfade();
+
+        StopSource(musicSource);
+        StopSource(nuclearMonkeySource);
+
+        bossMusicActive = false;
+    }
+
     public void MeetNuclearMonkey()
     {
         if (bossMusicActive || playerDie || nuclearMonkeyMusic == null ||
