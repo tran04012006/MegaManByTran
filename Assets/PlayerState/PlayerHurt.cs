@@ -25,7 +25,7 @@ public class PlayerHurt : IPlayerState
             return;
 
         timer += Time.deltaTime;
-        if (timer >= Duration)
+        if (timer >= Duration && !player.HasActiveKnockback)
         {
             player.ResetJumpAfterHurt();
             player.ReturnToLocomotion();

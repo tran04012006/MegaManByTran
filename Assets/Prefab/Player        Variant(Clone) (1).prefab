@@ -681,6 +681,9 @@ MonoBehaviour:
   knockbackForceX: 4
   knockbackForceY: 3
   knockbackDuration: 0.2
+  bossKnockbackForceX: 12
+  bossKnockbackForceY: 5
+  bossKnockbackDuration: 0.4
   damageShakeDuration: 0.18
   damageShakeStrength: 0.15
   playerDieSound: 0

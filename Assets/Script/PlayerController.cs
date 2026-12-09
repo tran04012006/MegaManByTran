@@ -82,11 +82,18 @@ public class PlayerController : MonoBehaviour
     private float knockbackCounter;
     private float knockbackDirection;
 
+    [Header("Boss Spawn Knockback")]
+    [SerializeField, Min(0f)] private float bossKnockbackForceX = 12f;
+    [SerializeField, Min(0f)] private float bossKnockbackForceY = 5f;
+    [SerializeField, Min(0.01f)] private float bossKnockbackDuration = 0.4f;
+    private float activeKnockbackForceX;
+
     [Header("Damage Feedback")]
     [SerializeField, Min(0f)] private float damageShakeDuration = 0.18f;
     [SerializeField, Min(0f)] private float damageShakeStrength = 0.15f;
 
     public bool IsInvincible => invincibilityCounter > 0f;
+    internal bool HasActiveKnockback => knockbackCounter > 0f;
     
     [Header("Sound")]
     public bool playerDieSound = false;
@@ -562,7 +569,7 @@ private void ReleaseLadder()
             float horizontalSpeed = moveX * speed;
             if (currentState == playerHurt)
             {
-                horizontalSpeed = knockbackCounter > 0f ? knockbackDirection * knockbackForceX : 0f;
+                horizontalSpeed = knockbackCounter > 0f ? knockbackDirection * activeKnockbackForceX : 0f;
                 knockbackCounter = Mathf.Max(0f, knockbackCounter - Time.fixedDeltaTime);
             }
             else
@@ -765,9 +772,10 @@ private void ReleaseLadder()
         knockbackDirection = Mathf.Abs(differenceX) < 0.01f
             ? (isRight ? -1f : 1f)
             : Mathf.Sign(differenceX);
+        activeKnockbackForceX = knockbackForceX;
         knockbackCounter = knockbackDuration;
         isGround = false;
-        rb.linearVelocity = new Vector2(knockbackDirection * knockbackForceX, knockbackForceY);
+        rb.linearVelocity = new Vector2(knockbackDirection * activeKnockbackForceX, knockbackForceY);
     }
 
     public void TakeDamage(float damage)
@@ -807,6 +815,32 @@ private void ReleaseLadder()
             SoundManager.Instance.PlaySfx(SoundManager.SoundID.PlayerHurt);
 
         PauseManager.RequestHitStop(0.06f);
+    }
+
+    public void TakeBossSpawnDamage(float damage, Vector2 bossPosition, float direction, float minimumDistance)
+    {
+        if (dead || PauseManager.IsGameplaySuspended || tentawalGrabber != null || rb == null || !rb.simulated)
+            return;
+
+        TakeDamage(damage, bossPosition);
+        if (dead)
+            return;
+
+        if (isClimb)
+            ReleaseLadder();
+
+        if (rb.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        CancelShot();
+        ClearJumpAssistance();
+        ChangeState(playerHurt);
+
+        knockbackDirection = direction >= 0f ? 1f : -1f;
+        knockbackCounter = Mathf.Max(bossKnockbackDuration, 0.01f);
+        activeKnockbackForceX = Mathf.Max(bossKnockbackForceX, minimumDistance / knockbackCounter);
+        isGround = false;
+        rb.linearVelocity = new Vector2(knockbackDirection * activeKnockbackForceX, bossKnockbackForceY);
     }
 
     public void Dead()

@@ -46,6 +46,8 @@ public class NuclearMonkeyController : EnemyController
     private Animator animator;
     private MonkeyThrow monkeyThrow;
     private Collider2D[] bossColliders;
+    private BoxCollider2D bodyCollider;
+    private Vector2 originalColliderOffset;
     private bool[] originalColliderStates;
     private Vector3 originalPosition;
     private Coroutine battleCoroutine;
@@ -91,6 +93,10 @@ public class NuclearMonkeyController : EnemyController
         base.Start();
         animator = GetComponent<Animator>();
         monkeyThrow = GetComponent<MonkeyThrow>();
+        bodyCollider = GetComponent<BoxCollider2D>();
+        if (bodyCollider != null)
+            originalColliderOffset = bodyCollider.offset;
+
         if (telegraph == null)
             telegraph = GetComponent<BossTelegraph>();
 
@@ -126,12 +132,22 @@ public class NuclearMonkeyController : EnemyController
 
     private void LookAtPlayer()
     {
+        if (playerController == null)
+            return;
+
         float differenceX = playerController.transform.position.x - transform.position.x;
         if (Mathf.Abs(differenceX) < 0.01f)
             return;
 
         isRight = differenceX > 0f;
         sr.flipX = isRight;
+
+        if (bodyCollider != null)
+        {
+            bodyCollider.offset = new Vector2(
+                sr.flipX ? -originalColliderOffset.x : originalColliderOffset.x,
+                originalColliderOffset.y);
+        }
     }
 
     public void Appear()
@@ -290,9 +306,41 @@ public class NuclearMonkeyController : EnemyController
 
         sr.enabled = true;
         if (CanFight())
+        {
+            LookAtPlayer();
             SetBossColliders(true);
+            PushPlayerAwayOnSpawn();
+        }
 
         directionLocked = false;
+    }
+
+    private void PushPlayerAwayOnSpawn()
+    {
+        if (playerController == null || playerController.dead || bodyCollider == null || !bodyCollider.enabled)
+            return;
+
+        BoxCollider2D playerCollider = playerController.GetComponent<BoxCollider2D>();
+        if (playerCollider == null || !playerCollider.enabled)
+            return;
+
+        Physics2D.SyncTransforms();
+
+        Bounds playerBounds = playerCollider.bounds;
+        Bounds monkeyBounds = bodyCollider.bounds;
+        if (!monkeyBounds.Intersects(playerBounds))
+            return;
+
+        float arenaCenterX = pos != null ? (originalPosition.x + pos.position.x) / 2f : transform.position.x;
+        float direction = transform.position.x >= arenaCenterX ? -1f : 1f;
+
+        const float padding = 0.25f;
+        float minimumDistance = direction < 0f
+            ? playerBounds.max.x - monkeyBounds.min.x + padding
+            : monkeyBounds.max.x - playerBounds.min.x + padding;
+
+        playerController.TakeBossSpawnDamage(enemyData.damage, monkeyBounds.center, direction,
+            Mathf.Max(0f, minimumDistance));
     }
 
     private IEnumerator TeleportRoutine()
