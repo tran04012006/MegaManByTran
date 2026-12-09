@@ -7,6 +7,12 @@ public class Health : MonoBehaviour
     [SerializeField] private Image fillImage;
     [SerializeField] private Image damageTrailImage;
 
+    [Header("Low HP Warning")]
+    [SerializeField, Range(0f, 1f)] private float lowHPThreshold = 0.3f;
+    [SerializeField, Min(0.01f)] private float lowHPBlinkInterval = 0.3f;
+    [SerializeField, Range(0f, 1f)] private float lowHPBlinkAlpha = 0.2f;
+    [SerializeField] private Color lowHPColor = Color.red;
+
     [Header("Player Reference")]
     public PlayerController pc;
 
@@ -22,12 +28,16 @@ public class Health : MonoBehaviour
     private float elapsed;
     private bool animateDamageTrail;
     private bool isAnimating;
+    private Color originalFillColor;
+    private float lowHPBlinkTimer;
+    private bool lowHPBlinkVisible = true;
 
     private void Awake()
     {
         if (fillImage == null)
             return;
 
+        originalFillColor = fillImage.color;
         fillLayer = new FillLayer(fillImage);
         if (damageTrailImage == null)
             return;
@@ -107,7 +117,12 @@ public class Health : MonoBehaviour
 
     private void Update()
     {
-        if (!isAnimating || PauseManager.IsGameplaySuspended)
+        if (PauseManager.IsGameplaySuspended)
+            return;
+
+        UpdateLowHPWarning();
+
+        if (!isAnimating)
             return;
 
         elapsed += Time.unscaledDeltaTime;
@@ -124,6 +139,36 @@ public class Health : MonoBehaviour
 
         float duration = animateDamageTrail ? DamageTrailDelay + DamageTrailDuration : FillDuration;
         isAnimating = elapsed < duration;
+    }
+
+    private void UpdateLowHPWarning()
+    {
+        if (fillImage == null)
+            return;
+
+        GameManager game = GameManager.Instance;
+        if (game == null || game.maxHP <= 0)
+            return;
+
+        float hpPercentage = game.hp / game.maxHP;
+        if (hpPercentage >= lowHPThreshold || game.hp <= 0f)
+        {
+            fillImage.color = originalFillColor;
+            lowHPBlinkTimer = 0f;
+            lowHPBlinkVisible = true;
+            return;
+        }
+
+        lowHPBlinkTimer += Time.unscaledDeltaTime;
+        if (lowHPBlinkTimer >= lowHPBlinkInterval)
+        {
+            lowHPBlinkTimer = 0f;
+            lowHPBlinkVisible = !lowHPBlinkVisible;
+        }
+
+        Color color = lowHPColor;
+        color.a = lowHPBlinkVisible ? 1f : lowHPBlinkAlpha;
+        fillImage.color = color;
     }
 
     private void OnRectTransformDimensionsChange()
