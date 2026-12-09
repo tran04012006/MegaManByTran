@@ -4,9 +4,15 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private Button continueButton;
+    [SerializeField] private GameObject quitButton;
 
     private void Start()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (quitButton != null)
+            quitButton.SetActive(false);
+#endif
+
         if (continueButton != null)
             continueButton.interactable = SaveManager.TryGetContinueLevel(out _);
     }
@@ -36,8 +42,10 @@ public class MainMenu : MonoBehaviour
 
     public void Exit()
     {
+#if !UNITY_WEBGL || UNITY_EDITOR
         SoundManager.Instance?.PlayButtonClick();
         Application.Quit();
+#endif
     }
 
     public void Setting()

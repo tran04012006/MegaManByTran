@@ -46,7 +46,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7244000000000000100}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf142023650e4138b8776cc682bd11178, type: 3}
+  m_Script: {fileID: 11500000, guid: cf142023650e4138b8776cc682bd1117, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuUI
   pauseOverlay: {fileID: 7244000000000000104}

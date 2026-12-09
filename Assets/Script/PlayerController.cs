@@ -408,19 +408,22 @@ private void ReleaseLadder()
         if (other.CompareTag("ClimbEndPoint") && !nearbyLadderTops.Contains(other))
             nearbyLadderTops.Add(other);
         if (other.CompareTag("ChangeCamera") && !bossCameraStarted
-                                             && cameraFollow != null && cameraPos != null)
-        {
-            bossCameraStarted = true;
+    && cameraFollow != null && cameraPos != null)
+{
+    bossCameraStarted = true;
 
-            cameraFollow.FrameBossRoom(cameraPos, () =>
-            {
-                if (nuclearMonkeyController != null && !nuclearMonkeyAppear)
-                {
-                    nuclearMonkeyController.Appear();
-                    nuclearMonkeyAppear = true;
-                }
-            });
+    // Switch background music to boss music
+    SoundManager.Instance?.MeetNuclearMonkey();
+
+    cameraFollow.FrameBossRoom(cameraPos, () =>
+    {
+        if (nuclearMonkeyController != null && !nuclearMonkeyAppear)
+        {
+            nuclearMonkeyController.Appear();
+            nuclearMonkeyAppear = true;
         }
+    });
+}
     }
     
     public void OnLeaveLadder()

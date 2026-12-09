@@ -1,4 +1,3 @@
-using UnityEditor.Animations;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CharacterData", menuName = "Scriptable Objects/CharacterData")]
@@ -9,7 +8,7 @@ public class CharacterData : ScriptableObject
     [TextArea(3, 10)] public string description;
 
     public Sprite player;
-    public AnimatorController animatorController;
+    public RuntimeAnimatorController animatorController;
 
     public int hp;
     public int maxHP;

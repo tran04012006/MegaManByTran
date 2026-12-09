@@ -523,6 +523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   continueButton: {fileID: 2010000002}
+  quitButton: {fileID: 1896246256}
 --- !u!82 &362611933
 AudioSource:
   m_ObjectHideFlags: 0
