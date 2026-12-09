@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MEGA MAN - GAME OVER</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
     /* =========================================================================
        CORE 8-BIT NES STYLES & CRT EFFECTS
@@ -832,10 +832,10 @@ const state = {paletteKey:'A', tick:0, heroTeleportState:'idle', teleportProgres
 const buttons = [...document.querySelectorAll('.menu-btn')];
 const status = document.getElementById('menu-status');
 let connected = false, busy = false, selected = buttons[0];
-let renderAcknowledged = false;
-async function acknowledgeFirstRender() {
-  if (renderAcknowledged) return;
-  renderAcknowledged = true;
+let preparingFirstFrame = false;
+async function notifyFirstFrame() {
+  if (preparingFirstFrame) return;
+  preparingFirstFrame = true;
 
   if (document.readyState !== 'complete') {
     await new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
@@ -886,9 +886,11 @@ window.addEventListener('message', e=>{
 
 
   status.textContent = e.data.message || '';
-  select(enabled().includes(selected) ? selected : enabled()[0], renderAcknowledged);
-  acknowledgeFirstRender();
+  select(enabled().includes(selected) ? selected : enabled()[0], preparingFirstFrame);
+  notifyFirstFrame();
 });
 if (window.parent!==window && location.origin!=='null') parent.postMessage({type:'megaman-result-ready', scene:'lose'},location.origin);
 requestAnimationFrame(renderLoop);
-</script></body></html>
+</script><audio id="menu-music" src="../Menu_2.mp3" loop preload="none"></audio>
+<script src="menu-audio.js"></script>
+</body></html>

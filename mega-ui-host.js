@@ -8,21 +8,20 @@
     ]);
 
     const origin = window.location.origin;
+    const loadingCover = document.getElementById("megaman-loading");
+    const fadeOverlay = document.getElementById("megaman-scene-transition");
+    const overlay = document.getElementById("megaman-overlay");
     let unityInstance;
     let state;
     let iframe;
-    let loadingCover;
-    let progressLabel;
-    let progressBar;
-    let loadingMessage;
-    let retryButton;
+    let loadingState = { visible: true, progress: 0, message: "Loading", canRetry: false };
+    let startupFailed = false;
     let booting = true;
     let fadeAlpha = 0;
     let frameListening = false;
     let frameReady = false;
     let readyTimeout;
     let canvasInput;
-    let fadeOverlay;
 
     function sendToUnity(method, argument) {
         if (!unityInstance) return;
@@ -34,6 +33,10 @@
         }
     }
 
+    function focusUnity() {
+        document.getElementById("unity-canvas")?.focus({ preventScroll: true });
+    }
+
     function disableUnityInput() {
         const canvas = document.getElementById("unity-canvas");
         if (!canvas || canvasInput) return;
@@ -41,7 +44,6 @@
         canvasInput = { canvas, pointerEvents: canvas.style.pointerEvents, tabIndex: canvas.getAttribute("tabindex") };
         canvas.style.pointerEvents = "none";
         canvas.tabIndex = -1;
-        canvas.blur();
     }
 
     function restoreUnityInput() {
@@ -104,6 +106,7 @@
         if (iframe && state?.screen === nextState.screen) {
             state = nextState;
             sendState();
+            if (frameReady && !isFading()) iframe.focus();
             return;
         }
 
@@ -122,16 +125,33 @@
         document.body.appendChild(iframe);
 
         const loadingFrame = iframe;
-        readyTimeout = setTimeout(function () {
+        function fail() {
             if (iframe !== loadingFrame || frameReady) return;
 
             console.warn("HTML UI did not become ready:", nextState.screen);
             hide();
             sendToUnity("HtmlFailed");
-        }, 8000);
+        }
+        iframe.addEventListener("error", fail);
+        iframe.addEventListener("load", () => {
+            if (iframe === loadingFrame && !frameListening && !loadingFrame.contentDocument?.querySelector(".menu-btn")) {
+                fail();
+            }
+        });
+        readyTimeout = setTimeout(fail, 45000);
     }
 
     window.addEventListener("message", function (event) {
+        if (event.origin === origin && event.source === loadingCover.contentWindow && event.data?.type === "megaman-loading-retry") {
+            if (!loadingState.canRetry) return;
+            if (startupFailed) window.location.reload();
+            else {
+                focusUnity();
+                sendToUnity("RetryHtml");
+            }
+            return;
+        }
+
         if (!iframe || !state || event.source !== iframe.contentWindow || event.origin !== origin) return;
 
         const data = event.data;
@@ -145,7 +165,7 @@
             frameListening = true;
             iframe.style.visibility = "visible";
             sendState();
-        } else if (data.type === "megaman-ui-rendered" && frameListening && !frameReady) {
+        } else if (data.type === "megaman-ui-rendered" && data.scene === state.screen && frameListening && !frameReady) {
             clearTimeout(readyTimeout);
             frameReady = true;
             sendToUnity("HtmlReady");
@@ -155,6 +175,7 @@
                 sendState();
                 return;
             }
+            focusUnity();
             sendToUnity("HandleAction", data.action);
         }
     });
@@ -168,30 +189,16 @@
 
         event.preventDefault();
         event.stopImmediatePropagation();
-        if (event.target === retryButton && event.type === "keydown" && !event.repeat &&
-            (event.key === "Enter" || event.key === " ")) retryButton.click();
     }
 
     window.addEventListener("keydown", blockKeyboard, true);
     window.addEventListener("keyup", blockKeyboard, true);
 
-    function createFadeOverlay() {
-        if (!fadeOverlay) {
-            fadeOverlay = document.createElement("div");
-            fadeOverlay.id = "megaman-scene-transition";
-            fadeOverlay.setAttribute("aria-hidden", "true");
-            fadeOverlay.style.cssText = "position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:100000";
-            document.body.appendChild(fadeOverlay);
-        }
-        return fadeOverlay;
-    }
-
     function setFade(alpha) {
-        const overlay = createFadeOverlay();
         fadeAlpha = Math.max(0, Math.min(1, Number(alpha) || 0));
         const value = booting ? 1 : fadeAlpha;
-        overlay.style.opacity = String(value);
-        overlay.style.pointerEvents = value > 0 ? "auto" : "none";
+        fadeOverlay.style.opacity = String(value);
+        fadeOverlay.style.pointerEvents = value > 0 ? "auto" : "none";
         syncFrameInput();
         return !document.fullscreenElement || document.fullscreenElement.contains(overlay);
     }
@@ -205,81 +212,44 @@
         if (interactive) iframe.focus();
     }
 
-    function createLoadingCover() {
-        if (loadingCover) return;
-        const style = document.createElement("style");
-        style.textContent = `
-            @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-            #megaman-loading[hidden], #megaman-loading [hidden] { display:none }
-            #megaman-loading { position:fixed; inset:0; z-index:100001; display:grid; place-items:center;
-                background:#06090e; color:#fcfcfc; font:12px 'Press Start 2P', monospace; text-align:center }
-            #megaman-loading .mission { width:min(36rem, 84vw); display:grid; justify-items:center; gap:1.25rem }
-            #megaman-loading .percent { font-size:clamp(1.5rem, 5vw, 3rem); color:#3cbcfc }
-            #megaman-loading progress { appearance:none; width:100%; height:24px; border:3px solid #fcfcfc;
-                box-shadow:4px 4px #7c7c7c; background:#142336; color:#3cbcfc }
-            #megaman-loading progress::-webkit-progress-bar { background:#142336 }
-            #megaman-loading progress::-webkit-progress-value { background:#3cbcfc }
-            #megaman-loading progress::-moz-progress-bar { background:#3cbcfc }
-            #megaman-loading .message { margin:0; line-height:1.8 }
-            #megaman-loading button { font:inherit; color:#06090e; background:#3cbcfc; padding:0.9rem 1.15rem;
-                border:3px solid #fcfcfc; box-shadow:4px 4px #7c7c7c; cursor:pointer }
-            #megaman-loading button:focus-visible { outline:3px solid #f8b800; outline-offset:5px }
-        `;
-        document.head.appendChild(style);
-
-        loadingCover = document.createElement("div");
-        loadingCover.id = "megaman-loading";
-        loadingCover.innerHTML = `<div class="mission">
-            <span class="percent" aria-hidden="true" hidden></span>
-            <progress max="100" aria-label="Mission loading"></progress>
-            <p class="message" role="status">PREPARING YOUR NEXT MISSION...</p>
-            <button type="button" hidden>RETRY</button>
-        </div>`;
-        progressLabel = loadingCover.querySelector(".percent");
-        progressBar = loadingCover.querySelector("progress");
-        loadingMessage = loadingCover.querySelector(".message");
-        retryButton = loadingCover.querySelector("button");
-        retryButton.addEventListener("click", () => sendToUnity("RetryHtml"));
-        document.body.appendChild(loadingCover);
+    function syncLoadingFrame() {
+        const view = loadingCover.contentWindow;
+        if (typeof view?.setLoadingState !== "function") return;
+        const { visible, progress, message, canRetry } = loadingState;
+        view.setLoadingState(visible, progress, message, canRetry);
+        if (unityInstance || startupFailed) view.stopBootMusic();
     }
+
+    loadingCover.addEventListener("load", syncLoadingFrame);
 
     function setLoading(progress, message, canRetry) {
-        createLoadingCover();
+        loadingState = { visible: !!message, progress, message, canRetry };
         loadingCover.hidden = !message;
-        if (!message) {
-            booting = false;
-            setFade(fadeAlpha);
-            return;
-        }
-
-        const percent = Math.round(Math.max(0, Math.min(1, progress)) * 100);
-        progressLabel.hidden = false;
-        progressLabel.textContent = percent + "%";
-        progressBar.value = percent;
-        loadingMessage.textContent = message;
-        const focusRetry = canRetry && retryButton.hidden;
-        retryButton.hidden = !canRetry;
-        if (focusRetry) retryButton.focus({ preventScroll: true });
-        syncFrameInput();
+        syncLoadingFrame();
+        if (!message) booting = false;
+        setFade(fadeAlpha);
     }
 
-    function coverStartup() {
-        createLoadingCover();
-        setFade(0);
+    function whenLoadingReady() {
+        if (typeof loadingCover.contentWindow?.setLoadingState === "function") return Promise.resolve();
+        return new Promise(resolve => loadingCover.addEventListener("load", resolve, { once: true }));
     }
-
-    if (document.body) coverStartup();
-    else document.addEventListener("DOMContentLoaded", coverStartup, { once: true });
 
     window.MegaWebUI = {
         init(instance) {
             unityInstance = instance;
-            createFadeOverlay();
+            syncLoadingFrame();
+            focusUnity();
             sendToUnity("BrowserReady");
         },
         show,
         hide,
         setFade,
-        setLoading
+        setLoading,
+        whenLoadingReady,
+        failStartup() {
+            startupFailed = true;
+            setLoading(loadingState.progress, "UNABLE TO START UNITY", true);
+        }
     };
 })();

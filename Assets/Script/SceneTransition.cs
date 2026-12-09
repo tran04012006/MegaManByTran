@@ -16,10 +16,13 @@ public class SceneTransition : MonoBehaviour
     private RectTransform progressFill;
     private Text loadingMessage;
     private Text progressLabel;
+    private RawImage loadingRunner;
+    private float runnerStartTime;
+    private int runnerFrame;
     private float loadingProgress;
     private string loadingPhase;
 
-    private const string MissionMessage = "PREPARING YOUR NEXT MISSION...";
+    private const string LoadingMessage = "Loading";
     private const string InterfaceMessage = "PREPARING INTERFACE...";
     private const string RetryMessage = "INTERFACE FAILED TO LOAD";
 
@@ -81,8 +84,21 @@ public class SceneTransition : MonoBehaviour
         panel.anchorMax = new Vector2(0.88f, 0.68f);
         panel.offsetMin = panel.offsetMax = Vector2.zero;
 
+        Texture2D runnerAtlas = Resources.Load<Texture2D>("LoadingRunner");
+        if (runnerAtlas != null)
+        {
+            RectTransform runnerSlot = CreateRect(panel, "RunnerSlot", new Vector2(0.36f, 0.72f), new Vector2(0.64f, 1.2f));
+            RectTransform runner = CreateRect(runnerSlot, "Runner", Vector2.zero, Vector2.one);
+            loadingRunner = runner.gameObject.AddComponent<RawImage>();
+            loadingRunner.texture = runnerAtlas;
+            loadingRunner.raycastTarget = false;
+            AspectRatioFitter fit = runner.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = 32f / 28f;
+        }
+
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        progressLabel = CreateLabel(panel, font, "Progress", 0.55f, 1f, 58);
+        progressLabel = CreateLabel(panel, font, "Progress", 0.50f, 0.72f, 58);
         loadingMessage = CreateLabel(panel, font, "Message", 0f, 0.30f, 24);
 
         RectTransform bar = CreateRect(panel, "ProgressBar", new Vector2(0.16f, 0.36f), new Vector2(0.84f, 0.48f));
@@ -117,9 +133,32 @@ public class SceneTransition : MonoBehaviour
 
     public void ShowLoading()
     {
-        loadingPhase = MissionMessage;
+        loadingPhase = LoadingMessage;
+        runnerStartTime = Time.unscaledTime;
+        runnerFrame = -1;
         loadingPanel.SetActive(true);
+        UpdateRunner();
         SetProgress(0f);
+    }
+
+    private void Update() => UpdateRunner();
+
+    private void UpdateRunner()
+    {
+        if (loadingRunner == null || !loadingPanel.activeSelf || loadingPhase == RetryMessage)
+            return;
+
+        const int frameCount = 4;
+        const float frameRate = 10f;
+        int frame = Mathf.FloorToInt((Time.unscaledTime - runnerStartTime) * frameRate) % frameCount;
+        if (frame == runnerFrame)
+            return;
+
+        runnerFrame = frame;
+        // Uniform cells around the four run poses in the player's original sprite sheet.
+        Texture atlas = loadingRunner.texture;
+        loadingRunner.uvRect = new Rect((106f + 48f * frame) / atlas.width, 7f / atlas.height,
+            32f / atlas.width, 28f / atlas.height);
     }
 
     public void SetProgress(float progress)
@@ -149,6 +188,8 @@ public class SceneTransition : MonoBehaviour
     private void PublishLoading()
     {
         loadingMessage.text = loadingPhase;
+        if (loadingRunner != null)
+            loadingRunner.enabled = loadingPhase != RetryMessage;
 #if UNITY_WEBGL && !UNITY_EDITOR
         WebUI_SetLoading(loadingProgress, loadingPhase ?? "", loadingPhase == RetryMessage ? 1 : 0);
 #endif

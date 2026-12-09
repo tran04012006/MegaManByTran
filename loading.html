@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #050a10; color: #a8e4ff; font-family: system-ui, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 5vh, 56px); }
+  canvas { width: 128px; height: 144px; image-rendering: pixelated; }
+  .label { font-size: 28px; font-weight: 600; letter-spacing: 1px; }
+  .bar { display: flex; gap: 8px; width: min(1050px, 92vw); padding: 7px; background: #050a10; border: 3px solid #fff; }
+  .seg { flex: 1; height: 26px; background: #1a2c48; transition: background .15s; }
+  .seg.on { background: #3fbcff; }
+  .status { min-height: 1.3em; text-align: center; }
+  .retry { color: #a8e4ff; background: #1a2c48; border: 2px solid #fff; padding: .75em 1.5em; font: inherit; cursor: pointer; }
+  .retry:focus-visible { outline: 3px solid #3fbcff; outline-offset: 4px; }
+  .hint { position: fixed; bottom: 18px; font-size: 14px; color: #5f86a8; opacity: 0; transition: opacity .3s; }
+  .hint.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<canvas id="c" width="16" height="18"></canvas>
+<div class="label">LOADING...</div>
+<div class="bar" id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></div>
+<div class="status" id="status" role="status"></div>
+<button type="button" class="retry" id="retry" hidden>Retry</button>
+<div class="hint" id="hint">Nhấn bất kỳ đâu để bật nhạc</div>
+
+<audio id="bgm" src="Menu_2.mp3" loop preload="auto"></audio>
+
+<script>
+  // ---- Nhạc nền ----
+  // Trình duyệt chặn tự phát âm thanh, nên nếu bị chặn thì phát ở lần nhấn/phím đầu tiên.
+  const bgm = document.getElementById('bgm'), hint = document.getElementById('hint');
+  bgm.volume = 0.6;
+  let bootMusic = true;
+  const musicEvents = ['pointerdown', 'keydown', 'touchstart'];
+  function removeMusicListeners() {
+    musicEvents.forEach(e => window.removeEventListener(e, startMusic));
+  }
+  function startMusic() {
+    if (!bootMusic) return;
+    bgm.play().then(() => {
+      if (!bootMusic) bgm.pause();
+      hint.classList.remove('show');
+      removeMusicListeners();
+    }).catch(() => { if (bootMusic) hint.classList.add('show'); });
+  }
+  musicEvents.forEach(e => window.addEventListener(e, startMusic));
+  startMusic();
+  window.stopBootMusic = () => {
+    bootMusic = false;
+    bgm.pause();
+    hint.classList.remove('show');
+    removeMusicListeners();
+  };
+</script>
+
+<script>
+  // ---- Nhân vật pixel-art (thiết kế riêng), màu xanh dương, quay mặt sang phải ----
+  const PAL = { B: '#1e6fe8', L: '#4cc2ff', K: '#0b1b2b', W: '#ffffff', D: '#124aa8' };
+  const HEAD = [
+    "......LL........",
+    "......BB........",
+    "....BBBBBBBB....",
+    "...BLLLLLLLLB...",
+    "...BLKKKKKKWB...",
+    "...BLKKKKKKKB...",
+    "...BLLLLLLLLB...",
+    "....BBBBBBBB....",
+    "....BLLLLLLB....",
+    "..BBBLLWWLLBBB..",
+    "..BB.BLLLLB.BB..",
+    "......BBBBBB....",
+  ];
+  const LEGS = [
+    [ // bước 1: chân dạng ra
+      "....DD....DD....",
+      "...DD......DD...",
+      "..LLL.......LLL.",
+    ],
+    [ // bước 2: chân khép lại
+      ".....DD..DD.....",
+      "......DDDD......",
+      "......LLLL......",
+    ],
+  ];
+  const ctx = document.getElementById('c').getContext('2d');
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, 16, 18);
+    const rows = HEAD.concat(LEGS[frame]);
+    const bob = frame ? 0 : 1;               // nhún nhẹ khi chạy
+    rows.forEach((r, y) => {
+      for (let x = 0; x < 16; x++) {
+        const ch = r[x];
+        if (ch && ch !== '.') { ctx.fillStyle = PAL[ch]; ctx.fillRect(x, y + bob, 1, 1); }
+      }
+    });
+  }
+  draw();
+  let runner;
+  function setRunnerActive(active) {
+    if (active && runner === undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      runner = setInterval(() => { frame ^= 1; draw(); }, 140);
+    } else if (!active && runner !== undefined) {
+      clearInterval(runner);
+      runner = undefined;
+    }
+  }
+  setRunnerActive(true);
+
+  // ---- Thanh tải dạng ô ----
+  const SEGS = 12, bar = document.getElementById('bar');
+  for (let i = 0; i < SEGS; i++) { const s = document.createElement('div'); s.className = 'seg'; bar.appendChild(s); }
+  const segs = [...bar.children];
+  const status = document.getElementById('status');
+  const retry = document.getElementById('retry');
+  retry.addEventListener('click', () => parent.postMessage({type:'megaman-loading-retry'}, location.origin));
+  window.setLoadingState = (visible, progress, message, canRetry) => {
+    setRunnerActive(visible && !canRetry);
+    if (!visible) return;
+    const value = Math.round(Math.max(0, Math.min(1, progress)) * 100);
+    const n = Math.round(value / 100 * SEGS);
+    bar.setAttribute('aria-valuenow', String(value));
+    segs.forEach((s, i) => s.classList.toggle('on', i < n));
+    status.textContent = message === 'Loading' ? '' : message;
+    const focusRetry = canRetry && retry.hidden;
+    retry.hidden = !canRetry;
+    if (focusRetry) retry.focus({preventScroll:true});
+  };
+  window.setLoadingState(true, 0, 'Loading', false);
+</script>
+</body>
+</html>

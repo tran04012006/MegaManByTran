@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MEGA MAN - STAGE CLEAR</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
     /* =========================================================================
        CORE 8-BIT NES STYLES & CRT EFFECTS
@@ -386,7 +386,7 @@
               <rect x="4" y="8" width="8" height="4" fill="#f8d878"/>
               <rect x="9" y="8" width="2" height="2" fill="#000000"/>
               <rect x="2" y="6" width="2" height="4" fill="#3cbcfc"/>
-            </svg><span class="btn-label">LEVEL SELECT</span></button><button type="button" class="menu-btn" data-action="Replay"><svg class="menu-cursor" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            </svg><span class="btn-label">NEXT</span></button><button type="button" class="menu-btn" data-action="Replay"><svg class="menu-cursor" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="4" y="2" width="8" height="2" fill="#3cbcfc"/>
               <rect x="2" y="4" width="12" height="6" fill="#0070ec"/>
               <rect x="6" y="3" width="4" height="3" fill="#a4e4fc"/>
@@ -817,10 +817,10 @@ const state = {paletteKey:'A', tick:0, heroTeleportState:'idle', teleportProgres
 const buttons = [...document.querySelectorAll('.menu-btn')];
 const status = document.getElementById('menu-status');
 let connected = false, busy = false, selected = buttons[0];
-let renderAcknowledged = false;
-async function acknowledgeFirstRender() {
-  if (renderAcknowledged) return;
-  renderAcknowledged = true;
+let preparingFirstFrame = false;
+async function notifyFirstFrame() {
+  if (preparingFirstFrame) return;
+  preparingFirstFrame = true;
 
   if (document.readyState !== 'complete') {
     await new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
@@ -874,9 +874,11 @@ window.addEventListener('message', e=>{
   document.getElementById('high-score-value').textContent = e.data.highScore == null ? '—' : String(e.data.highScore);
 
   status.textContent = e.data.message || '';
-  select(enabled().includes(selected) ? selected : enabled()[0], renderAcknowledged);
-  acknowledgeFirstRender();
+  select(enabled().includes(selected) ? selected : enabled()[0], preparingFirstFrame);
+  notifyFirstFrame();
 });
 if (window.parent!==window && location.origin!=='null') parent.postMessage({type:'megaman-result-ready', scene:'checkpoint'},location.origin);
 requestAnimationFrame(renderLoop);
-</script></body></html>
+</script><audio id="menu-music" src="../Menu_2.mp3" loop preload="none"></audio>
+<script src="menu-audio.js"></script>
+</body></html>

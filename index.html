@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mega Man</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #unity-container { display: grid; place-items: center; height: 100%; }
+    #unity-canvas { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+    #megaman-overlay { position: fixed; inset: 0; z-index: 100000; pointer-events: none; }
+    #megaman-scene-transition { position: absolute; inset: 0; background: #000; opacity: 1; }
+    #megaman-loading { position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+      background: #050a10; pointer-events: auto; }
+    #megaman-loading[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="megaman-overlay">
+    <div id="megaman-scene-transition" aria-hidden="true"></div>
+    <iframe id="megaman-loading" src="loading.html" title="Loading"></iframe>
+  </div>
+  <div id="unity-container">
+    <canvas id="unity-canvas" width="960" height="540" tabindex="-1" aria-label="Mega Man"></canvas>
+  </div>
+  <script src="mega-ui-host.js"></script>
+  <script>
+    async function startGame() {
+      const host = window.MegaWebUI;
+      await host.whenLoadingReady();
+      const loader = document.createElement("script");
+      loader.src = "Build/MegaMan.loader.js";
+      loader.onerror = () => host.failStartup();
+      loader.onload = async () => {
+        try {
+          const unity = await createUnityInstance(document.getElementById("unity-canvas"), {
+            dataUrl: "Build/MegaMan.data",
+            frameworkUrl: "Build/MegaMan.framework.js",
+            codeUrl: "Build/MegaMan.wasm",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "Tran Studio",
+            productName: "MegaMan",
+            showBanner: (message, type) => console[type === "error" ? "error" : "warn"](message)
+          }, progress => host.setLoading(progress, "Loading", false));
+          window.unityInstance = unity;
+          host.init(unity);
+        } catch (error) {
+          console.error(error);
+          host.failStartup();
+        }
+      };
+      document.head.appendChild(loader);
+    }
+    startGame();
+  </script>
+</body>
+</html>

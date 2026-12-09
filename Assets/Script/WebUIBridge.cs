@@ -17,12 +17,7 @@ public class WebUIBridge : MonoBehaviour
             yield return null;
 
         while (waitingForHtml || htmlFailed)
-        {
-            if (waitingForHtml && Time.realtimeSinceStartup >= htmlDeadline)
-                HtmlFailed();
-
             yield return null;
-        }
 #else
         yield break;
 #endif
@@ -42,7 +37,6 @@ public class WebUIBridge : MonoBehaviour
     private bool htmlVisible;
     private bool waitingForHtml;
     private bool htmlFailed;
-    private float htmlDeadline;
     private bool previousKeyboardCapture;
 
     [Serializable]
@@ -184,7 +178,6 @@ public class WebUIBridge : MonoBehaviour
         {
             waitingForHtml = true;
             htmlFailed = false;
-            htmlDeadline = Time.realtimeSinceStartup + 9f;
             SceneTransition.Instance?.ShowInterfaceLoading(false);
         }
         WebUI_Show(JsonUtility.ToJson(state));
