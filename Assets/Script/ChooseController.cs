@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Read the cursor's UI hit after CursorManager updates it in LateUpdate.
+[DefaultExecutionOrder(10)]
 public class ChooseController : MonoBehaviour
 {
     [Header("Selection Animation")]
@@ -9,6 +11,9 @@ public class ChooseController : MonoBehaviour
 
     [SerializeField, Min(0f)]
     private float selectionDuration = 1f;
+
+    [Header("Choose Frame")]
+    [SerializeField] private GameObject chooseFrame;
 
     [System.Serializable]
     private struct LevelEntry
@@ -30,6 +35,7 @@ public class ChooseController : MonoBehaviour
 
     private Coroutine messageCoroutine;
     private bool isLoading;
+    private RectTransform chooseFrameRect;
 
     private void Start()
     {
@@ -39,7 +45,74 @@ public class ChooseController : MonoBehaviour
             comingSoonText.gameObject.SetActive(false);
         }
 
+        if (chooseFrame != null)
+        {
+            chooseFrameRect = chooseFrame.GetComponent<RectTransform>();
+            foreach (Graphic graphic in chooseFrame.GetComponentsInChildren<Graphic>(true))
+                graphic.raycastTarget = false;
+
+            chooseFrame.SetActive(false);
+        }
+
         RefreshLevelButtons();
+    }
+
+    private void LateUpdate()
+    {
+        if (chooseFrameRect == null)
+            return;
+
+        if (SceneLoader.IsLoading)
+        {
+            chooseFrame.SetActive(false);
+            return;
+        }
+
+        if (isLoading)
+            return;
+
+        CursorManager cursor = CursorManager.Instance;
+        if (cursor != null &&
+            cursor.HoveredSelectable is Button hoveredButton && hoveredButton.transform is RectTransform target)
+        {
+            foreach (LevelEntry entry in levelEntries)
+            {
+                if (entry.button == hoveredButton)
+                {
+                    ShowChooseFrame(target);
+                    return;
+                }
+            }
+        }
+
+        chooseFrame.SetActive(false);
+    }
+
+    private void ShowChooseFrame(RectTransform target)
+    {
+        if (chooseFrameRect == null)
+            return;
+
+        if (chooseFrameRect.parent != target)
+        {
+            chooseFrameRect.SetParent(target, false);
+            chooseFrameRect.anchorMin = Vector2.zero;
+            chooseFrameRect.anchorMax = Vector2.one;
+            chooseFrameRect.pivot = new Vector2(0.5f, 0.5f);
+            chooseFrameRect.anchoredPosition3D = Vector3.zero;
+            chooseFrameRect.sizeDelta = Vector2.zero;
+            chooseFrameRect.localScale = Vector3.one;
+            chooseFrameRect.localRotation = Quaternion.identity;
+            chooseFrameRect.SetAsLastSibling();
+        }
+
+        chooseFrame.SetActive(true);
+    }
+
+    private void OnDisable()
+    {
+        if (chooseFrame != null)
+            chooseFrame.SetActive(false);
     }
 
     public void RefreshLevelButtons()
@@ -150,6 +223,9 @@ public class ChooseController : MonoBehaviour
         }
 
         isLoading = true;
+        if (buttonPos != null && buttonPos.transform is RectTransform target)
+            ShowChooseFrame(target);
+
         StartCoroutine(LoadLevel(levelIndex, buttonPos));
     }
 

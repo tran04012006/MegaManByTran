@@ -77,8 +77,10 @@ MonoBehaviour:
   mouseHover: {fileID: 8331627198442755135, guid: 6c9041613194d7742b929c2034c5716a, type: 3}
   mouseClick: {fileID: 8331627198442755135, guid: 6c9041613194d7742b929c2034c5716a, type: 3}
   mouseLoading: {fileID: 3332806930647864469, guid: 39d30725931f4574ba407c7a5805c910, type: 3}
+  mouseBlock: {fileID: 6038923179861114151, guid: 4e62652341a539b40a767671c987ed12, type: 3}
   cursorSize: 32
   defaultHotspot: {x: 0, y: 1}
   hoverHotspot: {x: 0.5, y: 1}
   clickHotspot: {x: 0.5, y: 0.5}
   loadingHotspot: {x: 0.5, y: 0.5}
+  blockHotspot: {x: 0.5, y: 0.5}

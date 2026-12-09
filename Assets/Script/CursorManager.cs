@@ -13,6 +13,8 @@ public class CursorManager : MonoBehaviour
         private set;
     }
 
+    internal Selectable HoveredSelectable { get; private set; }
+
     [Header("Mouse Prefabs")]
     [SerializeField] private GameObject mouseDefault;
     [SerializeField] private GameObject mouseHover;
@@ -210,41 +212,24 @@ public class CursorManager : MonoBehaviour
         SetCursorVisibility(true);
     }
 
-    private void UpdateCursorState(
-        Vector2 position,
-        bool leftButtonPressed)
+    private void UpdateCursorState(Vector2 position, bool leftButtonPressed)
     {
-        // Highest priority: scene loading
         if (SceneLoader.IsLoading)
         {
+            HoveredSelectable = null;
             SetCursor(CursorState.Loading);
             return;
         }
 
-        Selectable selectable =
-            GetHoveredSelectable(position);
-
-        // Disabled button: show blocked cursor
-        if (selectable != null &&
-            !selectable.IsInteractable())
-        {
+        HoveredSelectable = GetHoveredSelectable(position);
+        if (HoveredSelectable != null && !HoveredSelectable.IsInteractable())
             SetCursor(CursorState.Block);
-            return;
-        }
-
-        if (leftButtonPressed)
-        {
+        else if (leftButtonPressed)
             SetCursor(CursorState.Click);
-            return;
-        }
-
-        if (selectable != null)
-        {
+        else if (HoveredSelectable != null)
             SetCursor(CursorState.Hover);
-            return;
-        }
-
-        SetCursor(CursorState.Default);
+        else
+            SetCursor(CursorState.Default);
     }
 
     private Selectable GetHoveredSelectable(
@@ -346,6 +331,9 @@ public class CursorManager : MonoBehaviour
     private void SetCursorVisibility(
         bool softwareVisible)
     {
+        if (!softwareVisible)
+            HoveredSelectable = null;
+
         if (cursorImage != null)
             cursorImage.enabled = softwareVisible;
 
