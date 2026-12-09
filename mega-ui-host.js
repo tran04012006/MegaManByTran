@@ -12,6 +12,13 @@
     let state;
     let iframe;
     let loadingCover;
+    let progressLabel;
+    let progressBar;
+    let loadingMessage;
+    let retryButton;
+    let booting = true;
+    let fadeAlpha = 0;
+    let frameListening = false;
     let frameReady = false;
     let readyTimeout;
     let canvasInput;
@@ -53,7 +60,7 @@
     }
 
     function sendState() {
-        if (!frameReady || !iframe?.contentWindow || !state) return;
+        if (!frameListening || !iframe?.contentWindow || !state) return;
 
         const message = state.message || "";
         const payload = state.screen === "main-menu"
@@ -71,12 +78,11 @@
 
     function hide() {
         clearTimeout(readyTimeout);
-        loadingCover?.remove();
-        loadingCover = null;
         iframe?.remove();
         iframe = null;
         state = null;
         frameReady = false;
+        frameListening = false;
         restoreUnityInput();
     }
 
@@ -97,10 +103,7 @@
 
         if (iframe && state?.screen === nextState.screen) {
             state = nextState;
-            if (frameReady) {
-                sendToUnity("HtmlReady");
-                sendState();
-            }
+            sendState();
             return;
         }
 
@@ -111,16 +114,10 @@
         }
         disableUnityInput();
 
-        loadingCover = document.createElement("div");
-        loadingCover.setAttribute("role", "status");
-        loadingCover.style.cssText = "position:fixed;inset:0;display:grid;place-items:center;z-index:99998;background:#06090e;color:#fff;font:1rem monospace";
-        loadingCover.textContent = "Loading…";
-        document.body.appendChild(loadingCover);
-
         iframe = document.createElement("iframe");
         iframe.id = "megaman-web-ui";
         iframe.title = "Mega Man " + state.screen;
-        iframe.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;visibility:hidden;background:#06090e";
+        iframe.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;visibility:hidden;pointer-events:none;background:#06090e";
         iframe.src = screen.page;
         document.body.appendChild(iframe);
 
@@ -145,16 +142,14 @@
 
         const protocol = isMain ? "megaman-menu-" : "megaman-result-";
         if (data.type === protocol + "ready") {
-            clearTimeout(readyTimeout);
-            if (!frameReady) {
-                frameReady = true;
-                sendToUnity("HtmlReady");
-                iframe.style.visibility = "visible";
-                iframe.focus();
-                loadingCover?.remove();
-                loadingCover = null;
-            }
+            frameListening = true;
+            iframe.style.visibility = "visible";
             sendState();
+        } else if (data.type === "megaman-ui-rendered" && frameListening && !frameReady) {
+            clearTimeout(readyTimeout);
+            frameReady = true;
+            sendToUnity("HtmlReady");
+            syncFrameInput();
         } else if (frameReady && data.type === protocol + "action" && screens.get(state.screen).actions.includes(data.action)) {
             if (isFading()) {
                 sendState();
@@ -165,14 +160,16 @@
     });
 
     function isFading() {
-        return Number(fadeOverlay?.style.opacity) > 0;
+        return booting || fadeAlpha > 0 || loadingCover?.hidden === false;
     }
 
     function blockKeyboard(event) {
-        if (!loadingCover && !isFading()) return;
+        if (!isFading()) return;
 
         event.preventDefault();
         event.stopImmediatePropagation();
+        if (event.target === retryButton && event.type === "keydown" && !event.repeat &&
+            (event.key === "Enter" || event.key === " ")) retryButton.click();
     }
 
     window.addEventListener("keydown", blockKeyboard, true);
@@ -191,11 +188,88 @@
 
     function setFade(alpha) {
         const overlay = createFadeOverlay();
-        const value = Math.max(0, Math.min(1, Number(alpha) || 0));
+        fadeAlpha = Math.max(0, Math.min(1, Number(alpha) || 0));
+        const value = booting ? 1 : fadeAlpha;
         overlay.style.opacity = String(value);
         overlay.style.pointerEvents = value > 0 ? "auto" : "none";
+        syncFrameInput();
         return !document.fullscreenElement || document.fullscreenElement.contains(overlay);
     }
+
+    function syncFrameInput() {
+        if (!frameReady) return;
+        const interactive = !isFading();
+        const pointerEvents = interactive ? "auto" : "none";
+        if (iframe.style.pointerEvents === pointerEvents) return;
+        iframe.style.pointerEvents = pointerEvents;
+        if (interactive) iframe.focus();
+    }
+
+    function createLoadingCover() {
+        if (loadingCover) return;
+        const style = document.createElement("style");
+        style.textContent = `
+            @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+            #megaman-loading[hidden], #megaman-loading [hidden] { display:none }
+            #megaman-loading { position:fixed; inset:0; z-index:100001; display:grid; place-items:center;
+                background:#06090e; color:#fcfcfc; font:12px 'Press Start 2P', monospace; text-align:center }
+            #megaman-loading .mission { width:min(36rem, 84vw); display:grid; justify-items:center; gap:1.25rem }
+            #megaman-loading .percent { font-size:clamp(1.5rem, 5vw, 3rem); color:#3cbcfc }
+            #megaman-loading progress { appearance:none; width:100%; height:24px; border:3px solid #fcfcfc;
+                box-shadow:4px 4px #7c7c7c; background:#142336; color:#3cbcfc }
+            #megaman-loading progress::-webkit-progress-bar { background:#142336 }
+            #megaman-loading progress::-webkit-progress-value { background:#3cbcfc }
+            #megaman-loading progress::-moz-progress-bar { background:#3cbcfc }
+            #megaman-loading .message { margin:0; line-height:1.8 }
+            #megaman-loading button { font:inherit; color:#06090e; background:#3cbcfc; padding:0.9rem 1.15rem;
+                border:3px solid #fcfcfc; box-shadow:4px 4px #7c7c7c; cursor:pointer }
+            #megaman-loading button:focus-visible { outline:3px solid #f8b800; outline-offset:5px }
+        `;
+        document.head.appendChild(style);
+
+        loadingCover = document.createElement("div");
+        loadingCover.id = "megaman-loading";
+        loadingCover.innerHTML = `<div class="mission">
+            <span class="percent" aria-hidden="true" hidden></span>
+            <progress max="100" aria-label="Mission loading"></progress>
+            <p class="message" role="status">PREPARING YOUR NEXT MISSION...</p>
+            <button type="button" hidden>RETRY</button>
+        </div>`;
+        progressLabel = loadingCover.querySelector(".percent");
+        progressBar = loadingCover.querySelector("progress");
+        loadingMessage = loadingCover.querySelector(".message");
+        retryButton = loadingCover.querySelector("button");
+        retryButton.addEventListener("click", () => sendToUnity("RetryHtml"));
+        document.body.appendChild(loadingCover);
+    }
+
+    function setLoading(progress, message, canRetry) {
+        createLoadingCover();
+        loadingCover.hidden = !message;
+        if (!message) {
+            booting = false;
+            setFade(fadeAlpha);
+            return;
+        }
+
+        const percent = Math.round(Math.max(0, Math.min(1, progress)) * 100);
+        progressLabel.hidden = false;
+        progressLabel.textContent = percent + "%";
+        progressBar.value = percent;
+        loadingMessage.textContent = message;
+        const focusRetry = canRetry && retryButton.hidden;
+        retryButton.hidden = !canRetry;
+        if (focusRetry) retryButton.focus({ preventScroll: true });
+        syncFrameInput();
+    }
+
+    function coverStartup() {
+        createLoadingCover();
+        setFade(0);
+    }
+
+    if (document.body) coverStartup();
+    else document.addEventListener("DOMContentLoaded", coverStartup, { once: true });
 
     window.MegaWebUI = {
         init(instance) {
@@ -205,6 +279,7 @@
         },
         show,
         hide,
-        setFade
+        setFade,
+        setLoading
     };
 })();

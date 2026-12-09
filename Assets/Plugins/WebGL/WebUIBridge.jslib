@@ -1,4 +1,14 @@
 mergeInto(LibraryManager.library, {
+    WebUI_HasHost: function () {
+        return window.MegaWebUI ? 1 : 0;
+    },
+
+    WebUI_SetLoading: function (progress, messagePtr, canRetry) {
+        if (window.MegaWebUI && typeof window.MegaWebUI.setLoading === "function") {
+            window.MegaWebUI.setLoading(progress, UTF8ToString(messagePtr), canRetry !== 0);
+        }
+    },
+
     WebUI_Show: function (jsonPtr) {
         if (window.MegaWebUI) {
             window.MegaWebUI.show(UTF8ToString(jsonPtr));

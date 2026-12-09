@@ -159,20 +159,6 @@ private bool pendingShot;
 
     private void Update()
     {
-#if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.F8))
-        {
-            Debug.Log(
-                $"State: {currentState?.GetType().Name}\n" +
-                $"Animator Status: {anim.GetInteger("Status")}\n" +
-                $"isClimb: {isClimb}\n" +
-                $"canClimb: {canClimb}\n" +
-                $"isGround: {isGround}\n" +
-                $"moveY: {moveY}\n" +
-                $"BodyType: {rb.bodyType}\n" +
-                $"Nearby Ladders: {nearbyLadders.Count}", this);
-        }
-#endif
         if (PauseManager.IsGameplaySuspended || PauseManager.IsHitStopped || dead || tentawalGrabber != null ||
             GameManager.Instance?.IsLevelEnding == true || KeyboardNavigation.LastUIInputFrame == Time.frameCount ||
             Input.GetKeyDown(KeyCode.Escape))
@@ -231,18 +217,6 @@ private bool pendingShot;
         */
         UpdateJumpAssistance();
         currentState.Update();
-        
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            Debug.Log("nhan w!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-            Debug.Log(
-                "------------------------------------" +
-                $"[LADDER W] state={currentState}, moveY={moveY}, " +
-                $"canClimb={canClimb}, ladders={nearbyLadders.Count}, " +
-                $"tops={nearbyLadderTops.Count}, ground={isGround}, " +
-                $"isClimb={isClimb}, dead={dead}", this);
-            Debug.Log("---------------------------------");
-        }
     }
     public void PrepareShot()
 {

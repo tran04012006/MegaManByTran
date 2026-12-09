@@ -23,8 +23,6 @@ public class JetpackIceController : EnemyControllerNew
     {
         base.Update();
         Direction();
-        Debug.Log("oldPos: !!!!!!!!!!!!!!!!!!!!!! " + oldPos);
-        Debug.Log("transform.position.x - oldPos.x: !!!!!!!!!!! " + (transform.position.x - oldPos.x));
         Patrol();
 
         if (_enemyTrigger.Trigger() == true)

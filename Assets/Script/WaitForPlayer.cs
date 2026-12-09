@@ -52,7 +52,6 @@ public class WaitForPlayer : MonoBehaviour
             }
             else 
             {
-                Debug.Log("tro ve idle");
                 anim.SetInteger("Status", 0);
                 _boxCollider2D.offset = new Vector2(0, 0.1f);
             }

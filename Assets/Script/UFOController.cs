@@ -58,7 +58,6 @@ public class UFOController : MonoBehaviour
             case UFOstate.Fly:
                 //bay len dau
                 anim.SetInteger("Status", (int)currentState);
-                Debug.Log("UFO bay len");
                 if (isUp == false)
                 {
                     gameObject.transform.position = Vector2.MoveTowards(transform.position,

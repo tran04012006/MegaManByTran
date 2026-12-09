@@ -83,7 +83,8 @@ public class TypewriterText : MonoBehaviour
 
    private IEnumerator Dialogue()
 {
-    dialogue.enabled = true;
+    if (dialogue != null)
+        dialogue.enabled = true;
 
     yield return null;
 

@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MEGA MAN - GAME OVER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
+<style>
+    /* =========================================================================
+       CORE 8-BIT NES STYLES & CRT EFFECTS
+       ========================================================================= */
+    :root {
+      --bg-void: #06090e;
+      --nes-border-light: #fcfcfc;
+      --nes-border-mid: #7c7c7c;
+      --nes-border-dark: #000000;
+      --accent-primary: #3cbcfc;
+      --accent-toxic: #80d010;
+      --accent-hazard: #f8b800;
+      --accent-danger: #e40058;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-void);
+      font-family: 'Press Start 2P', monospace;
+      color: #fcfcfc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main 4:3 / Responsive Arcade & TV Frame */
+    #tv-bezel {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #111622 0%, #040609 100%);
+    }
+
+    #game-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1024px;
+      max-height: 768px;
+      aspect-ratio: 4 / 3;
+      background-color: #000000;
+      border: 4px solid #262e3d;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(60, 188, 252, 0.15);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), filter 0.3s ease;
+    }
+
+    /* Keep crisp nearest-neighbor pixel rendering on the NES canvas */
+    canvas#nes-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Subtle CRT Scanlines Overlay */
+    #crt-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.34) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 4px, 6px 100%;
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+
+    #crt-scanlines.hidden-crt {
+      opacity: 0;
+    }
+
+    /* Vignette curve effect */
+    #crt-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 21;
+      box-shadow: inset 0 0 65px rgba(0, 0, 0, 0.75);
+    }
+
+    /* =========================================================================
+       UI OVERLAY LAYER (TITLE, HUD, 3 MENU BUTTONS)
+       ========================================================================= */
+    #ui-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(12px, 3vh, 28px) clamp(12px, 3vw, 28px);
+      pointer-events: none;
+    }
+
+    /* Top Bar: Quick Audio & Palette Controls */
+    .top-utility-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: auto;
+      gap: 8px;
+    }
+
+    .nes-chip-btn {
+      background: #0c121e;
+      color: #fcfcfc;
+      border: 2px solid #fcfcfc;
+      box-shadow: 3px 3px 0 #000000;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8px, 1.3vw, 11px);
+      padding: 7px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .nes-chip-btn:hover {
+      background: #1d2b44;
+      border-color: var(--accent-toxic);
+      color: var(--accent-toxic);
+    }
+
+    .nes-chip-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    /* =========================================================================
+       8-BIT METALLIC TITLE LOGO ("REACTOR MAN")
+       ========================================================================= */
+    .title-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: clamp(2px, 1vh, 10px);
+      animation: titleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .hazard-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 2px solid var(--accent-hazard);
+      padding: 5px 12px;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .hazard-badge-text {
+      font-size: clamp(8px, 1.4vw, 12px);
+      color: var(--accent-hazard);
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .main-logo-wrap {
+      position: relative;
+      padding: clamp(8px, 1.5vh, 14px) clamp(14px, 2.5vw, 26px);
+      background: linear-gradient(180deg, #1b2436 0%, #0b0f17 100%);
+      border: 4px solid #fcfcfc;
+      box-shadow:
+        inset 0 0 0 3px #3cbcfc,
+        0 6px 0 #000000,
+        0 0 25px rgba(128, 208, 16, 0.25);
+    }
+
+    /* Corner rivets on the metallic logo plaque */
+    .rivet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #bcbcbc;
+      box-shadow: 1px 1px 0 #000;
+    }
+    .rivet.tl { top: 5px; left: 5px; }
+    .rivet.tr { top: 5px; right: 5px; }
+    .rivet.bl { bottom: 5px; left: 5px; }
+    .rivet.br { bottom: 5px; right: 5px; }
+
+    .logo-title {
+      font-size: clamp(20px, 4.4vw, 44px);
+      line-height: 1.2;
+      letter-spacing: 2px;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #a4e4fc 38%,
+        #3cbcfc 52%,
+        #0070ec 85%,
+        #004088 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(3px 3px 0px #000000) drop-shadow(-1px -1px 0px #000000);
+    }
+
+    .logo-subtitle {
+      margin-top: 8px;
+      font-size: clamp(9px, 1.5vw, 13px);
+      color: var(--accent-toxic);
+      text-shadow: 2px 2px 0 #000000;
+      animation: blinkSubtitle 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes blinkSubtitle {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.35; }
+    }
+
+    /* =========================================================================
+       3 MAIN MENU BUTTONS (START GAME, SETTING, EXIT)
+       ========================================================================= */
+    .menu-box {
+      pointer-events: auto;
+      background: rgba(6, 10, 18, 0.88);
+      border: 4px solid #fcfcfc;
+      box-shadow:
+        inset 0 0 0 3px #0058f8,
+        6px 6px 0 #000000;
+      padding: clamp(14px, 2.2vh, 22px) clamp(18px, 3.5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.8vh, 16px);
+      min-width: clamp(240px, 42vw, 340px);
+      margin-bottom: clamp(18px, 5vh, 46px);
+    }
+
+    .menu-btn {
+      position: relative;
+      background: transparent;
+      border: 2px solid transparent;
+      color: #bcbcbc;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(12px, 2.1vw, 18px);
+      text-align: left;
+      padding: 10px 12px 10px 34px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: color 0.1s ease, transform 0.08s ease;
+      text-shadow: 2px 2px 0 #000000;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.active {
+      color: #fcfcfc;
+      background: rgba(60, 188, 252, 0.16);
+      border-color: #3cbcfc;
+    }
+
+    .menu-btn.active .btn-label {
+      color: #f8d878;
+    }
+
+    .menu-btn:active {
+      transform: translate(2px, 2px);
+    }
+
+    /* 8-Bit Animated Cursor Sprite beside active button */
+    .menu-cursor {
+      position: absolute;
+      left: 8px;
+      width: 18px;
+      height: 18px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.08s ease;
+      animation: cursorBounce 0.45s steps(2, end) infinite;
+    }
+
+    .menu-btn.active .menu-cursor,
+    .menu-btn:hover .menu-cursor {
+      opacity: 1;
+    }
+
+    @keyframes cursorBounce {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(3px); }
+      100% { transform: translateX(0px); }
+    }
+
+    .footer-credits {
+      font-size: clamp(8px, 1.2vw, 10px);
+      color: #fcfcfc;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 5px 10px;
+      border: 2px solid #384458;
+      text-shadow: 2px 2px 0 #000;
+      text-align: center;
+    }
+
+    
+    #game-viewport { width: min(100vw, 133.333vh, 1024px); height: auto; aspect-ratio: 4 / 3; max-height: 100vh; }
+    #ui-layer { justify-content: space-between; padding: clamp(8px, 2vh, 22px); }
+    .title-container { margin-top: 1vh; }
+    .menu-box { margin: 0; padding: clamp(8px, 1.5vh, 20px) clamp(10px, 3vw, 32px); gap: clamp(3px, 1vh, 12px); min-width: min(82%, 340px); }
+    .menu-btn { font-size: clamp(10px, 2vw, 18px); padding: clamp(7px, 1.4vh, 12px) 12px clamp(7px, 1.4vh, 12px) 34px; }
+    .menu-btn:disabled { opacity: .42; cursor: not-allowed; color: #bcbcbc; background: transparent; border-color: transparent; }
+    .menu-btn:focus-visible { outline: 2px solid #f8d878; outline-offset: 2px; }
+    .menu-btn[hidden] { display: none; }
+    #menu-status { font-size: clamp(8px, 1.2vw, 10px); color: #f8d878; line-height: 1.6; min-height: 1.6em; text-align: center; }
+    .footer-credits { line-height: 1.6; }
+    @media(max-height: 430px) { .hazard-badge-row, .logo-subtitle {display:none} .logo-title {font-size: 20px;} .menu-box {gap: 2px; padding: 5px 12px;} .menu-btn {padding-top: 5px; padding-bottom: 5px; font-size: 10px;} }
+    @media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    .title-container { animation: none; }
+    .logo-title { font-size: clamp(19px, 4vw, 39px); }
+    .hazard-badge-row { border-color: #e40058; }
+    .hazard-badge-text, .logo-subtitle { color: #ff668c; }
+    .result-stats { width: min(90%, 410px); padding: clamp(8px,1.5vh,16px); background: rgba(6,10,18,.94); border: 3px solid #fcfcfc; box-shadow: inset 0 0 0 2px #0058f8, 4px 4px 0 #000; display: grid; gap: clamp(5px,1.3vh,13px); }
+    .stat-row { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:clamp(8px,1.5vw,13px); line-height:1.5; }
+    .stat-row strong { color:#f8d878; text-align:right; overflow-wrap:anywhere; }
+    .result-note { color:#bcbcbc; font-size:clamp(8px,1.4vw,11px); text-align:center; line-height:1.6; background:rgba(6,10,18,.88); padding:8px; }
+    .menu-box { min-width: min(90%, 410px); }
+    #ui-layer { gap: 7px; }
+    @media(max-height: 430px) { .result-stats {gap:3px;padding:6px 9px} .result-note {padding:4px} .footer-credits {font-size:7px} }
+
+    /* Victory composition: separate artwork from the score and menu. */
+    #ui-layer { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; gap:clamp(6px,1.5vh,16px); align-items:center; }
+    .title-container { grid-column:1/-1; margin:0; }
+    .victory-art { min-width:0; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:8px; }
+    .victory-art canvas { width:100%; height:auto; aspect-ratio: 112/88; max-height:100%; object-fit:contain; image-rendering:pixelated; border:3px solid #fcfcfc; background:#060c1a; box-shadow:4px 4px #000,0 0 0 2px #0058f8; }
+    .victory-label { color:#ff668c; text-align:center; font-size:clamp(7px,1.3vw,13px); line-height:1.6; text-shadow:2px 2px #000; }
+    .result-side { display:flex; flex-direction:column; gap:clamp(5px,1.5vh,15px); min-width:0; }
+    .result-stats,.menu-box { width:100%; min-width:0; }
+    .menu-btn { font-size:clamp(8px,1.6vw,16px); }
+    .footer-credits {grid-column:1/-1; justify-self:center;}
+    @media(max-width:520px) and (min-height:500px) { #game-viewport {width:100vw;height:100dvh;aspect-ratio:auto;max-height:none;} #ui-layer {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;} .victory-art {min-height:0;align-items:center;overflow:hidden;} .victory-art canvas {width:auto;max-width:100%;max-height:calc(100% - 28px);min-height:0;} .result-side {width:min(100%,360px);justify-self:center;} }
+    @media(max-height:430px) { .victory-label {font-size:7px;} .result-side {gap:4px;} .result-stats {padding:5px;} #menu-status {min-height:0;} }
+</style></head><body>
+<div id="tv-bezel"><div id="game-viewport">
+<canvas id="nes-canvas" width="256" height="224" aria-hidden="true"></canvas>
+<div id="ui-layer">
+<div class="title-container"><div class="hazard-badge-row"><span class="hazard-badge-text">MISSION FAILED</span></div><div class="main-logo-wrap"><span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span><h1 class="logo-title">GAME OVER</h1></div><div class="logo-subtitle">DON’T GIVE UP, MEGA MAN!</div></div>
+<figure class="victory-art"><canvas id="victory-canvas" width="448" height="352" role="img" aria-label="Close-up of a green armored enemy laughing mockingly after victory"></canvas><figcaption class="victory-label">MEGA MAN DEFEATED!</figcaption></figure><div class="result-side"><section class="result-stats" aria-label="Mission result"><div class="stat-row"><span>ENEMY</span><strong style="color:#ff668c">TAUNT</strong></div><p class="result-note" style="color:#f8d878">“HA HA HA! IS THAT ALL YOU’VE GOT, MEGA MAN?<br><br>COME BACK AND FIGHT ME AGAIN... IF YOU DARE!”</p></section><nav class="menu-box" aria-label="GAME OVER"><button type="button" class="menu-btn active" data-action="ReplayButoon"><svg class="menu-cursor" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="4" y="2" width="8" height="2" fill="#3cbcfc"/>
+              <rect x="2" y="4" width="12" height="6" fill="#0070ec"/>
+              <rect x="6" y="3" width="4" height="3" fill="#a4e4fc"/>
+              <rect x="4" y="8" width="8" height="4" fill="#f8d878"/>
+              <rect x="9" y="8" width="2" height="2" fill="#000000"/>
+              <rect x="2" y="6" width="2" height="4" fill="#3cbcfc"/>
+            </svg><span class="btn-label">REPLAY</span></button><button type="button" class="menu-btn" data-action="Menu"><svg class="menu-cursor" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="4" y="2" width="8" height="2" fill="#3cbcfc"/>
+              <rect x="2" y="4" width="12" height="6" fill="#0070ec"/>
+              <rect x="6" y="3" width="4" height="3" fill="#a4e4fc"/>
+              <rect x="4" y="8" width="8" height="4" fill="#f8d878"/>
+              <rect x="9" y="8" width="2" height="2" fill="#000000"/>
+              <rect x="2" y="6" width="2" height="4" fill="#3cbcfc"/>
+            </svg><span class="btn-label">MAIN MENU</span></button><div id="menu-status" role="status" aria-live="polite"></div></nav></div>
+<div class="footer-credits">↑ ↓ / W S / TAB: SELECT<br>ENTER / SPACE: CONFIRM</div>
+</div><div id="crt-scanlines"></div><div id="crt-vignette"></div></div></div>
+<script>
+const state = {paletteKey:'A', tick:0, heroTeleportState:'idle', teleportProgress:0};
+    const PALETTES = {
+      A: {
+        name: 'A: TOXIC BLUE',
+        shortLabel: 'A (TOXIC)',
+        skyDark: '#060c1a',
+        skyMid: '#0c1b33',
+        wallDark: '#122442',
+        wallMid: '#1f3b66',
+        wallLight: '#366099',
+        metalDark: '#2c3545',
+        metalMid: '#68768a',
+        metalLight: '#bcbcbc',
+        metalHighlight: '#fcfcfc',
+        hazardYellow: '#f8b800',
+        hazardBlack: '#0c0c0c',
+        toxicDark: '#006800',
+        toxicMid: '#38a800',
+        toxicLight: '#80d010',
+        toxicFoam: '#d8f878',
+        cloudMain: '#a4e4fc',
+        cloudShadow: '#3cbcfc',
+        heroMain: '#0070ec',
+        heroLight: '#3cbcfc',
+        bossArmor: '#58b800',
+        bossTrim: '#f8b800',
+        bossVisor: '#e40058'
+      },
+      B: {
+        name: 'B: MELTDOWN',
+        shortLabel: 'B (MELTDOWN)',
+        skyDark: '#14050c',
+        skyMid: '#280a18',
+        wallDark: '#380e1e',
+        wallMid: '#58162c',
+        wallLight: '#84243e',
+        metalDark: '#33242b',
+        metalMid: '#785a64',
+        metalLight: '#c8aeb6',
+        metalHighlight: '#fcfcfc',
+        hazardYellow: '#f87800',
+        hazardBlack: '#120608',
+        toxicDark: '#881400',
+        toxicMid: '#d82800',
+        toxicLight: '#f87800',
+        toxicFoam: '#f8d878',
+        cloudMain: '#f8b878',
+        cloudShadow: '#e45c10',
+        heroMain: '#0070ec',
+        heroLight: '#3cbcfc',
+        bossArmor: '#d82800',
+        bossTrim: '#f8d878',
+        bossVisor: '#3cbcfc'
+      }
+    };
+
+    const canvas = document.getElementById('nes-canvas');
+    let ctx = canvas.getContext('2d');
+    const backgroundCtx = ctx;
+    const victoryCtx = document.getElementById('victory-canvas').getContext('2d');
+    victoryCtx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = false;
+
+    const W = 256;
+    const H = 224;
+
+    // Animated toxic droplets array
+    const droplets = [
+      { x: 52, y: 122, speed: 0.75, delay: 0 },
+      { x: 204, y: 118, speed: 0.9, delay: 25 },
+      { x: 126, y: 112, speed: 0.65, delay: 48 }
+    ];
+
+    // Drifting steam / radiation clouds in upper background
+    const clouds = [
+      { x: 26, y: 34, speed: 0.18, scale: 1 },
+      { x: 158, y: 24, speed: 0.12, scale: 1.2 },
+      { x: 215, y: 46, speed: 0.22, scale: 0.85 }
+    ];
+
+    // Bubbles rising in the radioactive waste pool
+    const poolBubbles = [
+      { x: 28, timer: 0, max: 40 },
+      { x: 76, timer: 15, max: 45 },
+      { x: 132, timer: 28, max: 38 },
+      { x: 184, timer: 8, max: 42 },
+      { x: 232, timer: 22, max: 36 }
+    ];
+
+    // Helper: draw crisp integer pixel rectangle
+    function px(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+    }
+
+    // Draw NES Top-Left Health / Energy HUD Bar (Classic Capcom style)
+    function drawNesEnergyHud(pal) {
+      const hudX = 12;
+      const hudY = 26;
+      // Outer black border
+      px(hudX, hudY, 10, 58, '#000000');
+      px(hudX + 1, hudY + 1, 8, 56, '#fcfcfc');
+      px(hudX + 2, hudY + 2, 6, 54, '#000000');
+
+      // Animated pulsing energy ticks
+      const pulseTicks = 24 + Math.floor(Math.sin(state.tick * 0.08) * 2);
+      for (let i = 0; i < 26; i++) {
+        const tickY = hudY + 53 - i * 2;
+        if (i < pulseTicks) {
+          px(hudX + 3, tickY, 4, 1, i > 18 ? pal.toxicLight : pal.hazardYellow);
+        }
+      }
+    }
+
+    // Draw Bouncing 8-Bit Radiation/Steam Cloud
+    function drawPixelCloud(cx, cy, pal, tick) {
+      const bob = Math.round(Math.sin(tick * 0.06 + cx * 0.1) * 1.5);
+      const y = cy + bob;
+      // Shadow base
+      px(cx + 2, y + 7, 20, 3, pal.cloudShadow);
+      px(cx, y + 4, 24, 4, pal.cloudShadow);
+      // Main fluffy pixel body
+      px(cx + 2, y + 3, 20, 4, pal.cloudMain);
+      px(cx + 5, y + 1, 14, 3, pal.cloudMain);
+      px(cx + 8, y, 7, 2, '#fcfcfc');
+    }
+
+    // Draw Industrial Reactor Brick & Steel Girder Background
+    function drawReactorBackground(pal) {
+      // Deep reactor background fill
+      px(0, 0, W, H, pal.skyDark);
+
+      // Horizontal structural steel beams & reactor wall panels
+      for (let y = 16; y < 192; y += 32) {
+        px(0, y, W, 28, pal.skyMid);
+        // Vertical reactor wall ribs
+        for (let x = 0; x < W; x += 32) {
+          px(x, y, 30, 26, pal.wallDark);
+          px(x + 1, y + 1, 28, 1, pal.wallLight);
+          px(x + 1, y + 1, 1, 24, pal.wallMid);
+          // Small industrial bolt details
+          px(x + 3, y + 3, 2, 2, pal.metalDark);
+          px(x + 25, y + 3, 2, 2, pal.metalDark);
+        }
+      }
+
+      // Vertical Background Support Pillars
+      [36, 120, 204].forEach((pillarX) => {
+        px(pillarX, 0, 16, 196, pal.metalDark);
+        px(pillarX + 2, 0, 4, 196, pal.metalMid);
+        px(pillarX + 10, 0, 2, 196, '#000000');
+        // Cross braces
+        for (let py = 12; py < 190; py += 24) {
+          px(pillarX, py, 16, 3, pal.metalLight);
+          px(pillarX, py + 3, 16, 1, '#000000');
+        }
+      });
+
+      // Overhead Industrial Pipes discharging toxic waste
+      [48, 200].forEach((pipeX) => {
+        // Pipe flange
+        px(pipeX - 2, 92, 16, 6, pal.metalLight);
+        px(pipeX - 2, 94, 16, 2, pal.metalMid);
+        px(pipeX - 2, 97, 16, 1, '#000000');
+        // Pipe mouth
+        px(pipeX, 98, 12, 5, pal.metalDark);
+        px(pipeX + 2, 102, 8, 2, pal.toxicLight);
+      });
+    }
+
+    // Draw Animated Toxic Goop Waterfall & Bubbling Nuclear Waste Pool
+    function drawToxicWaterfallAndPool(pal, tick) {
+      const streamOffset = Math.floor(tick * 0.45) % 8;
+
+      // Cascading Toxic Goop Streams from the two pipes down to the pool (y=103 to 196)
+      [50, 202].forEach((sx) => {
+        // Base green stream
+        px(sx, 103, 8, 93, pal.toxicMid);
+        px(sx + 2, 103, 4, 93, pal.toxicLight);
+
+        // Animated falling bright highlights
+        for (let wy = 103 + streamOffset; wy < 194; wy += 8) {
+          px(sx + 1, wy, 2, 4, pal.toxicFoam);
+          px(sx + 5, wy + 3, 2, 3, pal.toxicDark);
+        }
+      });
+
+      // Dripping toxic droplets
+      droplets.forEach((d) => {
+        d.y += d.speed;
+        if (d.y > 195) {
+          d.y = 106;
+        }
+        px(d.x, d.y, 2, 3, pal.toxicLight);
+        px(d.x, d.y + 1, 1, 1, pal.toxicFoam);
+      });
+
+      // Bottom Radioactive Waste Pool (y = 194 to 224)
+      const waveShift = Math.floor(tick * 0.25) % 8;
+      px(0, 196, W, 28, pal.toxicDark);
+      px(0, 198, W, 16, pal.toxicMid);
+
+      // Animated rippling surface waves
+      for (let wx = -8; wx < W + 8; wx += 8) {
+        const rx = wx + waveShift;
+        px(rx, 195, 5, 2, pal.toxicLight);
+        px(rx + 1, 194, 3, 1, pal.toxicFoam);
+      }
+
+      // Surface rising toxic bubbles
+      poolBubbles.forEach((b) => {
+        b.timer = (b.timer + 1) % b.max;
+        const progress = b.timer / b.max;
+        const by = 204 - Math.floor(progress * 11);
+        if (progress < 0.75) {
+          px(b.x, by, 3, 3, pal.toxicLight);
+          px(b.x, by, 1, 1, pal.toxicFoam);
+        } else {
+          // Pop ring
+          px(b.x - 1, by, 1, 1, pal.toxicFoam);
+          px(b.x + 3, by, 1, 1, pal.toxicFoam);
+          px(b.x + 1, by - 1, 1, 1, pal.toxicFoam);
+        }
+      });
+    }
+
+    // Draw 16x16 Industrial Hazard Platforms (Left for Hero, Right for Reactor Enemy)
+    function drawPlatform(x, y, tilesCount, pal) {
+      const width = tilesCount * 16;
+      // Top steel tread plate
+      px(x, y, width, 3, pal.metalHighlight);
+      px(x, y + 3, width, 3, pal.metalLight);
+
+      // Hazard Caution Stripes (Yellow & Black diagonal blocks)
+      for (let i = 0; i < width; i += 8) {
+        px(x + i, y + 6, 4, 5, pal.hazardYellow);
+        px(x + i + 4, y + 6, 4, 5, pal.hazardBlack);
+      }
+
+      // Under-girder truss
+      px(x, y + 11, width, 4, pal.metalDark);
+      for (let i = 2; i < width - 2; i += 16) {
+        px(x + i, y + 12, 12, 2, pal.metalMid);
+      }
+      px(x, y + 15, width, 1, '#000000');
+    }
+
+    function drawHeroSprite(x, y, pal, tick) {
+      if (state.heroTeleportState === 'beaming') {
+        // Vertical Mega Man style teleportation beam
+        const beamY = y + 24 - state.teleportProgress * 140;
+        px(x + 9, Math.max(0, beamY), 6, 26, '#a4e4fc');
+        px(x + 11, Math.max(0, beamY), 2, 26, '#fcfcfc');
+        return;
+      }
+
+      const breathe = Math.floor(tick / 24) % 2; // Idle breathing bob (0 or 1px)
+      const blink = (tick % 140) > 132;        // Occasional eye blink
+      const by = y + breathe;
+
+      // Helmet dome
+      px(x + 6, by + 0, 12, 2, pal.heroLight);
+      px(x + 4, by + 2, 16, 8, pal.heroMain);
+      // Helmet crest
+      px(x + 10, by + 1, 4, 4, pal.heroLight);
+      // Ear pods
+      px(x + 3, by + 5, 2, 4, pal.heroLight);
+      px(x + 19, by + 5, 2, 4, pal.heroLight);
+
+      // Face
+      px(x + 7, by + 5, 11, 7, '#f8d878');
+      // Eyes
+      if (!blink) {
+        px(x + 13, by + 6, 3, 3, '#fcfcfc');
+        px(x + 15, by + 7, 2, 2, '#000000');
+      } else {
+        px(x + 13, by + 8, 4, 1, '#000000');
+      }
+
+      // Torso & Chest Armor
+      px(x + 5, by + 12, 14, 7, pal.heroLight);
+      px(x + 7, by + 13, 10, 5, pal.heroMain);
+
+      // Left Arm & Mega Buster Cannon (Right side facing center)
+      px(x + 2, by + 12, 4, 6, pal.heroMain);
+      px(x + 1, by + 16, 4, 3, pal.heroLight);
+
+      px(x + 18, by + 12, 6, 5, pal.heroMain);
+      px(x + 20, by + 13, 5, 4, pal.heroLight);
+      px(x + 24, by + 14, 1, 2, pal.toxicLight); // Buster tip glow
+
+      // Boots (grounded firmly at y + 19..24)
+      px(x + 4, y + 19, 6, 5, pal.heroMain);
+      px(x + 3, y + 22, 7, 2, pal.heroLight);
+
+      px(x + 14, y + 19, 6, 5, pal.heroMain);
+      px(x + 14, y + 22, 8, 2, pal.heroLight);
+    }
+
+    // Draw Reactor Man / Nuclear Guard Sprite on Right Platform
+    function drawReactorBossSprite(x, y, pal, tick) {
+      const bob = Math.floor(tick / 18) % 2;
+      const by = y + bob;
+
+      // Shoulder Reactor Cooling Towers / Smokestacks
+      px(x + 2, by - 2, 5, 6, pal.metalLight);
+      px(x + 3, by - 4, 3, 2, pal.toxicLight); // Glowing core vent
+      px(x + 19, by - 2, 5, 6, pal.metalLight);
+      px(x + 20, by - 4, 3, 2, pal.toxicLight);
+
+      // Heavy Armored Helmet
+      px(x + 7, by + 1, 12, 8, pal.bossArmor);
+      px(x + 9, by + 0, 8, 2, pal.bossTrim);
+      // Glowing Cyclops / Reactor Visor
+      px(x + 7, by + 4, 10, 3, '#000000');
+      px(x + 8, by + 5, 7, 2, pal.bossVisor);
+
+      // Bulky Chest Plate with Radioactive Core Emblem
+      px(x + 4, by + 9, 18, 10, pal.bossArmor);
+      px(x + 9, by + 11, 8, 6, '#000000');
+      px(x + 11, by + 12, 4, 4, (tick % 30 < 15) ? pal.toxicLight : pal.bossTrim);
+
+      // Heavy Gauntlets
+      px(x + 0, by + 10, 4, 8, pal.bossTrim);
+      px(x + 22, by + 10, 4, 8, pal.bossTrim);
+
+      // Heavy Stomper Boots
+      px(x + 4, y + 19, 7, 7, pal.bossArmor);
+      px(x + 3, y + 24, 8, 2, pal.bossTrim);
+      px(x + 15, y + 19, 7, 7, pal.bossArmor);
+      px(x + 15, y + 24, 8, 2, pal.bossTrim);
+    }
+
+    function drawDefeatArt(pal, tick) {
+      ctx = victoryCtx;
+      ctx.save(); ctx.scale(4,4);
+      px(0,0,112,88,pal.skyDark);
+      for(let y=0;y<88;y+=18) for(let x=0;x<112;x+=28){
+        px(x,y,26,16,pal.wallDark); px(x,y,26,1,pal.wallMid);
+      }
+      const glow=ctx.createRadialGradient(56,39,3,56,39,58);
+      glow.addColorStop(0,'rgba(128,208,16,.26)');glow.addColorStop(1,'rgba(0,0,0,.65)');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,112,88);
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const laugh=reduced?0.7:(Math.sin(tick*.17)+1)/2;
+      const bob=reduced?0:Math.sin(tick*.17)*.9;
+      function poly(points, fill, stroke='#071009', width=1.3){
+        ctx.beginPath();ctx.moveTo(...points[0]);for(const pt of points.slice(1))ctx.lineTo(...pt);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+      }
+      ctx.save();ctx.translate(56,42+bob);ctx.rotate(-.075);
+      // Broad industrial armor, shoulder vents and a gold collar.
+      poly([[-54,46],[-48,24],[-31,14],[-17,19],[17,19],[31,14],[48,24],[54,46]],'#254a17');
+      poly([[-54,46],[-48,26],[-32,19],[-21,30],[-23,46]],'#659c19');
+      poly([[54,46],[48,26],[32,19],[21,30],[23,46]],'#659c19');
+      poly([[-29,21],[-17,16],[17,16],[29,21],[19,35],[-19,35]],'#c99b19');
+      poly([[-20,36],[20,36],[16,46],[-16,46]],'#182820');
+      poly([[-7,36],[7,36],[10,43],[0,48],[-10,43]],'#8bdc26');
+      for(const side of [-1,1]){
+        ctx.save();ctx.scale(side,1);
+        poly([[31,19],[32,-17],[37,-22],[44,-19],[44,23]],'#576775');
+        poly([[34,-17],[34,-29],[42,-29],[42,-17]],'#9cd829');
+        poly([[32,-13],[44,-13],[44,-9],[32,-9]],'#b9c4c4');
+        poly([[35,-2],[40,-2],[40,15],[35,15]],'#293b3e');
+        ctx.restore();
+      }
+      // Helmet with metallic green facets.
+      poly([[-29,1],[-28,-20],[-16,-32],[12,-34],[26,-23],[30,-4],[24,18],[12,27],[-13,25],[-25,16]],'#387a16');
+      poly([[-28,-20],[-16,-32],[12,-34],[26,-23],[18,-21],[-15,-23]],'#91c532');
+      poly([[-28,-19],[-16,-23],[-22,5],[-25,16],[-29,1]],'#4e981c');
+      poly([[12,-34],[26,-23],[30,-4],[24,18],[19,7],[21,-19]],'#245515');
+      poly([[-15,-31],[-5,-34],[5,-34],[8,-24],[-9,-24]],'#f8b800');
+      // Exposed face, angular cheekbones and an asymmetrical sneer.
+      poly([[-22,-12],[-12,-17],[15,-17],[22,-10],[22,8],[14,20],[0,24],[-14,19],[-21,8]],'#c3bd83');
+      poly([[15,-17],[22,-10],[22,8],[14,20],[5,22],[13,9],[13,-9]],'#8e895d',null);
+      poly([[-22,-11],[-4,-6],[-7,0],[-20,-2]],'#211c19');
+      poly([[3,-6],[22,-14],[20,-3],[7,0]],'#211c19');
+      poly([[-19,-7],[-7,-4],[-10,-1],[-18,-3]],'#f44b46',null);
+      poly([[7,-4],[19,-9],[18,-4],[10,-1]],'#ff6248',null);
+      px(-13,-5,2,2,'#fff2b4');px(13,-6,2,2,'#fff2b4');
+      poly([[-2,-3],[4,4],[-3,5]],'#77734c',null);
+      // Open laughing mouth; raised corner, teeth and moving lower jaw.
+      ctx.beginPath();ctx.moveTo(-17,5);ctx.quadraticCurveTo(-2,13,19,1);ctx.quadraticCurveTo(14,19+ laugh*2,0,20+ laugh*2);ctx.quadraticCurveTo(-14,18,-17,5);ctx.closePath();ctx.fillStyle='#240d13';ctx.fill();ctx.strokeStyle='#362c21';ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-15,7);ctx.quadraticCurveTo(0,13,16,4);ctx.lineTo(12,10);ctx.quadraticCurveTo(-1,16,-12,12);ctx.closePath();ctx.fillStyle='#fff1cc';ctx.fill();
+      ctx.strokeStyle='#92866e';ctx.lineWidth=.55;for(let i=-8;i<=9;i+=4){ctx.beginPath();ctx.moveTo(i,10);ctx.lineTo(i,12.5);ctx.stroke();}
+      ctx.beginPath();ctx.ellipse(1,17+ laugh,6,2,0,0,Math.PI*2);ctx.fillStyle='#b94a53';ctx.fill();
+      poly([[-23,-13],[-18,-10],[-20,7],[-25,11]],'#d6a525');
+      poly([[23,-13],[27,-9],[26,7],[22,11]],'#d6a525');
+      ctx.restore();
+      // Graphic laugh marks, away from the face.
+      ctx.font='bold 7px monospace';ctx.textAlign='center';ctx.fillStyle='#f8d878';
+      ctx.save();ctx.translate(13,12);ctx.rotate(-.18);ctx.fillText('HA!',0,0);ctx.restore();
+      ctx.save();ctx.translate(99,17);ctx.rotate(.15);ctx.fillText('HA!',0,0);ctx.restore();
+      ctx.restore();ctx=backgroundCtx;
+    }
+
+    // Main 60FPS NES Canvas Render Loop
+    function renderLoop() {
+      state.tick++;
+      const pal = PALETTES[state.paletteKey];
+
+      // 1. Reactor Steel & Brick Wall Background
+      drawReactorBackground(pal);
+
+      // 2. Drifting Radiation/Steam Clouds
+      clouds.forEach((c) => {
+        c.x += c.speed;
+        if (c.x > W + 10) c.x = -26;
+        drawPixelCloud(c.x, c.y, pal, state.tick);
+      });
+
+      // 3. Cascading Toxic Waterfall & Bubbling Pool
+      drawToxicWaterfallAndPool(pal, state.tick);
+
+      // 4. Industrial Hazard Platforms (Left & Right)
+      drawPlatform(8, 166, 3, pal);    // Left 48px wide platform
+      drawPlatform(196, 162, 3, pal);  // Right 48px wide platform
+
+      // 5. Character & Boss Sprites standing on platforms
+      drawDefeatArt(pal, state.tick);
+
+      // 6. Classic NES Vertical Energy HUD Bar
+
+
+      // Update teleportation beam if active
+      if (state.heroTeleportState === 'beaming') {
+        state.teleportProgress += 0.06;
+        if (state.teleportProgress >= 1) {
+          state.heroTeleportState = 'idle';
+          state.teleportProgress = 0;
+        }
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+
+const buttons = [...document.querySelectorAll('.menu-btn')];
+const status = document.getElementById('menu-status');
+let connected = false, busy = false, selected = buttons[0];
+let renderAcknowledged = false;
+async function acknowledgeFirstRender() {
+  if (renderAcknowledged) return;
+  renderAcknowledged = true;
+
+  if (document.readyState !== 'complete') {
+    await new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+  }
+  if (document.fonts) {
+    await document.fonts.load('16px "Press Start 2P"').catch(() => {});
+    await document.fonts.ready;
+  }
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  parent.postMessage({type:'megaman-ui-rendered', scene:'lose'}, location.origin);
+}
+
+const enabled = () => buttons.filter(b => !b.hidden && !b.disabled);
+function select(b, focus=false) {
+  if (!b || b.disabled || b.hidden) return;
+  selected = b;
+  buttons.forEach(x => x.classList.toggle('active', x===b));
+  if (focus) b.focus({preventScroll:true});
+}
+function activate(b) {
+  if (busy || b.disabled || b.hidden) return;
+  select(b);
+  if (!connected) { status.textContent = 'Preview only — Unity connection required.'; return; }
+  busy = true;
+  status.textContent = 'Loading...';
+  parent.postMessage({type:'megaman-result-action', scene:'lose', action:b.dataset.action}, location.origin);
+}
+buttons.forEach(b=>{
+  b.addEventListener('pointerenter',()=>select(b));
+  b.addEventListener('focus',()=>select(b));
+  b.addEventListener('click',()=>activate(b));
+});
+window.addEventListener('keydown', e=>{
+  if (busy) return;
+  const list = enabled(); if (!list.length) return;
+  const key = e.key.toLowerCase();
+  if (['arrowup','arrowdown','w','s','arrowleft','arrowright','a','d','tab'].includes(key)) {
+    e.preventDefault();
+    const dir = ['arrowup','w','arrowleft','a'].includes(key) || (key==='tab'&&e.shiftKey) ? -1 : 1;
+    select(list[(Math.max(0,list.indexOf(selected))+dir+list.length)%list.length],true);
+  } else if (key==='enter'||key===' ') {
+    e.preventDefault(); if (!e.repeat) activate(selected);
+  }
+});
+window.addEventListener('message', e=>{
+  if (e.source!==parent || e.origin!==location.origin || e.data?.type!=='megaman-result-state' || e.data.scene!=='lose') return;
+  connected = true; busy = false;
+
+
+  status.textContent = e.data.message || '';
+  select(enabled().includes(selected) ? selected : enabled()[0], renderAcknowledged);
+  acknowledgeFirstRender();
+});
+if (window.parent!==window && location.origin!=='null') parent.postMessage({type:'megaman-result-ready', scene:'lose'},location.origin);
+requestAnimationFrame(renderLoop);
+</script></body></html>

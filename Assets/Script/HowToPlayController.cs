@@ -34,10 +34,8 @@ public class HowToPlayController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("distance: " + Vector2.Distance(player.transform.position, pointA.transform.position));
         if (Vector2.Distance(player.transform.position, pointA.transform.position) <= 1.5f)
         {
-            Debug.Log("Player di toi point a!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             //neu player di toi diem A
             Destroy(pointA);
             ShowText(sentences[1]);

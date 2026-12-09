@@ -21,14 +21,12 @@ public class Shooting : MonoBehaviour
             if (sr.flipX == false)
             {
                 isRight = false;
-                Debug.Log("dang xoay sang trai");
                 //xoay sang ben trai
                 point = gameObject.transform.GetChild(0);
             }
             if (sr.flipX == true)
             {
                 isRight = true;
-                Debug.Log("dang xoay sang phai");
                 //xoay sang ben phai
                 point = gameObject.transform.GetChild(1);
             }

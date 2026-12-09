@@ -160,14 +160,9 @@ public class PlayerController11 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("currentState = " + currentState);
-        Debug.Log("isGround = " + isGround);
-        
-
         if (Input.GetKeyDown(KeyCode.Space))
         {
             isShooting = true;
-            Debug.Log("la shoot!!!!!");
             currentState = PlayerState.Shoot;
             Shoot();
             StartCoroutine(ShootCoroutine());
@@ -177,14 +172,12 @@ public class PlayerController11 : MonoBehaviour
 
         if (isShooting == false)
         {
-            Debug.Log("khac shoot!!!!!");
             if (moveX == 1)
             {
                 //neu di sang trai
                 isRight = true;
                 sr.flipX = true;
                 currentState = PlayerState.Run;
-                Debug.Log("StartPlayerRun");
                 SoundManager.Instance.StartPlayerRun();
             }
             else if (moveX == -1)
@@ -193,18 +186,11 @@ public class PlayerController11 : MonoBehaviour
                 isRight = false;
                 sr.flipX = false;
                 currentState = PlayerState.Run;
-                Debug.Log("StartPlayerRun");
                 SoundManager.Instance.StartPlayerRun();
-            }
-            else
-            {
-                Debug.Log("StopPlayerRun");
-                //SoundManager.Instance.StopPlayerRun();
             }
 
             if (moveX == 0 && moveY == 0 && isGround == true) //neu dung yen tren mat dat
             {
-                Debug.Log("thay doi sang idle");
                 currentState = PlayerState.Idle;
             }
 
@@ -224,7 +210,6 @@ public class PlayerController11 : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.S))
             {
-                Debug.Log("nhan S");
                 //cui nguoi xuong
                 currentState = PlayerState.Crouch;
                 StartCoroutine(wait());
@@ -295,7 +280,6 @@ public class PlayerController11 : MonoBehaviour
         //lay duoc vi tri roi thi cho xuat hien hinh anh
         GameObject newBullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
         BulletController bc = newBullet.gameObject.GetComponent<BulletController>();
-        Debug.Log("player da ban dan");
         //tao xong roi moi thay doi direction
         if (isRight == true)
             bc.setDirection(true);
@@ -333,7 +317,6 @@ public class PlayerController11 : MonoBehaviour
              currentState = PlayerState.Die;
              if (playerDie == false)
              {
-                 Debug.Log("phat nhac player da chet");
                  //SoundManager.Instance.currentSound = SoundManager.SoundID.GameOver;
                  //GameManager.Instance.currentScene = SceneManager.GetActiveScene().name;
                  //SceneManager.LoadScene("Replay");
@@ -357,7 +340,6 @@ public class PlayerController11 : MonoBehaviour
         {
             rb.bodyType = RigidbodyType2D.Kinematic;
             //anim.SetInteger("Status", (int)PlayerState.Climb);
-            Debug.Log("isClimb: " + isClimb);
             currentState = PlayerState.Climb_Idle;
             //them cai nay vao de ko chay xuong switch o duoi
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, moveY * speed);
@@ -423,7 +405,6 @@ public class PlayerController11 : MonoBehaviour
     IEnumerator wait()
     {
         yield return new WaitForSeconds(3f);
-        Debug.Log("cho 3f");
 
         currentState = PlayerState.Idle;
         //anim.SetInteger("Status", (int)PlayerState.Idle);

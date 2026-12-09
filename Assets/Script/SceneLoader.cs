@@ -115,7 +115,11 @@ public class SceneLoader : MonoBehaviour
 
         SceneTransition transition = SceneTransition.Instance;
         if (transition != null)
+        {
             yield return transition.FadeOut();
+            transition.ShowLoading();
+            yield return null;
+        }
 
         AsyncOperation operation = null;
 
@@ -138,7 +142,10 @@ public class SceneLoader : MonoBehaviour
         {
             Progress = 0f;
             if (transition != null)
+            {
+                transition.HideLoading();
                 yield return transition.FadeIn();
+            }
 
             IsLoading = false;
             if (previousEventSystem != null)
@@ -169,6 +176,7 @@ public class SceneLoader : MonoBehaviour
                 operation.progress / 0.9f
             );
 
+            transition?.SetProgress(Progress);
             OnLoadingProgress?.Invoke(Progress);
 
             yield return null;
@@ -177,6 +185,7 @@ public class SceneLoader : MonoBehaviour
         SceneManager.sceneLoaded -= BlockNavigation;
         Progress = 1f;
 
+        transition?.SetProgress(Progress);
         OnLoadingProgress?.Invoke(Progress);
 
         // Let the new scene run Start before revealing it.
@@ -186,7 +195,10 @@ public class SceneLoader : MonoBehaviour
             yield return WebUIBridge.Instance.WaitUntilScreenReady();
 
         if (transition != null)
+        {
+            transition.HideLoading();
             yield return transition.FadeIn();
+        }
 
         IsLoading = false;
         if (nextEventSystem != null)

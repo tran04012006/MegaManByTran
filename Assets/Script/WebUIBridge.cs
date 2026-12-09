@@ -13,14 +13,15 @@ public class WebUIBridge : MonoBehaviour
     internal IEnumerator WaitUntilScreenReady()
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        float deadline = Time.realtimeSinceStartup + 9f;
-        while (waitingForHtml && Time.realtimeSinceStartup < deadline)
+        while (!browserReady && WebUI_HasHost() != 0)
             yield return null;
 
-        if (waitingForHtml)
+        while (waitingForHtml || htmlFailed)
         {
-            Debug.LogWarning("HTML UI timeout. Returning to Unity UI.");
-            HideWebUI();
+            if (waitingForHtml && Time.realtimeSinceStartup >= htmlDeadline)
+                HtmlFailed();
+
+            yield return null;
         }
 #else
         yield break;
@@ -40,6 +41,8 @@ public class WebUIBridge : MonoBehaviour
     private bool browserReady;
     private bool htmlVisible;
     private bool waitingForHtml;
+    private bool htmlFailed;
+    private float htmlDeadline;
     private bool previousKeyboardCapture;
 
     [Serializable]
@@ -58,6 +61,9 @@ public class WebUIBridge : MonoBehaviour
 
     [DllImport("__Internal")]
     private static extern void WebUI_Hide();
+
+    [DllImport("__Internal")]
+    private static extern int WebUI_HasHost();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
@@ -97,14 +103,42 @@ public class WebUIBridge : MonoBehaviour
             Instance = null;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => RefreshScreen(scene.name);
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        HideWebUI();
+        RefreshScreen(scene.name);
+    }
 
     [Preserve]
     public void BrowserReady()
     {
+        if (browserReady)
+            return;
+
         browserReady = true;
         SceneTransition.Instance?.RefreshOverlay();
+        StartCoroutine(InitializeBrowserScreen());
+    }
+
+    private IEnumerator InitializeBrowserScreen()
+    {
         RefreshScreen(SceneManager.GetActiveScene().name);
+        yield return null;
+        if (SceneLoader.IsLoading)
+            yield break;
+
+        SceneTransition transition = SceneTransition.Instance;
+        if (transition == null)
+            yield break;
+
+        transition.Cover();
+        transition.ShowLoading();
+        transition.SetProgress(1f);
+        if (waitingForHtml || htmlFailed)
+            transition.ShowInterfaceLoading(htmlFailed);
+        yield return WaitUntilScreenReady();
+        transition.HideLoading();
+        yield return transition.FadeIn();
     }
 
     private void RefreshScreen(string sceneName)
@@ -119,9 +153,6 @@ public class WebUIBridge : MonoBehaviour
             SceneNames.Checkpoint => "checkpoint",
             _ => null
         };
-
-        if (screen != currentScreen || screen == null)
-            HideWebUI();
 
         currentScreen = screen;
         if (currentScreen != null)
@@ -149,7 +180,13 @@ public class WebUIBridge : MonoBehaviour
                 state.message = "Save failed. Press Level Select to retry.";
         }
 
-        waitingForHtml = !htmlVisible;
+        if (!htmlVisible && !waitingForHtml)
+        {
+            waitingForHtml = true;
+            htmlFailed = false;
+            htmlDeadline = Time.realtimeSinceStartup + 9f;
+            SceneTransition.Instance?.ShowInterfaceLoading(false);
+        }
         WebUI_Show(JsonUtility.ToJson(state));
     }
 
@@ -167,11 +204,28 @@ public class WebUIBridge : MonoBehaviour
     }
 
     [Preserve]
-    public void HtmlFailed() => HideWebUI();
+    public void HtmlFailed()
+    {
+        if (!waitingForHtml)
+            return;
+
+        Debug.LogWarning("HTML UI did not finish rendering. Waiting for Retry.");
+        HideWebUI();
+        htmlFailed = true;
+        SceneTransition.Instance?.ShowInterfaceLoading(true);
+    }
+
+    [Preserve]
+    public void RetryHtml()
+    {
+        if (htmlFailed && currentScreen != null)
+            ShowCurrentScreen();
+    }
 
     private void HideWebUI()
     {
         waitingForHtml = false;
+        htmlFailed = false;
         if (htmlVisible)
         {
             htmlVisible = false;
