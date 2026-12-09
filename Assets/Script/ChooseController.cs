@@ -18,16 +18,27 @@ public class ChooseController : MonoBehaviour
     }
 
     [Header("Level Progress")]
-    [SerializeField]
-    private LevelEntry[] levelEntries =
-        System.Array.Empty<LevelEntry>();
-
+    [SerializeField] private LevelEntry[] levelEntries = new LevelEntry[6];
     [SerializeField] private GameObject allStagesCleared;
 
+    [Header("Locked Level Appearance")]
+    [SerializeField, Range(0f, 1f)] private float lockedOpacity = 0.65f;
+
+    [Header("Coming Soon")]
+    [SerializeField] private Text comingSoonText;
+    [SerializeField, Min(0.1f)] private float messageDuration = 3f;
+
+    private Coroutine messageCoroutine;
     private bool isLoading;
 
     private void Start()
     {
+        if (comingSoonText != null)
+        {
+            comingSoonText.raycastTarget = false;
+            comingSoonText.gameObject.SetActive(false);
+        }
+
         RefreshLevelButtons();
     }
 
@@ -38,10 +49,7 @@ public class ChooseController : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.ConsumeNewlyUnlockedLevel();
 
-        for (int i = 0;
-             i < levelEntries.Length &&
-             i < data.highScores.Length;
-             i++)
+        for (int i = 0; i < levelEntries.Length; i++)
         {
             SetButtonState(levelEntries[i], i, data);
         }
@@ -54,17 +62,25 @@ public class ChooseController : MonoBehaviour
         }
     }
 
+    private static bool IsLevelUnlocked(int levelIndex, SaveData data)
+    {
+        if (levelIndex < 0)
+            return false;
+
+        if (levelIndex < SaveManager.LevelCount)
+            return levelIndex <= data.highestUnlockedLevel;
+
+        return levelIndex == SaveManager.LevelCount && data.hasCompletedGame;
+    }
+
     private void SetButtonState(
         LevelEntry entry,
         int levelIndex,
         SaveData data)
     {
-        bool isUnlocked =
-            levelIndex <= data.highestUnlockedLevel;
-
-        bool isCompleted =
-            levelIndex < data.highestUnlockedLevel ||
-            data.hasCompletedGame;
+        bool isUnlocked = IsLevelUnlocked(levelIndex, data);
+        bool isCompleted = levelIndex < SaveManager.LevelCount &&
+                           (levelIndex < data.highestUnlockedLevel || data.hasCompletedGame);
 
         // Configure level button
         if (entry.button != null)
@@ -79,12 +95,7 @@ public class ChooseController : MonoBehaviour
                 entry.button.targetGraphic.color =
                     isUnlocked
                     ? Color.clear
-                    : new Color(
-                        0.15f,
-                        0.15f,
-                        0.15f,
-                        0.6f
-                    );
+                    : new Color(0f, 0f, 0f, lockedOpacity);
 
                 entry.button.targetGraphic.raycastTarget = true;
             }
@@ -119,24 +130,49 @@ public class ChooseController : MonoBehaviour
         SelectLevel(2, buttonPos);
     }
 
+    public void Level4(GameObject buttonPos) => SelectLevel(3, buttonPos);
+    public void Level5(GameObject buttonPos) => SelectLevel(4, buttonPos);
+    public void Level6(GameObject buttonPos) => SelectLevel(5, buttonPos);
+
     private void SelectLevel(
         int levelIndex,
         GameObject buttonPos)
     {
-        if (isLoading ||
-            SceneLoader.IsLoading ||
-            !SaveManager.IsLevelUnlocked(levelIndex))
+        if (isLoading || SceneLoader.IsLoading || !IsLevelUnlocked(levelIndex, SaveManager.Load()))
+            return;
+
+        SoundManager.Instance?.PlayButtonClick();
+
+        if (levelIndex >= SaveManager.LevelCount)
         {
+            ShowComingSoon(levelIndex + 1);
             return;
         }
 
         isLoading = true;
+        StartCoroutine(LoadLevel(levelIndex, buttonPos));
+    }
 
-        SoundManager.Instance?.PlayButtonClick();
+    private void ShowComingSoon(int levelNumber)
+    {
+        if (comingSoonText == null)
+            return;
 
-        StartCoroutine(
-            LoadLevel(levelIndex, buttonPos)
-        );
+        if (messageCoroutine != null)
+            StopCoroutine(messageCoroutine);
+
+        messageCoroutine = StartCoroutine(ComingSoonRoutine(levelNumber));
+    }
+
+    private IEnumerator ComingSoonRoutine(int levelNumber)
+    {
+        comingSoonText.text = $"Level {levelNumber} is currently under development. Coming soon!";
+        comingSoonText.gameObject.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(messageDuration);
+
+        comingSoonText.gameObject.SetActive(false);
+        messageCoroutine = null;
     }
 
     private IEnumerator LoadLevel(
