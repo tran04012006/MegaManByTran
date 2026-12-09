@@ -85019,7 +85019,7 @@ PrefabInstance:
       objectReference: {fileID: 2138889255}
     - target: {fileID: 7444153646459350400, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 786
+      value: -174
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

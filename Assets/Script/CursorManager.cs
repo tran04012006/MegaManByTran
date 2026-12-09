@@ -16,7 +16,7 @@ public class CursorManager : MonoBehaviour
     [SerializeField] private GameObject mouseLoading;
 
     [Header("Cursor Settings")]
-    [SerializeField, Min(1f)] private float cursorSize = 120f;
+    [SerializeField, Min(1f)] private float cursorSize = 32f;
 
     [Header("Hotspots")]
     [SerializeField] private Vector2 defaultHotspot = new Vector2(0f, 1f);
