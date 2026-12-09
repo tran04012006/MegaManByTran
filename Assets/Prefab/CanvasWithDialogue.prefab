@@ -129,7 +129,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 0.9190531
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -1013,6 +1013,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   fillImage: {fileID: 7242000000000000116}
   damageTrailImage: {fileID: 7242000000000000120}
+  lowHPThreshold: 0.3
+  lowHPBlinkInterval: 0.3
+  lowHPBlinkAlpha: 0.2
+  lowHPColor: {r: 1, g: 0, b: 0, a: 1}
   pc: {fileID: 0}
 --- !u!114 &2508768361059556705
 MonoBehaviour:
@@ -1657,7 +1661,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -86.5, y: -96.25}
+  m_AnchoredPosition: {x: -174, y: -96.25}
   m_SizeDelta: {x: 5.31, y: 6.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9176483634381313593

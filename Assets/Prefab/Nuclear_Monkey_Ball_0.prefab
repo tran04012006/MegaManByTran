@@ -109,7 +109,7 @@ MonoBehaviour:
   speed: 10
   x: -1
   y: -1
-  damage: 2
+  damage: 6
   lifeTime: 3
   attackPlayer: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
   nuclearBomb: {fileID: 6215685952566713672, guid: 8361cfcb74f441b4b99ba3c43371fd76, type: 3}

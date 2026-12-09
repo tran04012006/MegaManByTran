@@ -312,6 +312,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enemyController: {fileID: 4347508909955567932}
   fill: {fileID: 8739892064182348817}
+  fillImage: {fileID: 0}
+  normalColor: {r: 0, g: 1, b: 0, a: 1}
+  warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  criticalColor: {r: 1, g: 0, b: 0, a: 1}
+  warningThreshold: 0.6
+  criticalThreshold: 0.25
 --- !u!1 &5485145158303375847
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,6 +579,8 @@ MonoBehaviour:
   playerController: {fileID: 0}
   isRight: 0
   slider: {fileID: 2427979026326950802}
+  cowork: 0
+  partner: {fileID: 0}
 --- !u!114 &4347508909955567932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,6 +597,10 @@ MonoBehaviour:
   particleEffect: {fileID: 2444247550990233177, guid: 4e3289dc0d8bd724b804e40d09a55eb4, type: 3}
   enemyData: {fileID: 11400000, guid: 8eb591b2f3eb96c4f8d63c049bc6cefc, type: 2}
   hp: 20
+  normalHitStop: 0.03
+  deathHitStop: 0.05
+  deathShakeDuration: 0.1
+  deathShakeStrength: 0.04
 --- !u!114 &2732498556628091433
 MonoBehaviour:
   m_ObjectHideFlags: 0

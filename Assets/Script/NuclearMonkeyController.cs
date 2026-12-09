@@ -12,6 +12,9 @@ public class NuclearMonkeyController : EnemyController
     public bool isRight;
     [SerializeField] private BossTelegraph telegraph;
 
+    [Header("Ending Dialogue")]
+    [SerializeField] private BossEndingDialogue endingDialogue;
+
     [Header("Boss Phase Thresholds")]
     [SerializeField, Range(0f, 1f)] private float phase2Threshold = 0.6f;
     [SerializeField, Range(0f, 1f)] private float phase3Threshold = 0.25f;
@@ -470,6 +473,9 @@ public class NuclearMonkeyController : EnemyController
             {
                 if (sound != null && sound.reachCheckpoint != null)
                     yield return new WaitForSeconds(sound.reachCheckpoint.length);
+
+                if (endingDialogue != null)
+                    yield return endingDialogue.PlayDialogue();
 
                 if (!SceneLoader.Load(SceneNames.Checkpoint))
                     Debug.LogError("Could not load Checkpoint scene.", this);
