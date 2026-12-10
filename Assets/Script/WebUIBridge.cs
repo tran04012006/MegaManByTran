@@ -114,6 +114,12 @@ public class WebUIBridge : MonoBehaviour
         StartCoroutine(InitializeBrowserScreen());
     }
 
+    [Preserve]
+    public void SetBrowserMusicActive(string active)
+    {
+        SoundManager.Instance?.SetBrowserMusicActive(active == "1");
+    }
+
     private IEnumerator InitializeBrowserScreen()
     {
         RefreshScreen(SceneManager.GetActiveScene().name);

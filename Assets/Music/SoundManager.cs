@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -79,6 +80,14 @@ public class SoundManager : MonoBehaviour
     private bool bossMusicActive;
     private Coroutine crossfadeCoroutine;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")]
+    private static extern int WebUI_IsMenuMusicActive();
+
+    [DllImport("__Internal")]
+    private static extern void WebUI_SetMenuMusicVolume(float volume);
+#endif
+
     public enum SoundID
     {
         musicBG = 0,
@@ -137,6 +146,10 @@ public class SoundManager : MonoBehaviour
         MusicVolume = LoadChannelVolume(MusicKey, "volume");
         SFXVolume = LoadChannelVolume(SFXKey, "fbx");
         IsMuted = PlayerPrefs.GetInt(MuteKey, PlayerPrefs.GetInt("mute", 0)) == 1;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        SetBrowserMusicActive(WebUI_IsMenuMusicActive() != 0);
+#endif
     }
 
     private static float LoadChannelVolume(string key, string legacyKey)
@@ -191,12 +204,14 @@ public class SoundManager : MonoBehaviour
     {
         MasterVolume = Mathf.Clamp01(value);
         SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
+        UpdateBrowserMusicVolume();
     }
 
     public void SetMusicVolume(float value)
     {
         MusicVolume = Mathf.Clamp01(value);
         SetMixerVolume(MusicKey, MusicVolume);
+        UpdateBrowserMusicVolume();
     }
 
     public void SetSFXVolume(float value)
@@ -209,6 +224,7 @@ public class SoundManager : MonoBehaviour
     {
         IsMuted = value;
         SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
+        UpdateBrowserMusicVolume();
     }
 
     public void SetMuteFromWeb(int value) => SetMute(value != 0);
@@ -218,7 +234,25 @@ public class SoundManager : MonoBehaviour
         SetMixerVolume(MasterKey, IsMuted ? 0f : MasterVolume);
         SetMixerVolume(MusicKey, MusicVolume);
         SetMixerVolume(SFXKey, SFXVolume);
+        UpdateBrowserMusicVolume();
     }
+
+    private void UpdateBrowserMusicVolume()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        WebUI_SetMenuMusicVolume(IsMuted ? 0f : backgroundMusicVolume * MasterVolume * MusicVolume);
+#endif
+    }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    internal void SetBrowserMusicActive(bool active)
+    {
+        if (musicSource != null)
+            musicSource.mute = active;
+        if (nuclearMonkeySource != null)
+            nuclearMonkeySource.mute = active;
+    }
+#endif
 
     private void SetMixerVolume(string parameter, float volume)
     {

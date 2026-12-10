@@ -16,8 +16,7 @@
   .status { min-height: 1.3em; text-align: center; }
   .retry { color: #a8e4ff; background: #1a2c48; border: 2px solid #fff; padding: .75em 1.5em; font: inherit; cursor: pointer; }
   .retry:focus-visible { outline: 3px solid #3fbcff; outline-offset: 4px; }
-  .hint { position: fixed; bottom: 18px; font-size: 14px; color: #5f86a8; opacity: 0; transition: opacity .3s; }
-  .hint.show { opacity: 1; }
+  .hint { position: fixed; bottom: 18px; font-size: 14px; color: #5f86a8; }
 </style>
 </head>
 <body>
@@ -27,37 +26,10 @@
 <div class="bar" id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></div>
 <div class="status" id="status" role="status"></div>
 <button type="button" class="retry" id="retry" hidden>Retry</button>
-<div class="hint" id="hint">Nhấn bất kỳ đâu để bật nhạc</div>
+<div class="hint" id="music-prompt" hidden>Nhấn bất kỳ đâu để bật nhạc</div>
 
-<audio id="bgm" src="Menu_2.mp3" loop preload="auto"></audio>
-
-<script>
-  // ---- Nhạc nền ----
-  // Trình duyệt chặn tự phát âm thanh, nên nếu bị chặn thì phát ở lần nhấn/phím đầu tiên.
-  const bgm = document.getElementById('bgm'), hint = document.getElementById('hint');
-  bgm.volume = 0.6;
-  let bootMusic = true;
-  const musicEvents = ['pointerdown', 'keydown', 'touchstart'];
-  function removeMusicListeners() {
-    musicEvents.forEach(e => window.removeEventListener(e, startMusic));
-  }
-  function startMusic() {
-    if (!bootMusic) return;
-    bgm.play().then(() => {
-      if (!bootMusic) bgm.pause();
-      hint.classList.remove('show');
-      removeMusicListeners();
-    }).catch(() => { if (bootMusic) hint.classList.add('show'); });
-  }
-  musicEvents.forEach(e => window.addEventListener(e, startMusic));
-  startMusic();
-  window.stopBootMusic = () => {
-    bootMusic = false;
-    bgm.pause();
-    hint.classList.remove('show');
-    removeMusicListeners();
-  };
-</script>
+<audio id="menu-music" src="Menu_2.mp3" loop preload="none"></audio>
+<script src="UI/menu-audio.js"></script>
 
 <script>
   // ---- Nhân vật pixel-art (thiết kế riêng), màu xanh dương, quay mặt sang phải ----

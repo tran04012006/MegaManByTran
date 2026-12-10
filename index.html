@@ -12,17 +12,23 @@
     #megaman-scene-transition { position: absolute; inset: 0; background: #000; opacity: 1; }
     #megaman-loading { position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
       background: #050a10; pointer-events: auto; }
-    #megaman-loading[hidden] { display: none; }
+    #megaman-loading[hidden] { display: none; visibility: hidden; pointer-events: none; }
+    #music-prompt { position: fixed; right: 16px; bottom: 16px; z-index: 100001;
+      padding: .6em 1em; border: 1px solid #a8e4ff; color: #a8e4ff; background: #050a10;
+      font: inherit; cursor: pointer; }
   </style>
 </head>
 <body>
   <div id="megaman-overlay">
     <div id="megaman-scene-transition" aria-hidden="true"></div>
-    <iframe id="megaman-loading" src="loading.html" title="Loading"></iframe>
+    <iframe id="megaman-loading" src="loading.html" title="Loading" tabindex="-1"></iframe>
   </div>
   <div id="unity-container">
     <canvas id="unity-canvas" width="960" height="540" tabindex="-1" aria-label="Mega Man"></canvas>
   </div>
+  <audio id="menu-music" src="Menu_2.mp3" loop preload="auto" data-game-music></audio>
+  <button type="button" id="music-prompt" hidden>Enable music</button>
+  <script src="UI/menu-audio.js"></script>
   <script src="mega-ui-host.js"></script>
   <script>
     async function startGame() {

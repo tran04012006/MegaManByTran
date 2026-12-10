@@ -143,6 +143,8 @@ public class TypewriterText : MonoBehaviour
 
     public void Next()
     {
+        Debug.Log($"NEXT CLICKED: isLeaving={isLeaving}, IsLoading={SceneLoader.IsLoading}, TimeScale={Time.timeScale}");
+
         if (isLeaving || SceneLoader.IsLoading)
             return;
 

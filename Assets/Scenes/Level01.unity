@@ -238126,6 +238126,70 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1886591020}
+    - target: {fileID: 2558807811417976016, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976016, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976026, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976026, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976026, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976068, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976068, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976068, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976090, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976090, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976103, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976103, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976103, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976125, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976125, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558807811417976189, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2558807811417976241, guid: 37a515a86f1cd5f43b9d3db04ff3a492, type: 3}
       propertyPath: pauseButton
       value: 
@@ -238999,43 +239063,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &7100000000000000280
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7100000000000000281}
-  m_Layer: 5
-  m_Name: Tutorial Layout
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &7100000000000000281
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7100000000000000280}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.4, y: 2.4, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7100000000000000205}
-  - {fileID: 7100000000000000241}
-  m_Father: {fileID: 7100000000000000201}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2916667, y: 0.2916667}
-  m_AnchorMax: {x: 0.7083333, y: 0.7083333}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7100000000000000202
 Canvas:
   m_ObjectHideFlags: 0
@@ -239940,6 +239967,43 @@ MonoBehaviour:
   displayDuration: 3
   fadeDuration: 0.6
   typingSpeed: 0.035
+--- !u!1 &7100000000000000280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7100000000000000281}
+  m_Layer: 5
+  m_Name: Tutorial Layout
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7100000000000000281
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000000000000280}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2.4, y: 2.4, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7100000000000000205}
+  - {fileID: 7100000000000000241}
+  m_Father: {fileID: 7100000000000000201}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.2916667, y: 0.2916667}
+  m_AnchorMax: {x: 0.7083333, y: 0.7083333}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8101000000000000001 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5029170263683362603, guid: ee2c9847979b2034587f6b11fe33022b, type: 3}
@@ -239951,6 +240015,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &8523000000000000418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422165575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 1422165581}
+  audioSource: {fileID: 1422165582}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15
+--- !u!114 &8523000000000000674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107337514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
+  gameplayCamera: {fileID: 0}
+  targetRenderer: {fileID: 2107337519}
+  audioSource: {fileID: 2107337521}
+  visibilityPadding: 0
+  fadeInDuration: 0.15
+  fadeOutDuration: 0.15
 --- !u!1001 &8887246458463041349
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -240069,39 +240169,3 @@ SceneRoots:
   - {fileID: 1001612189}
   - {fileID: 1489089591}
   - {fileID: 450187629}
---- !u!114 &8523000000000000418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1422165575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
-  gameplayCamera: {fileID: 0}
-  targetRenderer: {fileID: 1422165581}
-  audioSource: {fileID: 1422165582}
-  visibilityPadding: 0
-  fadeInDuration: 0.15
-  fadeOutDuration: 0.15
---- !u!114 &8523000000000000674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2107337514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7dc8c5e33bc643e6819b67acb9ec02ca, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisibilityAudio
-  gameplayCamera: {fileID: 0}
-  targetRenderer: {fileID: 2107337519}
-  audioSource: {fileID: 2107337521}
-  visibilityPadding: 0
-  fadeInDuration: 0.15
-  fadeOutDuration: 0.15

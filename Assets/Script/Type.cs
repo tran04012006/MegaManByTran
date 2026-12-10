@@ -28,7 +28,7 @@ using UnityEngine;
             {
                 char character = sentence[i];
                 textMeshPro.text += character;
-                yield return new WaitForSeconds(typingSpeed);
+                yield return new WaitForSecondsRealtime(typingSpeed);
             }
             TypingSource.Stop();
             finish = true;

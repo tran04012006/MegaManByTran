@@ -27,7 +27,9 @@ public class UFOController : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         _enemyController = GetComponent<EnemyController>();
-        
+        if (bomb != null)
+            bomb.SetOwner(_enemyController);
+
         _audioSource = GetComponent<AudioSource>();
         if (_audioSource != null)
         {

@@ -11,6 +11,7 @@
     const loadingCover = document.getElementById("megaman-loading");
     const fadeOverlay = document.getElementById("megaman-scene-transition");
     const overlay = document.getElementById("megaman-overlay");
+    const menuMusic = window.MegaMenuMusic;
     let unityInstance;
     let state;
     let iframe;
@@ -21,7 +22,6 @@
     let frameListening = false;
     let frameReady = false;
     let readyTimeout;
-    let canvasInput;
 
     function sendToUnity(method, argument) {
         if (!unityInstance) return;
@@ -37,28 +37,44 @@
         document.getElementById("unity-canvas")?.focus({ preventScroll: true });
     }
 
+    function forwardAudioGesture() {
+        menuMusic.play();
+        if (!unityInstance) return;
+
+        // Unity's audio unlock listener lives in the parent window.
+        window.dispatchEvent(new Event("mousedown"));
+    }
+
+    function connectAudioGestures(frame) {
+        frame.contentWindow.addEventListener("click", forwardAudioGesture, true);
+        frame.contentWindow.addEventListener("keydown", forwardAudioGesture, true);
+    }
+
+    function syncMenuMusic() {
+        const active = loadingState.visible || state !== null;
+        if (menuMusic.active === active) return;
+
+        menuMusic.setActive(active);
+        queueMicrotask(() => {
+            if (menuMusic.active === active) sendToUnity("SetBrowserMusicActive", active ? "1" : "0");
+        });
+    }
+
     function disableUnityInput() {
         const canvas = document.getElementById("unity-canvas");
-        if (!canvas || canvasInput) return;
+        if (!canvas) return;
 
-        canvasInput = { canvas, pointerEvents: canvas.style.pointerEvents, tabIndex: canvas.getAttribute("tabindex") };
         canvas.style.pointerEvents = "none";
         canvas.tabIndex = -1;
     }
 
     function restoreUnityInput() {
-        if (!canvasInput) return;
+        const canvas = document.getElementById("unity-canvas");
+        if (!canvas) return;
 
-        const { canvas, pointerEvents, tabIndex } = canvasInput;
-        canvasInput = null;
-        canvas.style.pointerEvents = pointerEvents;
-        if (tabIndex === null) {
-            canvas.focus({ preventScroll: true });
-            canvas.removeAttribute("tabindex");
-        } else {
-            canvas.setAttribute("tabindex", tabIndex);
-            canvas.focus({ preventScroll: true });
-        }
+        canvas.style.pointerEvents = "auto";
+        canvas.tabIndex = 0;
+        if (!isFading()) focusUnity();
     }
 
     function sendState() {
@@ -86,6 +102,7 @@
         frameReady = false;
         frameListening = false;
         restoreUnityInput();
+        queueMicrotask(syncMenuMusic);
     }
 
     function show(rawState) {
@@ -112,6 +129,7 @@
 
         hide();
         state = nextState;
+        syncMenuMusic();
         if (document.fullscreenElement && !document.fullscreenElement.contains(fadeOverlay)) {
             document.exitFullscreen().catch(error => console.warn("Unable to exit canvas fullscreen", error));
         }
@@ -134,7 +152,9 @@
         }
         iframe.addEventListener("error", fail);
         iframe.addEventListener("load", () => {
-            if (iframe === loadingFrame && !frameListening && !loadingFrame.contentDocument?.querySelector(".menu-btn")) {
+            if (iframe !== loadingFrame) return;
+
+            if (!frameListening && !loadingFrame.contentDocument?.querySelector(".menu-btn")) {
                 fail();
             }
         });
@@ -162,6 +182,7 @@
 
         const protocol = isMain ? "megaman-menu-" : "megaman-result-";
         if (data.type === protocol + "ready") {
+            connectAudioGestures(iframe);
             frameListening = true;
             iframe.style.visibility = "visible";
             sendState();
@@ -200,6 +221,7 @@
         fadeOverlay.style.opacity = String(value);
         fadeOverlay.style.pointerEvents = value > 0 ? "auto" : "none";
         syncFrameInput();
+        if (!iframe && !isFading()) restoreUnityInput();
         return !document.fullscreenElement || document.fullscreenElement.contains(overlay);
     }
 
@@ -217,16 +239,26 @@
         if (typeof view?.setLoadingState !== "function") return;
         const { visible, progress, message, canRetry } = loadingState;
         view.setLoadingState(visible, progress, message, canRetry);
-        if (unityInstance || startupFailed) view.stopBootMusic();
     }
 
-    loadingCover.addEventListener("load", syncLoadingFrame);
+    function connectLoadingFrame() {
+        if (typeof loadingCover.contentWindow?.setLoadingState !== "function") return;
+
+        connectAudioGestures(loadingCover);
+        syncLoadingFrame();
+    }
+
+    loadingCover.addEventListener("load", connectLoadingFrame);
+    connectLoadingFrame();
 
     function setLoading(progress, message, canRetry) {
         loadingState = { visible: !!message, progress, message, canRetry };
-        loadingCover.hidden = !message;
-        syncLoadingFrame();
+        loadingCover.hidden = !loadingState.visible;
+        loadingCover.style.pointerEvents = loadingState.visible ? "auto" : "none";
         if (!message) booting = false;
+        syncLoadingFrame();
+        if (loadingState.visible) syncMenuMusic();
+        else queueMicrotask(syncMenuMusic);
         setFade(fadeAlpha);
     }
 
@@ -238,6 +270,7 @@
     window.MegaWebUI = {
         init(instance) {
             unityInstance = instance;
+            sendToUnity("SetBrowserMusicActive", menuMusic.active ? "1" : "0");
             syncLoadingFrame();
             focusUnity();
             sendToUnity("BrowserReady");
@@ -246,6 +279,8 @@
         hide,
         setFade,
         setLoading,
+        isMenuMusicActive: () => menuMusic.active,
+        setMenuMusicVolume: menuMusic.setVolume,
         whenLoadingReady,
         failStartup() {
             startupFailed = true;
