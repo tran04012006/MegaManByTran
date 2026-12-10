@@ -14,7 +14,8 @@ public class BossEndingDialogue : MonoBehaviour
     [SerializeField] private AudioSource typingSource;
 
     [Header("Typing Settings")]
-    [SerializeField, Min(0.01f)] private float typingSpeed = 0.035f;
+    [SerializeField, Min(0.01f)]
+    private float typingSpeed = 0.035f;
 
     [TextArea(2, 5)]
     [SerializeField] private string[] sentences =
@@ -24,7 +25,6 @@ public class BossEndingDialogue : MonoBehaviour
 
     private bool isPlaying;
     private bool nextPressed;
-    private bool isTyping;
 
     private void Awake()
     {
@@ -40,22 +40,27 @@ public class BossEndingDialogue : MonoBehaviour
         if (isPlaying || !isActiveAndEnabled)
             yield break;
 
-        if (dialoguePanel == null || dialogueText == null || nextButton == null ||
-            !nextButton.enabled || !nextButton.interactable)
+        if (dialoguePanel == null ||
+            dialogueText == null ||
+            nextButton == null)
         {
-            Debug.LogWarning("Boss ending dialogue needs a panel, text and an interactable Next button.", this);
             yield break;
         }
 
         isPlaying = true;
+        nextPressed = false;
+
         dialoguePanel.SetActive(true);
         nextButton.Select();
-        WaitForSecondsRealtime characterDelay = new WaitForSecondsRealtime(typingSpeed);
+
+        WaitForSecondsRealtime characterDelay =
+            new WaitForSecondsRealtime(typingSpeed);
 
         foreach (string sentence in sentences)
         {
-            nextPressed = false;
-            isTyping = true;
+            if (nextPressed || !isPlaying)
+                break;
+
             dialogueText.text = sentence;
             dialogueText.maxVisibleCharacters = 0;
             dialogueText.ForceMeshUpdate();
@@ -63,28 +68,32 @@ public class BossEndingDialogue : MonoBehaviour
             if (typingSource != null)
                 typingSource.Play();
 
-            int totalCharacters = dialogueText.textInfo.characterCount;
-            for (int i = 1; i <= totalCharacters && isPlaying && !nextPressed; i++)
+            int totalCharacters =
+                dialogueText.textInfo.characterCount;
+
+            for (int i = 1; i <= totalCharacters; i++)
             {
+                if (nextPressed || !isPlaying)
+                    break;
+
                 dialogueText.maxVisibleCharacters = i;
+
                 if (i < totalCharacters)
                     yield return characterDelay;
             }
 
-            if (!isPlaying)
-                yield break;
-
-            dialogueText.maxVisibleCharacters = int.MaxValue;
             if (typingSource != null)
                 typingSource.Stop();
 
-            isTyping = false;
-            nextPressed = false;
-            yield return new WaitUntil(() => nextPressed || !isPlaying);
+            if (nextPressed || !isPlaying)
+                break;
 
-            if (!isPlaying)
-                yield break;
+            dialogueText.maxVisibleCharacters = int.MaxValue;
         }
+
+        yield return new WaitUntil(
+            () => nextPressed || !isPlaying
+        );
 
         CloseDialogue();
     }
@@ -95,15 +104,16 @@ public class BossEndingDialogue : MonoBehaviour
             return;
 
         nextPressed = true;
-        if (!isTyping)
-            SoundManager.Instance?.PlayButtonClick();
+
+        if (typingSource != null)
+            typingSource.Stop();
+
+        SoundManager.Instance?.PlayButtonClick();
     }
 
     private void CloseDialogue()
     {
         isPlaying = false;
-        isTyping = false;
-        nextPressed = false;
 
         if (typingSource != null)
             typingSource.Stop();
@@ -112,7 +122,10 @@ public class BossEndingDialogue : MonoBehaviour
             dialoguePanel.SetActive(false);
     }
 
-    private void OnDisable() => CloseDialogue();
+    private void OnDisable()
+    {
+        CloseDialogue();
+    }
 
     private void OnDestroy()
     {

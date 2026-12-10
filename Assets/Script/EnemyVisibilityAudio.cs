@@ -18,6 +18,7 @@ public class EnemyVisibilityAudio : MonoBehaviour
 
     private readonly Plane[] frustumPlanes = new Plane[6];
     private float originalVolume;
+    private bool permanentlyMuted = false;
 
     private void Awake()
     {
@@ -34,6 +35,9 @@ public class EnemyVisibilityAudio : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (permanentlyMuted)
+            return;
+
         if (SceneLoader.IsLoading)
         {
             StopImmediately();
@@ -83,6 +87,12 @@ public class EnemyVisibilityAudio : MonoBehaviour
         bounds.Expand(visibilityPadding * 2f);
         GeometryUtility.CalculateFrustumPlanes(gameplayCamera, frustumPlanes);
         return GeometryUtility.TestPlanesAABB(frustumPlanes, bounds);
+    }
+
+    public void MutePermanently()
+    {
+        permanentlyMuted = true;
+        StopImmediately();
     }
 
     private void StopImmediately()

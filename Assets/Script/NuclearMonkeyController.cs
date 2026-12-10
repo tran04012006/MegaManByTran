@@ -448,55 +448,60 @@ public class NuclearMonkeyController : EnemyController
 }
 
     private IEnumerator DeathRoutine()
+{
+    for (int i = 0; i < 3; i++)
     {
-        for (int i = 0; i < 3; i++)
+        SpawnEffect(afterDie_1);
+        CameraShake.Play(0.15f, smallExplosionShake);
+
+        yield return new WaitForSeconds(0.5f);
+    }
+
+    SpawnEffect(afterDie_2);
+    CameraShake.Play(0.35f, finalExplosionShake);
+
+    yield return new WaitForSeconds(0.6f);
+
+    sr.enabled = false;
+    SetBossColliders(false);
+
+    GameManager game = GameManager.Instance;
+    SoundManager sound = SoundManager.Instance;
+
+    if (gameObject.scene.name == SceneNames.Level03 &&
+        game != null)
+    {
+        sound?.StopBackgroundMusic();
+
+        if (game.CompleteCurrentLevel())
         {
-            SpawnEffect(afterDie_1);
-            CameraShake.Play(0.15f, smallExplosionShake);
-            yield return new WaitForSeconds(0.5f);
-        }
-
-        SpawnEffect(afterDie_2);
-        CameraShake.Play(0.35f, finalExplosionShake);
-        yield return new WaitForSeconds(0.6f);
-
-        sr.enabled = false;
-        SetBossColliders(false);
-
-        GameManager game = GameManager.Instance;
-        SoundManager sound = SoundManager.Instance;
-
-        if (gameObject.scene.name == SceneNames.Level03 && game != null)
-        {
-            sound?.StopBackgroundMusic();
-
-            if (game.CompleteCurrentLevel())
+            if (endingDialogue != null)
             {
-                float victorySoundEndTime = Time.time;
-                if (sound != null && sound.reachCheckpoint != null)
-                    victorySoundEndTime += sound.reachCheckpoint.length;
-
-                if (endingDialogue != null)
+                if (endingDialogueDelay > 0f)
                 {
-                    if (endingDialogueDelay > 0f)
-                        yield return new WaitForSeconds(endingDialogueDelay);
-
-                    yield return endingDialogue.PlayDialogue();
+                    yield return new WaitForSecondsRealtime(
+                        endingDialogueDelay
+                    );
                 }
 
-                float remainingVictorySoundTime = victorySoundEndTime - Time.time;
-                if (remainingVictorySoundTime > 0f)
-                    yield return new WaitForSeconds(remainingVictorySoundTime);
-
-                if (!SceneLoader.Load(SceneNames.Checkpoint))
-                    Debug.LogError("Could not load Checkpoint scene.", this);
-
-                yield break;
+                yield return endingDialogue.PlayDialogue();
             }
-        }
 
-        Destroy(gameObject);
+            // Load Checkpoint immediately after Next.
+            if (!SceneLoader.Load(SceneNames.Checkpoint))
+            {
+                Debug.LogError(
+                    "Could not load Checkpoint scene.",
+                    this
+                );
+            }
+
+            yield break;
+        }
     }
+
+    Destroy(gameObject);
+}
 
     private void SpawnEffect(GameObject prefab)
     {
