@@ -4,6 +4,11 @@ public class BulletUFOcontroller : MonoBehaviour
 {
     public PlayerController player;
     public float moveSpeed = 5f;
+
+    [Header("Damage & Effects")]
+    [Min(1)] public int damage = 1;
+    public GameObject particleEffect;
+
     private Rigidbody2D rg;
     private EnemyController owner;
     private bool hasDropped;
@@ -22,22 +27,60 @@ public class BulletUFOcontroller : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D other)
     {
-        if (!hasDropped || hasHit || PauseManager.IsGameplaySuspended)
+        if (!hasDropped || hasHit ||
+            PauseManager.IsGameplaySuspended)
             return;
 
-        if (other.gameObject.CompareTag("Player"))
+        // 1. Bomb hits Player
+        PlayerController hitPlayer =
+            other.GetComponentInParent<PlayerController>();
+
+        if (hitPlayer != null)
         {
             hasHit = true;
-            Destroy(gameObject);
+
+            hitPlayer.TakeDamage(
+                damage,
+                transform.position
+            );
+
+            Explode();
             return;
         }
 
-        EnemyController enemy = other.GetComponentInParent<EnemyController>();
+        // 2. Bomb hits Ground
+        if (other.gameObject.CompareTag("isGround"))
+        {
+            hasHit = true;
+            Explode();
+            return;
+        }
+
+        // 3. Bomb hits another Enemy
+        EnemyController enemy =
+            other.GetComponentInParent<EnemyController>();
+
         if (enemy == null || enemy == owner)
             return;
 
         hasHit = true;
+
         enemy.TakeDamage();
+
+        Explode();
+    }
+
+    private void Explode()
+    {
+        if (particleEffect != null)
+        {
+            Instantiate(
+                particleEffect,
+                transform.position,
+                Quaternion.identity
+            );
+        }
+
         Destroy(gameObject);
     }
 
@@ -47,6 +90,7 @@ public class BulletUFOcontroller : MonoBehaviour
             return;
 
         hasDropped = true;
+
         rg.bodyType = RigidbodyType2D.Dynamic;
     }
 }

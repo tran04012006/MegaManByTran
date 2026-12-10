@@ -363,7 +363,6 @@ GameObject:
   - component: {fileID: 59496467}
   - component: {fileID: 59496473}
   - component: {fileID: 59496472}
-  - component: {fileID: 59496471}
   - component: {fileID: 59496470}
   - component: {fileID: 59496469}
   - component: {fileID: 59496468}
@@ -466,23 +465,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 0}
   moveSpeed: 5
---- !u!114 &59496471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 59496466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61fdf33129dc603458ec24a4f2ab8284, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletController
-  speed: 0
-  lifeTime: 100
-  damage: 0
+  damage: 1
   particleEffect: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
-  playerController: {fileID: 0}
 --- !u!95 &59496472
 Animator:
   serializedVersion: 7
@@ -226382,7 +226366,6 @@ GameObject:
   - component: {fileID: 2082191566}
   - component: {fileID: 2082191565}
   - component: {fileID: 2082191564}
-  - component: {fileID: 2082191568}
   - component: {fileID: 2082191567}
   - component: {fileID: 2082191570}
   - component: {fileID: 2082191569}
@@ -226503,23 +226486,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 0}
   moveSpeed: 5
---- !u!114 &2082191568
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2082191563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61fdf33129dc603458ec24a4f2ab8284, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletController
-  speed: 0
-  lifeTime: 100
-  damage: 0
+  damage: 1
   particleEffect: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
-  playerController: {fileID: 0}
 --- !u!50 &2082191569
 Rigidbody2D:
   serializedVersion: 5

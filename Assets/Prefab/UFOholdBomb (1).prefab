@@ -306,7 +306,6 @@ GameObject:
   - component: {fileID: 3547631507634897881}
   - component: {fileID: 528915443076763614}
   - component: {fileID: 6942357684912497489}
-  - component: {fileID: 9200607518524067358}
   - component: {fileID: 3044396575259427763}
   - component: {fileID: 2312345308275976556}
   - component: {fileID: 3299946065737322983}
@@ -413,23 +412,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &9200607518524067358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8405305285758433654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61fdf33129dc603458ec24a4f2ab8284, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletController
-  speed: 0
-  lifeTime: 100
-  damage: 0
-  particleEffect: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
-  playerController: {fileID: 0}
 --- !u!114 &3044396575259427763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -444,6 +426,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 0}
   moveSpeed: 5
+  damage: 1
+  particleEffect: {fileID: 1844045830030473602, guid: e416b5b99dfeee4499f046040ee4fd74, type: 3}
 --- !u!58 &2312345308275976556
 CircleCollider2D:
   m_ObjectHideFlags: 0
