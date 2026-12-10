@@ -287,14 +287,7 @@ public class ChooseController : MonoBehaviour
             selectionDuration
         );
 
-        if (levelIndex == 0)
-        {
-            SceneLoader.Load(SceneNames.Story);
-        }
-        else
-        {
-            GameManager.LoadLevel(levelIndex);
-        }
+        GameManager.LoadLevel(levelIndex);
 
         if (selection != null && !SceneLoader.IsLoading)
         {
