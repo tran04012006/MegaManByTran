@@ -32,7 +32,12 @@ public class ChooseController : MonoBehaviour
 
     [Header("Coming Soon")]
     [SerializeField] private Text comingSoonText;
-    [SerializeField, Min(0.1f)] private float messageDuration = 3f;
+
+    [SerializeField, Min(0.1f)]
+    private float messageDuration = 3f;
+
+    [SerializeField, Min(0.05f)]
+    private float blinkInterval = 0.4f;
 
     private Coroutine messageCoroutine;
     private bool isLoading;
@@ -252,12 +257,39 @@ public class ChooseController : MonoBehaviour
 
     private IEnumerator ComingSoonRoutine(int levelNumber)
     {
-        comingSoonText.text = $"Level {levelNumber} is currently under development. Coming soon!";
+        comingSoonText.text = "COMING SOON";
         comingSoonText.gameObject.SetActive(true);
+        comingSoonText.enabled = true;
 
-        yield return new WaitForSecondsRealtime(messageDuration);
+        float endTime = Time.unscaledTime + messageDuration;
 
+        while (Time.unscaledTime < endTime)
+        {
+            comingSoonText.enabled = true;
+
+            yield return new WaitForSecondsRealtime(
+                Mathf.Min(
+                    blinkInterval,
+                    Mathf.Max(0f, endTime - Time.unscaledTime)
+                )
+            );
+
+            if (Time.unscaledTime >= endTime)
+                break;
+
+            comingSoonText.enabled = false;
+
+            yield return new WaitForSecondsRealtime(
+                Mathf.Min(
+                    blinkInterval,
+                    Mathf.Max(0f, endTime - Time.unscaledTime)
+                )
+            );
+        }
+
+        comingSoonText.enabled = true;
         comingSoonText.gameObject.SetActive(false);
+
         messageCoroutine = null;
     }
 

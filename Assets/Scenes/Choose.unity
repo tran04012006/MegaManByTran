@@ -1215,6 +1215,7 @@ MonoBehaviour:
   lockedOpacity: 0.65
   comingSoonText: {fileID: 7100000000000000372}
   messageDuration: 3
+  blinkInterval: 0.4
 --- !u!114 &1492898616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2857,6 +2858,7 @@ GameObject:
   - component: {fileID: 7100000000000000371}
   - component: {fileID: 7100000000000000373}
   - component: {fileID: 7100000000000000372}
+  - component: {fileID: 7100000000000000374}
   m_Layer: 5
   m_Name: ComingSoonText
   m_TagString: Untagged
@@ -2896,7 +2898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.9, b: 0.35, a: 1}
+  m_Color: {r: 1, g: 0.85882354, b: 0.33333334, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2904,7 +2906,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 5a3a9f4e199d9d4448ca91149988ec9d, type: 3}
+    m_Font: {fileID: 12800000, guid: 4c4cdc418fb219c438e637024dec5558, type: 3}
     m_FontSize: 42
     m_FontStyle: 0
     m_BestFit: 0
@@ -2916,7 +2918,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Coming soon!
+  m_Text: COMING SOON
 --- !u!222 &7100000000000000373
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2925,6 +2927,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7100000000000000370}
   m_CullTransparentMesh: 1
+--- !u!114 &7100000000000000374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000000000000370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.75}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &7100000000000000380
 PrefabInstance:
   m_ObjectHideFlags: 0
