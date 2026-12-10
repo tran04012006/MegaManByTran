@@ -167,6 +167,8 @@ public class GameManager : MonoBehaviour
 
         score += amount;
 
+        Debug.Log($"[SCORE] +{amount} | Total: {score}");
+
         onScoreChange?.Invoke(score);
     }
 
