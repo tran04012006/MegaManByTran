@@ -110211,7 +110211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4243936269155656265, guid: 04e43257cea627f4783124d0636ed3a4, type: 3}
       propertyPath: m_Size.y
-      value: 17
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 4243936269155656265, guid: 04e43257cea627f4783124d0636ed3a4, type: 3}
       propertyPath: m_Offset.y

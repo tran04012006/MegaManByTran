@@ -52,6 +52,12 @@ public class NuclearMonkeyController : EnemyController
     private Collider2D[] bossColliders;
     private BoxCollider2D bodyCollider;
     private Vector2 originalColliderOffset;
+    private Vector2 originalColliderSize;
+
+    [Header("Right Side Collider")]
+    [SerializeField]
+    private Vector2 rightColliderCorrection = Vector2.zero;
+
     private bool[] originalColliderStates;
     private Vector3 originalPosition;
     private Coroutine battleCoroutine;
@@ -99,7 +105,10 @@ public class NuclearMonkeyController : EnemyController
         monkeyThrow = GetComponent<MonkeyThrow>();
         bodyCollider = GetComponent<BoxCollider2D>();
         if (bodyCollider != null)
+        {
             originalColliderOffset = bodyCollider.offset;
+            originalColliderSize = bodyCollider.size;
+        }
 
         if (telegraph == null)
             telegraph = GetComponent<BossTelegraph>();
@@ -139,19 +148,44 @@ public class NuclearMonkeyController : EnemyController
         if (playerController == null)
             return;
 
-        float differenceX = playerController.transform.position.x - transform.position.x;
-        if (Mathf.Abs(differenceX) < 0.01f)
+        float differenceX =
+            playerController.transform.position.x
+            - transform.position.x;
+
+        if (Mathf.Abs(differenceX) >= 0.01f)
+        {
+            isRight = differenceX > 0f;
+            sr.flipX = isRight;
+        }
+
+        UpdateBossCollider();
+    }
+
+    private void UpdateBossCollider()
+    {
+        if (bodyCollider == null)
             return;
 
-        isRight = differenceX > 0f;
-        sr.flipX = isRight;
+        bodyCollider.size = originalColliderSize;
 
-        if (bodyCollider != null)
+        Vector2 offset = new Vector2(
+            sr.flipX
+                ? -originalColliderOffset.x
+                : originalColliderOffset.x,
+            originalColliderOffset.y
+        );
+
+        bool isOnRightSide =
+            pos != null &&
+            transform.position.x >
+            (originalPosition.x + pos.position.x) / 2f;
+
+        if (isOnRightSide)
         {
-            bodyCollider.offset = new Vector2(
-                sr.flipX ? -originalColliderOffset.x : originalColliderOffset.x,
-                originalColliderOffset.y);
+            offset += rightColliderCorrection;
         }
+
+        bodyCollider.offset = offset;
     }
 
     public void Appear()
