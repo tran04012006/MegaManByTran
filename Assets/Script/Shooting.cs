@@ -1,44 +1,62 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
+
 public class Shooting : MonoBehaviour
 {
     private bool isRight = false;
+
     public GameObject bullet;
+
     private Transform point;
     private SpriteRenderer sr;
+
+    // NEW: Control enemy shooting sound.
+    private bool isSoundMuted = false;
 
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
     }
 
-    public void shoot()
+    // NEW: Called by EnemyAudioStopTrigger.
+    public void MuteSound()
     {
-        
-            //neu bi ban thi se ban nguoc lai
-            // lay 2 con cua gameobject ra
-            if (sr.flipX == false)
-            {
-                isRight = false;
-                //xoay sang ben trai
-                point = gameObject.transform.GetChild(0);
-            }
-            if (sr.flipX == true)
-            {
-                isRight = true;
-                //xoay sang ben phai
-                point = gameObject.transform.GetChild(1);
-            }
-        
-                //tao ra vien dan
-                GameObject newBullet = Instantiate(bullet, point.position, point.rotation);
-                SoundManager.Instance.PlaySfx(SoundManager.SoundID.EnemyShoot);
-                //thay doi huong cua vien dan
-                EnemyBulletController bc = newBullet.gameObject.GetComponent<EnemyBulletController>();
-                bc.setDirection(isRight);
-                //SoundManager.Instance.currentSound = SoundManager.SoundID.EnemyShoot;
-        
+        isSoundMuted = true;
     }
 
+    public void shoot()
+    {
+        if (sr.flipX == false)
+        {
+            isRight = false;
+            point = gameObject.transform.GetChild(0);
+        }
+
+        if (sr.flipX == true)
+        {
+            isRight = true;
+            point = gameObject.transform.GetChild(1);
+        }
+
+        // Spawn bullet normally.
+        GameObject newBullet = Instantiate(
+            bullet,
+            point.position,
+            point.rotation
+        );
+
+        // Only play sound when not muted.
+        if (!isSoundMuted)
+        {
+            SoundManager.Instance?.PlaySfx(
+                SoundManager.SoundID.EnemyShoot
+            );
+        }
+
+        EnemyBulletController bc =
+            newBullet.GetComponent<EnemyBulletController>();
+
+        bc.setDirection(isRight);
+    }
 }

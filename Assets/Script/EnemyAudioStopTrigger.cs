@@ -20,6 +20,16 @@ public class EnemyAudioStopTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        TryMuteEnemies(other);
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        TryMuteEnemies(other);
+    }
+
+    private void TryMuteEnemies(Collider2D other)
+    {
         if (hasTriggered)
             return;
 
@@ -28,11 +38,23 @@ public class EnemyAudioStopTrigger : MonoBehaviour
 
         hasTriggered = true;
 
+        Debug.Log("[EnemyAudioStopTrigger] Player entered!");
+
         foreach (GameObject enemy in targetEnemies)
         {
             if (enemy == null)
                 continue;
 
+            // 1. Stop shooting sounds from SoundManager.
+            Shooting[] shootingControllers =
+                enemy.GetComponentsInChildren<Shooting>(true);
+
+            foreach (Shooting shooting in shootingControllers)
+            {
+                shooting.MuteSound();
+            }
+
+            // 2. Stop visibility-based audio.
             EnemyVisibilityAudio[] controllers =
                 enemy.GetComponentsInChildren<EnemyVisibilityAudio>(true);
 
@@ -41,6 +63,7 @@ public class EnemyAudioStopTrigger : MonoBehaviour
                 controller.MutePermanently();
             }
 
+            // 3. Stop local AudioSources.
             AudioSource[] sources =
                 enemy.GetComponentsInChildren<AudioSource>(true);
 
@@ -50,6 +73,10 @@ public class EnemyAudioStopTrigger : MonoBehaviour
                 source.playOnAwake = false;
                 source.mute = true;
             }
+
+            Debug.Log(
+                "[EnemyAudioStopTrigger] Muted: " + enemy.name
+            );
         }
     }
 
